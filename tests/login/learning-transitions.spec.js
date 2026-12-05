@@ -88,13 +88,13 @@ for(const device of devices)test(`${device.name}：十题结算按题数归类�
    }else await answer(room,i);
    await room.getByRole('button',{name:i===9?'完成挑战':'下一题',exact:true}).click();
   }
-  await expect(room.locator('.completion-card')).toHaveAttribute('data-result-motion','finished');
+  await require('../support/reward-dialog').finishRewardPresentation(p,room);
   await expect.soft(room.locator('.completion-number')).toHaveText(['8','8','2']);
   await expect.soft(room.locator('.completion-stat-label')).toHaveText(['连续答对','首答正确','订正完成']);
   await expect.soft(room.locator('.completion-unit')).toHaveText(['次','题','题']);
   for(const icon of await room.locator('.completion-stat-value img').all())await expect.soft(icon).toBeVisible();
   await expect.soft(room.getByText('下次再练',{exact:true})).toHaveCount(0);
-  await expect(room.getByRole('button',{name:'查看纪念卡',exact:true})).toBeInViewport({ratio:1});await expect(p.locator('#starCount')).toHaveText('0');
+  await expect(room.getByRole('button',{name:'查看纪念卡',exact:true})).toBeInViewport({ratio:1});await expect(p.locator('#starCount')).toHaveText('1');
   const saved=await notebook(p),round=Object.values(saved.groups).find(g=>g.signature?.includes('exam-attention'));
   expect(round.states.length).toBe(10);expect(round.states.reduce((n,x)=>n+x.attempts,0)).toBe(13);expect(round.states.filter(x=>x.firstCorrect).length).toBe(8);
   await p.screenshot({path:info.outputPath('question-count-result.png'),scale:'css'});

@@ -133,8 +133,8 @@ async function expectRecordExample(page,target,used,count=1){
 }
 async function expectCorrectedCompletion(room){
   const card=room.locator('.completion-award');
-  if(await room.page().locator('body[data-learning-shell]').count())await expect(card).toHaveText('已完成！再练一轮全对，可点亮星星。');
-  else await expect(card).toContainText('本轮有过错答');
+  await expect(card).toHaveAttribute('data-perfect','false');
+  await expect(card).toContainText(/你订正了 \d+ 题/);
 }
 let reviewedWords;
 async function courseWord(room,word){
@@ -182,6 +182,13 @@ async function expectLessonAfterPreviousRecord(page,legacyCount){
 async function expectRoundCounts(numbers,expected){
   const stats=numbers.first().locator('xpath=ancestor::ul[contains(@class,"completion-stats")][1]');
   await expect(stats).toBeAttached();
+  // Direct walkthroughs can finish a corrected round without installing the
+  // activity helper's reward handler. Acknowledge its card before reading counts.
+  if(await stats.evaluate(el=>el.closest('.completion-card')?.inert)){
+    const dialog=stats.locator('xpath=ancestor::body').locator('dialog.award-reveal[open]');
+    await expect(dialog).toHaveAttribute('data-dismissible','true');
+    await dialog.press('Escape');
+  }
   if(await stats.getAttribute('data-statistics-version')!=='questions-v1'){
     await expect(numbers).toHaveText(expected);return;
   }
@@ -214,7 +221,7 @@ async function expectNoVerdict(feedback){
     const saved=JSON.parse(localStorage.getItem(context.progress.learningKey)||'{}');
     const session=context.taskSessions?.[room.id.split('/').pop()];
     const active=saved.groups?.[runner.id+'/'+(session||'v1')]||saved.groups?.[runner.id];
-    return active?.states?.[0]?.attempts?'':'本组每题一次答对，可点亮一颗星。';
+    return active?.states?.[0]?.attempts?'':'本组全部答对得一颗星，订正也算。';
   });
   await expect(feedback).toHaveText(expected);
 }

@@ -82,9 +82,6 @@
       label.setAttribute('aria-label', '本关 ' + (earned ? '1' : '0') + ' / 1 颗星');
     }
     $('#starCount').textContent = String(awardState.stars);
-    document.querySelectorAll('.award-round-result[data-perfect="true"]').forEach(result => {
-      result.textContent = awardState.pendingZones?.includes(result.dataset.zone) ? settlement.pendingMessage() : '已获星';
-    });
     certificateView?.update(awardState);
   }
   const complete = core.unitSession.completion(completed, signatures, practice, updateProgress);
@@ -119,16 +116,14 @@
       previousGroups: unit.taskPredecessors?.[id] || predecessors?.flatMap(old => [unit.previousQuestions[old], unit.voicedQuestions[old]].map(prior => ({ key: 'unit34-' + old + '-practice/v1', questions: prior }))), ...settings,
       onAnswer:(question,state)=>{if(settings.sceneView?.hasVisibleModel?.()){state.revealed=true;practice.record(question,state);}settings.onAnswer?.(question,state);},
       onComplete: (states,round) => {
-        const { perfect, message } = settlement.complete({ id, states, round, awards, element });
+        const { result: awardStatus } = settlement.complete({ id, states, round, awards, element });
         complete(id);
         nextStation(id, element.querySelector('.practice-finish-actions'));
         settings.onComplete?.(states);
         core.unit12Completion.render({ finish: element.querySelector('.practice-finish'), activity: id, states,
           theme: { title: completionTitles[id] }, artwork: core.unit34Current.completion(), details: id === 'exam' ? settings.completionDetails : null,
-          celebrate: round.userCompleted, awardStatus: message,
+          celebrate: round.userCompleted, awardStatus,
           waitForCelebration: () => settlement.isPresenting() || (awards.state().pendingZones.includes(id) && navigator.onLine !== false && document.getElementById('studentSyncStatus')?.dataset.syncState !== 'retry') });
-        const result = element.querySelector('.completion-award'); result.classList.add('award-round-result');
-        result.dataset.perfect = String(perfect); result.dataset.zone = id;
         updateProgress(); } });
     runners.set(id,runner);
     return element;

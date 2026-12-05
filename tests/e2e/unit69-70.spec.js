@@ -24,7 +24,7 @@ test('42张赛车图鉴、完整IPA、末组推进与刷新',async({page})=>{
  await expectVocabulary(page, words, ['year','race','town','crowd','stand','exciting','just','finish','winner','behind','way','stationer','Denmark','January','February','March','April','May','June','July','August','September','October','November','December','Australia','Austria','Canada','China','Finland','India','Poland','Turkey','Japan','Nigeria','hundreds of','on the way home','morning','afternoon','evening','night','noon']);
  await page.reload();await expect(room.locator('#wordPageProgress')).toHaveText('7 / 7');await room.getByRole('button',{name:'下一站：单词寻宝',exact:true}).click();await expect(page).toHaveURL(/#learn\/listen/);
 });
-test('连续两次错答、两空门槛、词块撤回、提示与刷新；订正不发星',async({page})=>{
+test('连续两次错答、两空门槛、词块撤回、提示与刷新；订正后得星',async({page})=>{
  test.setTimeout(140000);await page.goto('/unit69-70/#learn/grammar');const room=page.locator('.stage-grammar'),check=room.getByRole('button',{name:'检查答案',exact:true});
  await select(room,{fills:['on']});
  for(let i=0;i<2;i++){await check.click();await expect(room.locator('.fb')).toHaveText(await incorrectFeedback(room));await expect(room.locator('.grammar-rule')).toBeHidden();await expect(room.locator('.is-correct')).toHaveCount(0);await page.reload();await room.getByRole('button',{name:'再试一次',exact:true}).click();}
@@ -40,7 +40,7 @@ test('连续两次错答、两空门槛、词块撤回、提示与刷新；订�
   if(i>=18)await expect(room.getByRole('region',{name:'短示范'})).toHaveCount(0);
   await select(room,a);await check.click();await expect(room.locator('.fb')).toHaveText('答对了！');await courseButton(room, i===19?"finishPractice":'下一题').click();
  }
- await expectRoundCounts(room.locator('.completion-number'), ['20','20','2']);await expect(page.locator('#starCount')).toHaveText('0');await page.reload();await expectRoundCounts(room.locator('.completion-number'), ['20','20','2']);await room.getByRole('button',{name:'再练一轮',exact:true}).click();await activity(page,'grammar');await expect(page.locator('#starCount')).toHaveText('1');
+ await expectRoundCounts(room.locator('.completion-number'), ['20','20','2']);await expect(page.locator('#starCount')).toHaveText('1');await page.reload();await expectRoundCounts(room.locator('.completion-number'), ['20','20','2']);await room.getByRole('button',{name:'再练一轮',exact:true}).click();await activity(page,'grammar');await expect(page.locator('#starCount')).toHaveText('1');
 });
 test('配对撤销、错误不消除选项、刷新保留但不代答',async({page})=>{
  await page.goto('/unit69-70/#learn/listen');const room=page.locator('.stage-listen'),check=room.getByRole('button',{name:'检查答案',exact:true});await select(room,'a car race');await check.click();await room.getByRole('button',{name:'下一题',exact:true}).click();
@@ -57,7 +57,7 @@ test('检查正确才盖票根章；第二题错两次的三卡为7／8／2',asy
   await check.click();await expect(room.locator('.fb')).toHaveText('答对了！');await expect(world).toHaveAttribute('data-stamped',String(i===1));
   if(i===1){await page.reload();await expect(world).toHaveAttribute('data-stamped','true');await expect(world.locator('.diary-stamp')).toHaveText('已核对 ✓');await expect(world.locator('.diary-stamp')).toHaveCount(1);}
   await courseButton(room, i===7?"finishPractice":'下一题').click();
- }await expectRoundCounts(room.locator('.completion-number'), ['7','8','2']);await expect(page.locator('#starCount')).toHaveText('0');
+ }await expectRoundCounts(room.locator('.completion-number'), ['7','8','2']);await expect(page.locator('#starCount')).toHaveText('1');
 });
 test('全部声音失效也能完成五区',async({page})=>{test.setTimeout(160000);let failures=0;await page.route(/\.(mp3|wav|ogg)(?:\?|$)/,r=>{failures++;return r.abort();});await story(page);for(const id of Object.keys(ANSWERS))await activity(page,id);await expect(page.locator('#starCount')).toHaveText('5');expect(failures).toBeGreaterThan(0);});
 test('70课全部23替换、12月份及A6/B8练习纸',async({page})=>{

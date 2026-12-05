@@ -64,6 +64,8 @@ body[data-practice-screen] .practice-screen-stage .practice-audio-button{width:6
 body[data-practice-screen] #lessonWorkspace .practice-screen-runner>.practice-actions{position:relative;flex:none;display:flex;flex-direction:column;align-items:stretch;gap:4px;height:88px;min-height:88px;margin:0;padding:4px 2px 6px;border-top:1px solid var(--unit-line,#c4d8d0);box-sizing:border-box}
 body[data-practice-screen] #lessonWorkspace .practice-screen-stage .practice-answer-note{height:26px!important;min-height:26px!important;width:100%;padding:0;overflow:visible;scrollbar-gutter:auto;font-size:16px;line-height:26px}
 body[data-practice-screen] .practice-screen-stage .practice-answer-note .fb{font-size:16px;line-height:26px;min-height:26px;text-align:center}
+.practice-answer-note:has(.practice-star-reminder:not(:empty)){text-align:center}
+.practice-answer-note:has(.practice-star-reminder:not(:empty))>.fb{display:inline}
 body[data-practice-screen] .practice-screen-stage .practice-submit-row{display:flex;align-items:stretch;justify-content:center;width:100%;gap:8px;margin:0;height:48px}
 body[data-practice-screen] #lessonWorkspace .practice-screen-stage .practice-submit-row>.btn{height:48px;min-height:48px;max-height:48px;padding:7px 14px;font-size:17px;flex:1;min-width:0;margin:0;max-width:420px}
 body[data-practice-screen] #lessonWorkspace .practice-screen-stage .practice-submit-row>.practice-hint-button{flex:0 0 48px;width:48px;max-width:48px;padding:10px}

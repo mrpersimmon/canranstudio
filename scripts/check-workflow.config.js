@@ -192,7 +192,7 @@ function tasks(root, files) {
     'browser-unit5556': browser(['tests/e2e/unit55-56.spec.js','tests/e2e/unit55-56-story-layout.spec.js']),
     'browser-unit5354': browser(['tests/e2e/unit53-54.spec.js','tests/e2e/unit53-54-story-layout.spec.js']),
     'browser-unit5152': browser(['tests/e2e/unit51-52.spec.js','tests/e2e/unit51-52-story-layout.spec.js']),
-    'browser-unit4950': browser(['tests/e2e/unit49-50-current.spec.js','tests/e2e/unit49-50-story-layout.spec.js','tests/e2e/unit49-50-upgrade.spec.js']),
+    'browser-unit4950': browser(['tests/e2e/completion-star-round.spec.js','tests/e2e/unit49-50-current.spec.js','tests/e2e/unit49-50-story-layout.spec.js','tests/e2e/unit49-50-upgrade.spec.js']),
     'browser-unit4748': browser(['tests/e2e/unit47-48']),
     'browser-unit4546': browser(['tests/e2e/unit45-46']),
     'browser-certificates': browser(['tests/e2e/unit49-50-certificate.spec.js', 'tests/e2e/unit35-36.spec.js', '--grep', '证书|领奖|打印|图像加载']),
@@ -348,7 +348,7 @@ function select(files) {
   if (code.some(file => /^(unit55-56\/|assets\/unit55-56\/|tests\/support\/unit5556\.js)/.test(file))) selected.push('browser-unit5556');
   if (code.some(file => /^(unit53-54\/|assets\/unit53-54\/|tests\/support\/unit5354\.js)/.test(file))) selected.push('browser-unit5354');
   if (code.some(file => /^(unit51-52\/|assets\/unit51-52\/|tests\/support\/unit5152\.js)/.test(file))) selected.push('browser-unit5152');
-  if (code.some(file => /^(unit49-50\/|assets\/unit49-50\/|tests\/support\/unit4950\.js)/.test(file))) selected.push('browser-unit4950');
+  if (code.some(file => /^(unit49-50\/|assets\/unit49-50\/|tests\/support\/unit4950\.js|tests\/e2e\/completion-star-round\.spec\.js|core\/award-rules\.js)/.test(file))) selected.push('browser-unit4950');
   if (code.some(file => /^(unit47-48\/|assets\/unit47-48\/|tests\/support\/unit4748\.js)/.test(file))) selected.push('browser-unit4748');
   if (code.some(file => /^(unit45-46\/|assets\/unit45-46\/|tests\/support\/unit4546\.js)/.test(file))) selected.push('browser-unit4546');
   if (code.some(file => /^(unit41-42\/|assets\/unit41-42\/|tests\/support\/unit4142(?:-v153(?:-legacy)?)?\.js|tests\/fixtures\/unit41-42-before-v153\/)/.test(file))) selected.push('browser-unit4142');

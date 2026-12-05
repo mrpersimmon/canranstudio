@@ -1,6 +1,7 @@
 "use strict";
 const { test, expect } = require('@playwright/test');
 const flow = require('../support/thirteen-types-flow');
+const {dismissRewardDialog} = require('../support/reward-dialog');
 const fs = require('node:fs/promises');
 const OUT = 'output/playwright/unit1-2-completion';
 test.use({ actionTimeout: 5000, reducedMotion: 'reduce' });
@@ -72,7 +73,7 @@ test('三张统计卡区分首答题数，订正参与连续答对且默认依�
   }
   expect(new Set(frames.map(frame => frame[1].number)).size, '答对数字应从 0 递增到最终值').toBeGreaterThan(2);
   expect(await page.evaluate(() => Math.max(...window.completionOverflowFrames)), '统计卡入场全过程不能横向溢出').toBeLessThanOrEqual(1);
-  await expect(page.locator('#starCount')).toHaveText('0');
+  await expect(page.locator('#starCount')).toHaveText('1');
   await room.screenshot({ path: OUT + '/question-counts-3-4-1.png' });
 });
 
@@ -168,13 +169,14 @@ test('同题重复错答不增加题数，原十次错误保留且重练重新�
     await flow.select(room, flow.ANSWERS['1-2'].manners[i]); await check.click();
     await room.getByRole('button', { name: i === 4 ? '完成练习' : '下一题', exact: true }).click();
   }
+  await dismissRewardDialog(page);
   await expect(room.locator('.completion-card')).toHaveAttribute('data-result-motion', 'playing');
   await expectResults(room, [1, 0, 5]);
   await page.reload(); await expectResults(room, [1, 0, 5]);
   const raw=await page.evaluate(()=>JSON.parse(localStorage.getItem(CanranCore.unit12.progress.learningKey)));
   const round=Object.values(raw.groups).find(g=>g.signature?.includes('u12-types-v1-t04'));
   expect(round.states.reduce((sum,state)=>sum+state.attempts-Number(state.correct),0)).toBe(10);
-  await expect(page.locator('#starCount')).toHaveText('0');
+  await expect(page.locator('#starCount')).toHaveText('1');
   await expect(room.locator('.completion-card')).not.toHaveClass(/is-celebrating/);
   await room.getByRole('button', { name: '再练一轮', exact: true }).click();
   await expect(room.getByRole('list', { name: '本轮成果' })).toHaveCount(0);

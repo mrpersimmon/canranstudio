@@ -22,7 +22,7 @@ test('30张晚间图鉴、完整IPA、末组推进与刷新',async({page})=>{
  await expectVocabulary(page, words, ['dad','key','baby','hear','enjoy','yourself','ourselves','mum','myself','themselves','himself','herself','itself','yourselves','early','late','front door','half past','a quarter past','a quarter to','o’clock','birthday','year','old','first','second','third','eleventh','twelfth','sixteenth']);
  await page.reload();await expect(room.locator('#wordPageProgress')).toHaveText('5 / 5');await room.getByRole('button',{name:'下一站：单词寻宝',exact:true}).click();await expect(page).toHaveURL(/#learn\/listen/);
 });
-test('连续两次错答、两空门槛、词块撤回、提示与刷新；订正不发星',async({page})=>{
+test('连续两次错答、两空门槛、词块撤回、提示与刷新；订正后得星',async({page})=>{
  test.setTimeout(140000);await page.goto('/unit65-66/#learn/grammar');const room=page.locator('.stage-grammar'),check=room.getByRole('button',{name:'检查答案',exact:true});
  await select(room,{fills:['ourselves','myself']});
  for(let i=0;i<2;i++){await check.click();await expect(room.locator('.fb')).toHaveText(await incorrectFeedback(room));await expect(room.locator('.grammar-rule')).toBeHidden();await expect(room.locator('.is-correct')).toHaveCount(0);await page.reload();await room.getByRole('button',{name:'再试一次',exact:true}).click();}
@@ -38,7 +38,7 @@ test('连续两次错答、两空门槛、词块撤回、提示与刷新；订�
   if(i>=18)await expect(room.getByRole('region',{name:'短示范'})).toHaveCount(0);
   await select(room,a);await check.click();await expect(room.locator('.fb')).toHaveText('答对了！');await courseButton(room, i===19?"finishPractice":'下一题').click();
  }
- await expectRoundCounts(room.locator('.completion-number'), ['20','20','2']);await expect(page.locator('#starCount')).toHaveText('0');await page.reload();await expectRoundCounts(room.locator('.completion-number'), ['20','20','2']);await room.getByRole('button',{name:'再练一轮',exact:true}).click();await activity(page,'grammar');await expect(page.locator('#starCount')).toHaveText('1');
+ await expectRoundCounts(room.locator('.completion-number'), ['20','20','2']);await expect(page.locator('#starCount')).toHaveText('1');await page.reload();await expectRoundCounts(room.locator('.completion-number'), ['20','20','2']);await room.getByRole('button',{name:'再练一轮',exact:true}).click();await activity(page,'grammar');await expect(page.locator('#starCount')).toHaveText('1');
 });
 test('配对撤销、错误不消除选项、刷新保留但不代答',async({page})=>{
  await page.goto('/unit65-66/#learn/listen');const room=page.locator('.stage-listen'),check=room.getByRole('button',{name:'检查答案',exact:true});await select(room,'key');await check.click();await room.getByRole('button',{name:'下一题',exact:true}).click();
@@ -55,7 +55,7 @@ test('检查正确才领取唯一钥匙；第二题错两次的三卡为7／8／
   await check.click();await expect(room.locator('.fb')).toHaveText('答对了！');await expect(world).toHaveAttribute('data-sent',String(i===1));
   if(i===1){await page.reload();await expect(world).toHaveAttribute('data-sent','true');await expect(world.locator('.key-state')).toHaveText('已领取');await expect(world.locator('.application-key')).toHaveCount(1);}
   await courseButton(room, i===7?"finishPractice":'下一题').click();
- }await expectRoundCounts(room.locator('.completion-number'), ['7','8','2']);await expect(page.locator('#starCount')).toHaveText('0');
+ }await expectRoundCounts(room.locator('.completion-number'), ['7','8','2']);await expect(page.locator('#starCount')).toHaveText('1');
 });
 test('全部声音失效也能完成五区',async({page})=>{test.setTimeout(160000);let failures=0;await page.route(/\.(mp3|wav|ogg)(?:\?|$)/,r=>{failures++;return r.abort();});await story(page);for(const id of Object.keys(ANSWERS))await activity(page,id);await expect(page.locator('#starCount')).toHaveText('5');expect(failures).toBeGreaterThan(0);});
 test('66完整钟面、enjoy与序数参考，A6/B11练习纸',async({page})=>{

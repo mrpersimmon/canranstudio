@@ -2,6 +2,7 @@
 const {test}=require('node:test'),assert=require('node:assert/strict');
 const fs=require('node:fs'),os=require('node:os'),path=require('node:path');
 const {DatabaseSync}=require('node:sqlite'),{openStore}=require('../../server/store');
+const {completionPolicy}=require('../../core/award-rules');
 test('a progress receipt commits the star, notebook and submitted answers together, including on replay',t=>{
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'canran-learning-commit-')),store=openStore(dir),db=new DatabaseSync(path.join(dir,'learning.sqlite'));
  t.after(()=>{db.close();store.close();fs.rmSync(dir,{recursive:true,force:true});});
@@ -39,4 +40,32 @@ test('the real progress endpoint retries a failed commit without a stray star or
  const first=await(await send('progress',msg)).json(),again=await(await send('progress',msg)).json();
  assert.equal(first.ok,true);assert.equal(first.awardReviews[0].accepted,true);assert.deepEqual(first.awards,again.awards);assert.equal(first.awards.zones.listen.runId,runId);
  assert.equal(db.prepare('SELECT count(*) AS n FROM learning_submissions WHERE student=? AND run=?').get(student.id,runId).n,qs.length);
+
+ // The existing star remains in the same edition when the other zones finish under the new policy.
+ const remaining=unit.reward.zones.filter(zone=>zone.id!=='listen');
+ const newPolicy=completionPolicy(unit.reward.edition);
+ const completedClaims=Object.fromEntries(remaining.map(({id})=>{
+  const questions=unit.questions[id],runId='corrected-'+id;
+  return [id,{edition:unit.reward.edition,roundPolicy:newPolicy,runId,index:questions.length,
+   contentSignature:JSON.stringify([unit.version,questions]),
+   states:questions.map((q,i)=>questionState(q,runId,i===0?'corrected':'correct'))}];
+ }));
+ const submitClaims=async unitAwardClaims=>(await send('progress',{...msg,value:{activity:{unitAwardClaims}},observations:undefined})).json();
+ const zone=remaining[0].id,invalid=structuredClone(completedClaims[zone]);
+ invalid.states[0].correct=false;
+ const refused=await submitClaims({[zone]:invalid});
+ assert.equal(refused.awardReviews[0].reason,'evidence');
+ assert.deepEqual(refused.awards,first.awards);
+ const full=await submitClaims(completedClaims);
+ assert.ok(full.awardReviews.every(review=>review.accepted));
+ assert.equal(Object.keys(full.awards.zones).length,5);
+ assert.deepEqual(full.awards.zones.listen,first.awards.zones.listen);
+ assert.equal(full.awards.zones[zone].roundPolicy,newPolicy);
+ assert.ok(full.awards.firstFullStarAt);
+ const perfectReplay=structuredClone(completedClaims[zone]);
+ perfectReplay.runId='later-perfect';
+ perfectReplay.states=unit.questions[zone].map(q=>questionState(q,perfectReplay.runId,'correct'));
+ const replay=await submitClaims({[zone]:perfectReplay});
+ assert.equal(replay.awardReviews[0].accepted,true);
+ assert.deepEqual(replay.awards,full.awards,'a later round cannot replace the first star or full-card date');
 });

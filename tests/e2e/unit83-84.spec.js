@@ -25,7 +25,7 @@ test('36张行前图鉴、完整IPA、末组推进与刷新',async({page})=>{
  await expectVocabulary(page, words, ['mess','pack','suitcase','leave','already','just','yet','ever','never','before','untidy','living room','fruit','bananas','oranges','peaches','apples','vegetables','lettuce','cabbage','peas','beans','meat','beef','lamb','steak','chicken','milk','tea','coffee','wine','beer','packed','had','lived','holiday']);
  await page.reload();await expect(room.locator('#wordPageProgress')).toHaveText('6 / 6');await room.getByRole('button',{name:'下一站：单词寻宝',exact:true}).click();await expect(page).toHaveURL(/#learn\/listen/);
 });
-test('连续两次错答、词块撤回、提示与刷新；订正不发星',async({page})=>{
+test('连续两次错答、词块撤回、提示与刷新；订正后得星',async({page})=>{
  test.setTimeout(140000);await page.goto('/unit83-84/#learn/grammar');const room=page.locator('.stage-grammar'),check=room.getByRole('button',{name:'检查答案',exact:true});
 
  for(let i=0;i<2;i++){await select(room,'还完全没收拾');await check.click();await expect(room.locator('.fb')).toHaveText(await incorrectFeedback(room));await expect(room.locator('.grammar-rule')).toBeHidden();await expect(room.locator('.is-correct')).toHaveCount(0);await page.reload();await room.getByRole('button',{name:'再试一次',exact:true}).click();}
@@ -40,7 +40,7 @@ test('连续两次错答、词块撤回、提示与刷新；订正不发星',asy
   if(i>=18)await expect(room.getByRole('region',{name:'短示范'})).toHaveCount(0);
   await select(room,a);await check.click();await expect(room.locator('.fb')).toHaveText('答对了！');await courseButton(room, i===21?"finishPractice":'下一题').click();
  }
- await expectRoundCounts(room.locator('.completion-number'), ['22','22','2']);await expect(page.locator('#starCount')).toHaveText('0');await page.reload();await expectRoundCounts(room.locator('.completion-number'), ['22','22','2']);await room.getByRole('button',{name:'再练一轮',exact:true}).click();await activity(page,'grammar');await expect(page.locator('#starCount')).toHaveText('1');
+ await expectRoundCounts(room.locator('.completion-number'), ['22','22','2']);await expect(page.locator('#starCount')).toHaveText('1');await page.reload();await expectRoundCounts(room.locator('.completion-number'), ['22','22','2']);await room.getByRole('button',{name:'再练一轮',exact:true}).click();await activity(page,'grammar');await expect(page.locator('#starCount')).toHaveText('1');
 });
 test('配对撤销、错误不消除选项、刷新保留但不代答',async({page})=>{
  await page.goto('/unit83-84/#learn/listen');const room=page.locator('.stage-listen'),check=room.getByRole('button',{name:'检查答案',exact:true});await select(room,'pack');await check.click();await room.getByRole('button',{name:'下一题',exact:true}).click();
@@ -58,7 +58,7 @@ test('检查正确才登记行前记录；第二题错两次的三卡为7／8／
   await check.click();await expect(room.locator('.fb')).toHaveText('答对了！');await expect(world).toHaveAttribute('data-opened',String([0,2].includes(i)));
   if([0,2].includes(i)){await page.reload();await expect(world).toHaveAttribute('data-opened','true');await expect(world.locator('.diary-page strong')).toHaveText(i===0?'Packing recorded':'Milk recorded');if(i===2)await expect(world.locator('.diary-page span')).toContainText('刚喝过牛奶');}
   await courseButton(room, i===7?"finishPractice":'下一题').click();
- }await expectRoundCounts(room.locator('.completion-number'), ['7','8','2']);await expect(page.locator('#starCount')).toHaveText('0');
+ }await expectRoundCounts(room.locator('.completion-number'), ['7','8','2']);await expect(page.locator('#starCount')).toHaveText('1');
 });
 test('两处填空未完成时不允许提交；刷新不代答',async({page})=>{
  test.setTimeout(90000);await page.goto('/unit83-84/#learn/exam');const room=page.locator('.stage-exam'),check=room.getByRole('button',{name:'检查答案',exact:true});

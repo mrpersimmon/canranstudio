@@ -21,7 +21,7 @@ for(const device of devices)test(`${device.name}：固定翻组、简短错答�
   for(let i=0;i<3;i++)await words.getByRole('button',{name:'下一组',exact:true}).click();await expect(words.getByRole('button',{name:'下一站：单词寻宝',exact:true})).toBeInViewport({ratio:1});
   await expect(words.locator('.learning-word-destination')).toHaveText('接下来：单词寻宝');
   await words.getByRole('button',{name:'下一站：单词寻宝',exact:true}).click();const room=p.locator('.stage-listen');
-  await expect(room.locator('.fb')).toHaveText('本组每题一次答对，可点亮一颗星。');
+  await expect(room.locator('.fb')).toHaveText('本组全部答对得一颗星，订正也算。');
   await flow.select(room,{pairs:[['coat','连衣裙'],['dress','外套'],['skirt','半身裙']]});await room.getByRole('button',{name:'检查答案',exact:true}).click();
   await expect(room.locator('.fb')).toHaveText('答错了，再试试。');await room.getByRole('button',{name:'再试一次',exact:true}).click();
   // Matching retries preserve correct pairs; clicking that same pair again
@@ -30,9 +30,9 @@ for(const device of devices)test(`${device.name}：固定翻组、简短错答�
   await flow.activity(p,'1-2','listen',{base:base.slice(0,-1),navigate:false});
   const milestones=p.locator('.learning-milestones');
   await expect(milestones).toHaveAttribute('aria-label','学习进度：已学 1 / 5 个阶段');
-  await expect(milestones.getByRole('listitem').first()).toHaveAttribute('aria-label',/词汇：已学完，未获星/);
-  await expect(milestones.locator('.is-complete')).toHaveCount(0);await expect(p.locator('#starCount')).toHaveText('0');
-  await expect(room.locator('.stat-streak img')).toBeVisible();await expect(room.locator('.completion-award')).toHaveText('已完成！再练一轮全对，可点亮星星。');
+  await expect(milestones.getByRole('listitem').first()).toHaveAttribute('aria-label',/词汇：已获星/);
+  await expect(milestones.locator('.is-complete')).toHaveCount(1);await expect(p.locator('#starCount')).toHaveText('1');
+  await expect(room.locator('.stat-streak img')).toBeVisible();await expect(room.locator('.completion-award')).toContainText('你订正了 1 题');
   await expect(room.locator('.station-destination')).toHaveText('接下来：相遇小剧场');
   const before=await saved(p);await p.getByRole('button',{name:'更多学习操作'}).click();await p.getByRole('button',{name:'学习记录',exact:true}).click();
   const notebook=p.getByRole('dialog',{name:'学习记录',exact:true});await expect(notebook.locator('.learning-record-group[open]')).toContainText('单词寻宝');await expect(notebook).toContainText('本轮订正完成');
@@ -40,11 +40,11 @@ for(const device of devices)test(`${device.name}：固定翻组、简短错答�
   await p.screenshot({path:info.outputPath('records.png'),scale:'css'});const notebookBox=await notebook.boundingBox();await p.mouse.click(notebookBox.x-5,notebookBox.y+20);await expect(notebook).not.toBeVisible();expect(await saved(p)).toEqual(before);
   await p.getByRole('button',{name:'更多学习操作'}).click();await p.getByRole('button',{name:'回看本轮答题',exact:true}).click();await expect(room.locator('.fb')).toHaveText('订正后答对');
   await room.getByRole('button',{name:'返回结果',exact:true}).click();expect(await saved(p)).toEqual(before);
-  await room.getByRole('button',{name:'再练一轮',exact:true}).click();await expect(p.getByRole('list',{name:'学习进度：已学 1 / 5 个阶段',exact:true})).toBeVisible();await expect(p.locator('#starCount')).toHaveText('0');
+  await room.getByRole('button',{name:'再练一轮',exact:true}).click();await expect(p.getByRole('list',{name:'学习进度：已学 1 / 5 个阶段',exact:true})).toBeVisible();await expect(p.locator('#starCount')).toHaveText('1');
   await p.getByRole('button',{name:'更多学习操作'}).click();await p.getByRole('button',{name:'学习记录',exact:true}).click();await expect(notebook).toContainText('此前订正完成');await notebook.press('Escape');
   await p.reload();await courseReadyForAssertions(p);
-  await expect(milestones.getByRole('listitem').first()).toHaveAttribute('aria-label',/词汇：已学完，未获星/);
-  await expect(milestones.locator('.is-complete')).toHaveCount(0);await expect(room.locator('.progress-copy')).toHaveText('第 1 / 5 题');
+  await expect(milestones.getByRole('listitem').first()).toHaveAttribute('aria-label',/词汇：已获星/);
+  await expect(milestones.locator('.is-complete')).toHaveCount(1);await expect(room.locator('.progress-copy')).toHaveText('第 1 / 5 题');
  }finally{await s.context.close();}
 });
 

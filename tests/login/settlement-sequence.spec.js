@@ -117,7 +117,7 @@ test('同步失败不拦本机得星，恢复后的真实确认不重新弹卡�
  }finally{await courseResponse(p,progressPath).catch(()=>{});await student.context.close();}
 });
 
-test('有错订正后只显示一次结算，不弹纪念卡也不飞星',async({page,browser},info)=>{
+test('订正轮次飞星，关闭纪念卡后仅显示一次结算',async({page,browser},info)=>{
  test.setTimeout(90000);
  const student=await openStudent(page,browser,'结算顺序订正班'),p=student.page;
  try{
@@ -130,12 +130,17 @@ test('有错订正后只显示一次结算，不弹纪念卡也不飞星',async(
   await expect(room.getByRole('status')).toHaveText('答错了，再试试。');
   await room.getByRole('button',{name:'再试一次',exact:true}).click();
   await tasks.activity(p,'3-4','reply',options);
+  await expect(reveal(p)).toHaveAttribute('data-kind','earned');
+  await expect(reveal(p)).toHaveAttribute('data-dismissible','true');
+  await reveal(p).press('Escape');
   await expect(result(p)).toHaveAttribute('data-result-motion','finished');
   await expect(result(p).locator('.stat-incorrect .completion-number')).toHaveText('1');
   await expect(reveal(p)).not.toBeVisible();
-  await expect(p.locator('#starCount')).toHaveText('0');
+  await expect(p.locator('#starCount')).toHaveText('1');
+  await expect(result(p).locator('.award-round-result')).toHaveAttribute('data-perfect','false');
   const frames=await p.evaluate(()=>window.settlementFrames);
-  expect(frames.filter(frame=>frame.modal)).toEqual([]);
+  expect(frames.some(frame=>frame.flight)).toBe(true);
+  expect(frames.filter(frame=>frame.modal&&frame.visible)).toEqual([]);
   expect(playingRuns(frames)).toBe(1);
   await p.screenshot({path:info.outputPath('corrected-round-one-result.png')});
  }finally{await student.context.close();}

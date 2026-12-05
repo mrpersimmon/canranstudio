@@ -15,7 +15,7 @@ test('单选连续错答、订正、刷新和重练保留实际统计与旧星',
  test.setTimeout(150000);await page.goto('/unit25-26/#learn/grammar');const room=page.locator('.stage-grammar'),check=room.getByRole('button',{name:'检查答案',exact:true});
  for(let i=0;i<2;i++){await select(room,'a');await check.click();await expect(room.locator('.fb')).toHaveText(await incorrectFeedback(room));if(i===0)await room.getByRole('button',{name:'再试一次',exact:true}).click();}
  await page.reload();await expect(room.locator('.fb')).toHaveText(await incorrectFeedback(room));await room.getByRole('button',{name:'再试一次',exact:true}).click();await expect(check).toBeDisabled();await select(room,'the');await check.click();await room.getByRole('button',{name:'下一题',exact:true}).click();
- await activity(page,'grammar',{expectPerfect:false});await expectRoundCounts(room.locator('.completion-number'), ['13','13','2']);await expect(page.locator('#starCount')).toHaveText('0');await room.getByRole('button',{name:'再练一轮',exact:true}).click();await activity(page,'grammar');await expect(page.locator('#starCount')).toHaveText('1');
+ await activity(page,'grammar',{expectPerfect:false});await expectRoundCounts(room.locator('.completion-number'), ['13','13','2']);await expect(page.locator('#starCount')).toHaveText('1');await room.getByRole('button',{name:'再练一轮',exact:true}).click();await activity(page,'grammar');await expect(page.locator('#starCount')).toHaveText('1');
  await room.getByRole('button',{name:'再练一轮',exact:true}).click();await select(room,'a');await check.click();await page.reload();await expect(page.locator('#starCount')).toHaveText('1');
 });
 for(const width of [320,390,768,1280])test('完整厨房、原文叙述与逐句中文 '+width,async({page},info)=>{

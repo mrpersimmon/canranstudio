@@ -47,7 +47,7 @@ test('15句课文完整历史：找到茶叶与杯子、最后水开；原文没
  for(const width of [390,1280]){await page.setViewportSize({width,height:844});await page.reload();const box=await room.getByRole('log').boundingBox();await expect.poll(async()=>{const last=await room.locator('.bubble-row').last().locator('.btext').boundingBox();return last.y>=box.y&&last.y+last.height<=box.y+box.height;}).toBe(true);}
 });
 
-test('语法反复错答、部分填空、撤回、提示与刷新；订正不发星，重练可获星',async({page})=>{
+test('语法反复错答、部分填空、撤回、提示与刷新；订正后得星，重练不重复发星',async({page})=>{
  test.setTimeout(70000);await page.goto('/unit43-44/#learn/grammar');const room=page.locator('.stage-grammar'),check=room.getByRole('button',{name:'检查答案',exact:true});
  await expect(room.getByRole('region',{name:'短示范'})).toContainText('I can read this book.');
  for(let i=0;i<2;i++){await select(room,'必须');await check.click();await expect(room.locator('.fb')).toHaveText(await incorrectFeedback(room));await expect(room.locator('.grammar-rule')).toBeHidden();await expect(room.locator('.is-correct')).toHaveCount(0);await page.reload();await room.getByRole('button',{name:'再试一次',exact:true}).click();}
@@ -67,7 +67,7 @@ test('语法反复错答、部分填空、撤回、提示与刷新；订正不�
   await expect.poll(()=>room.locator('img').evaluateAll(imgs=>imgs.every(i=>i.complete&&i.naturalWidth>0))).toBe(true);
   await select(room,answer);await check.click();await expect(room.locator('.fb')).toHaveText('答对了！');await courseButton(room, i===11?"finishPractice":'下一题').click();
  }
- await expectRoundCounts(room.locator('.completion-number'), ['12','12','2']);await expect(page.locator('#starCount')).toHaveText('0');await page.reload();await expectRoundCounts(room.locator('.completion-number'), ['12','12','2']);
+ await expectRoundCounts(room.locator('.completion-number'), ['12','12','2']);await expect(page.locator('#starCount')).toHaveText('1');await page.reload();await expectRoundCounts(room.locator('.completion-number'), ['12','12','2']);
  await room.getByRole('button',{name:'再练一轮',exact:true}).click();await activity(page,'grammar');await expect(page.locator('#starCount')).toHaveText('1');
 });
 
@@ -82,7 +82,7 @@ test('场景第三题错两次：3／5／2；杯子仅检查正确后移动，�
   if(i===4)await expect(room.locator('.practice-finish')).toHaveCount(0);
   await courseButton(room, i===4?"finishPractice":'下一题').click();
  }
- await expectRoundCounts(room.locator('.completion-number'), ['3','5','2']);await expect(page.locator('#starCount')).toHaveText('0');
+ await expectRoundCounts(room.locator('.completion-number'), ['3','5','2']);await expect(page.locator('#starCount')).toHaveText('1');
 });
 
 test('配对部分不能检查；已配可撤销；刷新不代答',async({page})=>{

@@ -73,7 +73,7 @@ test('十二题循序学习，are 与 am 不混教，提示和错答保留，结
     if (i >= 10) {
       await expect(room.getByRole('region', { name: '短示范' })).toHaveCount(0);
       await expect(room.locator('.grammar-phase')).toHaveCount(0);
-      await expect(room.locator('.fb')).toHaveText(/^(本组每题一次答对，可点亮一颗星。)?$/);
+      await expect(room.locator('.fb')).toHaveText(/^(本组全部答对得一颗星，订正也算。)?$/);
     }
     await flow.select(room, answer); await check.click();
     await expect(room.locator('.fb')).toHaveText('答对了！');

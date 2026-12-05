@@ -19,7 +19,7 @@ test('26张图鉴、完整IPA、末组推进与刷新',async({page})=>{
  for(let i=0;i<5;i++){await expect(room.locator('.unit-word')).toHaveCount(i===4?2:6);words.push(...await room.locator('.unit-word strong').allTextContents());expect(await room.locator('.word-phonetic').evaluateAll(els=>els.every(e=>getComputedStyle(e).fontFamily.startsWith('Arial')))).toBe(true);if(i<4)await courseButton(room, "nextWords").click();}
  await expectVocabulary(page, words, ['attendant','bring','garage','crash','lamp-post','repair','try','brought','mechanic','ready','yet','still','finish','truth','bought','found','got','had','heard','left','lost','made','met','sent','swept','told']);await page.reload();await expect(room.locator('#wordPageProgress')).toHaveText('5 / 5');await room.getByRole('button',{name:'下一站：单词寻宝',exact:true}).click();await expect(page).toHaveURL(/#learn\/listen/);
 });
-test('连续错答、词块撤回、提示与刷新；订正不发星',async({page})=>{
+test('连续错答、词块撤回、提示与刷新；订正后得星',async({page})=>{
  test.setTimeout(140000);await page.goto('/unit87-88/#learn/grammar');const room=page.locator('.stage-grammar'),check=room.getByRole('button',{name:'检查答案',exact:true});
  for(let i=0;i<2;i++){await select(room,'过去某一天几点丢的');await check.click();await expect(room.locator('.fb')).toHaveText(await incorrectFeedback(room));await expect(room.locator('.grammar-rule')).toBeHidden();await expect(room.locator('.is-correct')).toHaveCount(0);await page.reload();await room.getByRole('button',{name:'再试一次',exact:true}).click();}
  for(const[i,a]of ANSWERS.grammar.entries()){
@@ -36,7 +36,7 @@ test('连续错答、词块撤回、提示与刷新；订正不发星',async({pa
   if(i===5){await room.getByRole('button',{name:'给点线索',exact:true}).click();await page.reload();await expect(room.locator('.practice-hint')).toBeVisible();}
   if(i>=14)await expect(room.getByRole('region',{name:'短示范'})).toHaveCount(0);
   await select(room,a);await check.click();await expect(room.locator('.fb')).toHaveText('答对了！');await courseButton(room, i===17?"finishPractice":'下一题').click();
- }await expectRoundCounts(room.locator('.completion-number'), ['18','18','2']);await expect(page.locator('#starCount')).toHaveText('0');await page.reload();await expectRoundCounts(room.locator('.completion-number'), ['18','18','2']);await room.getByRole('button',{name:'再练一轮',exact:true}).click();await activity(page,'grammar');await expect(page.locator('#starCount')).toHaveText('1');
+ }await expectRoundCounts(room.locator('.completion-number'), ['18','18','2']);await expect(page.locator('#starCount')).toHaveText('1');await page.reload();await expectRoundCounts(room.locator('.completion-number'), ['18','18','2']);await room.getByRole('button',{name:'再练一轮',exact:true}).click();await activity(page,'grammar');await expect(page.locator('#starCount')).toHaveText('1');
 });
 test('配对撤销、错误不消除选项、刷新保留但不代答',async({page})=>{
  await page.goto('/unit87-88/#learn/listen');const room=page.locator('.stage-listen'),check=room.getByRole('button',{name:'检查答案',exact:true});for(let i=0;i<2;i++){await select(room,ANSWERS.listen[i]);await check.click();await room.getByRole('button',{name:'下一题',exact:true}).click();}
@@ -50,7 +50,7 @@ test('检查正确才更新维修记录；第二题错两次三卡为7／8／2',
   if(i===1)for(let k=0;k<2;k++){await select(room,['We','haven’t','repaired','your car']);await check.click();await expect(room.locator('.fb')).toHaveText(await incorrectFeedback(room));await expect(world).toHaveAttribute('data-opened','false');await page.reload();await room.getByRole('button',{name:'再试一次',exact:true}).click();for(const token of ['your car','repaired','haven’t','We'])await room.getByRole('button',{name:'撤回 '+token,exact:true}).click();}
   await select(room,ANSWERS.apply[i]);await expect(world).toHaveAttribute('data-opened','false');if(i===1){await page.reload();await expect(world).toHaveAttribute('data-opened','false');}await check.click();await expect(room.locator('.fb')).toHaveText('答对了！');await expect(world).toHaveAttribute('data-opened',String([0,1].includes(i)));
   if([0,1].includes(i)){await page.reload();await expect(world).toHaveAttribute('data-opened','true');await expect(world.locator('.record-page strong')).toHaveText(i===0?'Car A · 维修中':'Car B · 留言已写好');}await courseButton(room, i===7?"finishPractice":'下一题').click();
- }await expectRoundCounts(room.locator('.completion-number'), ['7','8','2']);await expect(page.locator('#starCount')).toHaveText('0');
+ }await expectRoundCounts(room.locator('.completion-number'), ['7','8','2']);await expect(page.locator('#starCount')).toHaveText('1');
 });
 test('两处填空未完成时不允许提交；刷新不代答',async({page})=>{
  test.setTimeout(90000);await page.goto('/unit87-88/#learn/exam');const room=page.locator('.stage-exam'),check=room.getByRole('button',{name:'检查答案',exact:true});for(let i=0;i<4;i++){await select(room,ANSWERS.exam[i]);await check.click();await expect(room.locator('.fb')).toHaveText('答对了！');await room.getByRole('button',{name:'下一题',exact:true}).click();}await room.getByRole('group',{name:'第1处填空',exact:true}).getByRole('button',{name:'met',exact:true}).click();await expect(check).toBeDisabled();await page.reload();await expect(check).toBeDisabled();await expectNoVerdict(room.locator('.fb'));await room.getByRole('group',{name:'第2处填空',exact:true}).getByRole('button',{name:'met',exact:true}).click();await expect(check).toBeEnabled();await check.click();await expect(room.locator('.fb')).toHaveText('答对了！');

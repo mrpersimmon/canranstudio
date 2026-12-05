@@ -190,7 +190,7 @@ for (const { name, serviceWorkers, unwritable } of [
     await expect(screen.locator('#starCount')).toHaveText('1');
     await p.reload();
     await flow.activity(p, '1-2', 'manners', { base: base.replace(/\/$/, '') });
-    await expect(p.locator('#starCount')).toHaveText('1');
+    await expect(p.locator('#starCount')).toHaveText('2');
     const corrected=room.locator('.completion-stats .stat-incorrect');
     await expect(corrected.locator('.completion-stat-label')).toHaveText('订正完成');
     await expect(corrected.locator('.completion-number')).toHaveText('1');

@@ -10,7 +10,7 @@ const { sharedArtObjects } = require('../scripts/shared-svg-transfer');
 const progress = require('./progress');
 const learning = require('./learning');
 const { createManagement } = require('./management');
-const { validClaim } = require('../core/award-rules');
+const { validClaim, supportsPolicy } = require('../core/award-rules');
 const { createAwardBook } = require('../scripts/award-book-bundle');
 const { createCourseJourney } = require('../scripts/course-journey-bundle');
 const {retainPackages}=require('./bundles');
@@ -326,7 +326,8 @@ async function createApp({ root = path.resolve(__dirname, '..'), dataDir = path.
           const awardReviews = Object.entries(input.value?.activity?.unitAwardClaims || {}).flatMap(([zone, claim]) => {
             if (!unit.reward?.zones.some(item=>item.id===zone) || typeof claim?.runId !== 'string' || !claim.runId || claim.runId.length>100 || typeof claim.edition!=='string' || claim.edition.length>100) return [];
             const accepted=validClaim(unit,zone,claim);
-            return [{zone,runId:claim.runId,edition:claim.edition,accepted,...(!accepted?{reason:claim.edition!==unit.reward.edition||claim.roundPolicy!==unit.reward.edition?'version':'evidence'}:{})}];
+            const sameVersion = claim.edition === unit.reward.edition && supportsPolicy(unit.reward.edition, claim.roundPolicy);
+            return [{zone,runId:claim.runId,edition:claim.edition,accepted,...(!accepted?{reason:sameVersion?'evidence':'version'}:{})}];
           });
           return json(response,{ok:true,awards,awardReviews});
         }

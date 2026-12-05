@@ -42,14 +42,14 @@ test('错两次、刷新、撤销、线索与重练：错误不会被洗掉',asy
   if(i===6){await room.getByRole('button',{name:'给点线索',exact:true}).click();await page.reload();await expect(room.locator('.practice-hint')).toBeVisible();}
   await select(room,a);await check.click();await expect(room.locator('.fb')).toHaveText('答对了！');await courseButton(room, i===17?"finishPractice":'下一题').click();
  }
- await expectRoundCounts(room.locator('.completion-number'), ['18','18','2']);await expect(page.locator('#starCount')).toHaveText('0');await page.reload();await expectRoundCounts(room.locator('.completion-number'), ['18','18','2']);await room.getByRole('button',{name:'再练一轮',exact:true}).click();await activity(page,'grammar');await expect(page.locator('#starCount')).toHaveText('1');
+ await expectRoundCounts(room.locator('.completion-number'), ['18','18','2']);await expect(page.locator('#starCount')).toHaveText('1');await page.reload();await expectRoundCounts(room.locator('.completion-number'), ['18','18','2']);await room.getByRole('button',{name:'再练一轮',exact:true}).click();await activity(page,'grammar');await expect(page.locator('#starCount')).toHaveText('1');
 });
 test('应用第二题错两次：未检查不登记、刷新保持、结算7／8／2',async({page})=>{
  test.setTimeout(120000);await page.goto('/unit91-92/#learn/apply');const room=page.locator('.stage-apply'),check=room.getByRole('button',{name:'检查答案',exact:true}),world=room.locator('.future-application');
  for(const[i,a]of ANSWERS.apply.entries()){
   if(i===1){await expect(room.locator('.practice-context')).toContainText('Conversation day: 10 June');for(let k=0;k<2;k++){await select(room,'6月11日上午');await check.click();await expect(world).toHaveAttribute('data-recorded','false');await page.reload();await room.getByRole('button',{name:'再试一次',exact:true}).click();}}
   await select(room,a);await expect(world).toHaveAttribute('data-recorded','false');await check.click();await expect(room.locator('.fb')).toHaveText('答对了！');await expect(world).toHaveAttribute('data-recorded','true');if(i===1){await page.reload();await expect(world).toHaveAttribute('data-recorded','true');await expect(world).toContainText('Ian · 11 June · afternoon');}await courseButton(room, i===7?"finishPractice":'下一题').click();
- }await expectRoundCounts(room.locator('.completion-number'), ['7','8','2']);await expect(page.locator('#starCount')).toHaveText('0');
+ }await expectRoundCounts(room.locator('.completion-number'), ['7','8','2']);await expect(page.locator('#starCount')).toHaveText('1');
 });
 test('声音全部失败仍能完成五区',async({page})=>{test.setTimeout(240000);await page.addInitScript(()=>{window.testSoundFailures=0;HTMLMediaElement.prototype.play=function(){window.testSoundFailures++;return Promise.reject(new DOMException('Simulated unavailable audio','NotSupportedError'));};});await page.route(/\.(mp3|wav|ogg)(?:\?|$)/,r=>r.abort());await story(page);for(const id of Object.keys(ANSWERS))await activity(page,id);await expect(page.locator('#starCount')).toHaveText('5');expect(await page.evaluate(()=>window.testSoundFailures)).toBeGreaterThan(0);});
 test('打印练习纸保留12题且可见，结束打印恢复学习页面',async({page},info)=>{

@@ -1,7 +1,7 @@
 (function(core){
 'use strict';
 // Keep the old 15 completion-stars as history, never as a claim for five new
-// zero-error awards. New runners have new keys and question ids.
+// zone awards. New runners have new keys and question ids.
 const required={l1:['listen'],l2:['text','roles'],l3:['doare','give','needs','pouch','either'],l4:['subjects','fill','choice','trans'],l5:['exam']};
 const titles={listen:'听音寻宝',text:'老板与客人',roles:'故事小侦探',doare:'问话小帮手',give:'交接小帮手',needs:'餐桌小任务',pouch:'表达小锦囊',either:'心声接力',subjects:'分拣小能手',fill:'动词换装间',choice:'句子检查站',trans:'词块拼装台',exam:'采购小挑战'};
 function preserve(practice,unit){
@@ -29,7 +29,7 @@ function show(practice,surface){
  const stars=hasCertificate?15:Object.values(required).reduce((sum,ids)=>sum+Math.floor(ids.filter(passed).length/ids.length*3),0);
  const details=document.createElement('details');details.className='offline-task legacy-learning';
  const summary=document.createElement('summary');summary.textContent='旧版学习记录与证书';
- const result=document.createElement('p');result.textContent=`旧版已获 ${stars} / 15 颗完成星。记录保留；本版五颗星分别记录五个答题区的整轮零错表现。`;
+ const result=document.createElement('p');result.textContent=`旧版已获 ${stars} / 15 颗完成星。旧记录已保留。现在每完成一个答题区可得一颗星，订正也算。`;
  const names=document.createElement('p');names.textContent='已完成：'+completed.map(id=>titles[id]).join('、');details.append(summary,result,names);
  const name=legacy.activity?.unitName;
  if(typeof name==='string'&&name.trim()){const label=document.createElement('p');label.className='legacy-name';label.textContent='原领证姓名：'+name;details.append(label);}

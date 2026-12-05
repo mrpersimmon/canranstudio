@@ -74,7 +74,7 @@ test('十题完成：拼句撤回、逐空选择、配对、提示、错答和�
   const cards = room.getByRole('list', { name: '本轮成果', exact: true });
   await expect(cards.locator('li')).toHaveCount(3);
   await expectRoundCounts(cards.locator('.completion-number'), ['7', '10', '1']);
-  await expect(page.locator('#starCount')).toHaveText('0');
+  await expect(page.locator('#starCount')).toHaveText('1');
   await expectResultIcons(room);
   await page.reload(); await expectRoundCounts(cards.locator('.completion-number'), ['7', '10', '1']);
   await room.getByRole('button', { name: '下一站：认领柜台', exact: true }).click();
@@ -117,7 +117,7 @@ test('旧综合挑战全对升级：保留九题学习记录，新两题不代�
     await courseButton(room, i ? "finishExam" : '下一题').click();
   }
   await expect(page.locator('#starCount')).toHaveText('0');
-  await expect(page.locator('dialog.award-reveal[open]')).toContainText('课程已升级');
+  await expect(page.locator('dialog.award-reveal[open]')).toContainText('旧轮记录已保留');
   // Even this no-flight reminder has a real entrance before it can close.
   await dismissRewardDialog(page);
   await room.getByRole('button', { name: '再练一轮', exact: true }).click();

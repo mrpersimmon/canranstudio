@@ -8,13 +8,14 @@ test('the keepsake page has no duplicate star-progress section',async({page})=>{
   await expect(frame.locator('.story-award-tasks')).toHaveCount(0);
   await expect(page.getByRole('button',{name:'星星进度',exact:true})).toHaveCount(0);
 });
-test('a corrected completion without a star never shows a green milestone check',async({page})=>{
+test('a corrected completion earns one star and marks the completed milestone',async({page})=>{
   await page.goto('/?'+new URLSearchParams({unit:'unit1-2',page:'result:exam',state:'corrected',device:devices[0].id}));
   await expect(page.locator('#loading')).toBeHidden({timeout:30000});
   const frame=page.frameLocator('#frame-shell iframe:not(.pending)');
-  await expect(frame.locator('#starCount')).toHaveText('0');
+  await expect(frame.locator('#starCount')).toHaveText('1');
+  await expect(frame.locator('.award-round-result:visible')).toHaveAttribute('data-perfect','false');
   await expect(frame.locator('.learning-course')).toContainText('已学 1/5');
-  await expect(frame.locator('.learning-milestones .is-complete')).toHaveCount(0);
+  await expect(frame.locator('.learning-milestones .is-complete')).toHaveCount(1);
 });
 for(const device of devices){
   test('milestones reflect earned stars across Lessons 1–6 on '+device.name,async({page},info)=>{

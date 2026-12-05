@@ -24,7 +24,7 @@ test('24张日常图鉴完整、IPA、末组推进与刷新',async({page})=>{
  await expectVocabulary(page, words, ['live','stay','home','housework','lunch','afternoon','usually','together','evening','arrive','night','morning','noon','homework','dust','make the bed','shave','listen','clean','wash','type','read','watch','go to bed']);
  await page.reload();await expect(room.locator('#wordPageProgress')).toHaveText('4 / 4');await room.getByRole('button',{name:'下一站：单词寻宝',exact:true}).click();await expect(page).toHaveURL(/#learn\/listen/);
 });
-test('语法错两次、部分填空、撤回、提示及刷新；订正不发星',async({page})=>{
+test('语法错两次、部分填空、撤回、提示及刷新；订正后得星',async({page})=>{
  test.setTimeout(100000);await page.goto('/unit55-56/#learn/grammar');const room=page.locator('.stage-grammar'),check=room.getByRole('button',{name:'检查答案',exact:true});
  for(let i=0;i<2;i++){if(i===0)await select(room,{fills:['plays','play']});await check.click();await expect(room.locator('.fb')).toHaveText(await incorrectFeedback(room));await expect(room.locator('.grammar-rule')).toBeHidden();await expect(room.locator('.is-correct')).toHaveCount(0);await page.reload();await room.getByRole('button',{name:'再试一次',exact:true}).click();}
  for(const[i,a]of ANSWERS.grammar.entries()){
@@ -39,7 +39,7 @@ test('语法错两次、部分填空、撤回、提示及刷新；订正不发�
   if([10,11,12,14].includes(i))await expect(room.getByRole('region',{name:'短示范'})).toHaveCount(0);
   await select(room,a);await check.click();await expect(room.locator('.fb')).toHaveText('答对了！');await courseButton(room, i===14?"finishPractice":'下一题').click();
  }
- await expectRoundCounts(room.locator('.completion-number'), ['15','15','2']);await expect(page.locator('#starCount')).toHaveText('0');await page.reload();await expectRoundCounts(room.locator('.completion-number'), ['15','15','2']);await room.getByRole('button',{name:'再练一轮',exact:true}).click();await activity(page,'grammar');await expect(page.locator('#starCount')).toHaveText('1');
+ await expectRoundCounts(room.locator('.completion-number'), ['15','15','2']);await expect(page.locator('#starCount')).toHaveText('1');await page.reload();await expectRoundCounts(room.locator('.completion-number'), ['15','15','2']);await room.getByRole('button',{name:'再练一轮',exact:true}).click();await activity(page,'grammar');await expect(page.locator('#starCount')).toHaveText('1');
 });
 test('配对可撤销、错项不消除、刷新不代答',async({page})=>{
  await page.goto('/unit55-56/#learn/listen');const room=page.locator('.stage-listen'),check=room.getByRole('button',{name:'检查答案',exact:true});
@@ -56,7 +56,7 @@ test('日程记录只在检查正确后完成，订正统计为4／8／2',async(
   await check.click();await expect(room.locator('.fb')).toHaveText('答对了！');await expect(world).toHaveAttribute('data-sent',String(i===7));
   if(i===7){await page.reload();await expect(world).toHaveAttribute('data-sent','true');await expect(world.locator('.family-prop')).toHaveAttribute('src',/schedule-complete/);}
   await courseButton(room, i===7?"finishPractice":'下一题').click();
- }await expectRoundCounts(room.locator('.completion-number'), ['4','8','2']);await expect(page.locator('#starCount')).toHaveText('0');
+ }await expectRoundCounts(room.locator('.completion-number'), ['4','8','2']);await expect(page.locator('#starCount')).toHaveText('1');
 });
 test('全部声音失效也能完成五区',async({page})=>{test.setTimeout(150000);let failures=0;await page.route(/\.(mp3|wav|ogg)(?:\?|$)/,r=>{failures++;return r.abort();});await story(page);for(const id of Object.keys(ANSWERS))await activity(page,id);await expect(page.locator('#starCount')).toHaveText('5');expect(failures).toBeGreaterThan(0);});
 test('Lesson56十二幅活动与序数词、五加十一组书写材料',async({page})=>{

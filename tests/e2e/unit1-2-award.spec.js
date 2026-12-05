@@ -18,7 +18,7 @@ test('新纪念卡显示五个答题区，未获星时没有满星日期', async
   await expect(page.locator('#starCountWrap')).toContainText('/5');
 });
 
-test('错答订正、刷新不获星；重练整区零错才获星，已获星不会被新错答撤回', async ({ page }) => {
+test('订正完成获星，刷新与重练不多发，新错答不撤星', async ({ page }) => {
   test.setTimeout(90000);
   await page.goto('/unit1-2/#learn/trans'); const room = page.locator('.stage-trans');
   await room.getByRole('button', { name:'This is your book.', exact:true }).click();
@@ -28,7 +28,7 @@ test('错答订正、刷新不获星；重练整区零错才获星，已获星�
   await expect(room.getByRole('button', { name:'再试一次', exact:true })).toBeVisible();
   await room.getByRole('button', { name:'再试一次', exact:true }).click();
   await finishZone(page, 'trans');
-  await expect(page.locator('#starCount')).toHaveText('0');
+  await expect(page.locator('#starCount')).toHaveText('1');
   await expectCorrectedCompletion(room);
   await room.getByRole('button', { name:'再练一轮', exact:true }).click();
   await finishZone(page, 'trans');

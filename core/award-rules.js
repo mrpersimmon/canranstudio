@@ -8,14 +8,18 @@
   const record = value => value && typeof value === 'object' && !Array.isArray(value);
   const signature = value => JSON.stringify(value, (key, item) => key === 'hint' ? undefined
     : typeof item === 'string' ? item.replace(/^\/lesson\/(?=assets\/)/, '/') : item);
+  const COMPLETION_POLICY = 'completed-round-v1';
+  const completionPolicy = edition => edition + ':' + COMPLETION_POLICY;
+  const supportsPolicy = (edition, policy) => typeof edition === 'string' && Boolean(edition) &&
+    (policy === edition || policy === completionPolicy(edition));
 
-  // A completed round is the unit of evidence. Historical question records,
-  // completion stars, and a corrected answer cannot substitute for this proof.
+  // The edition still identifies the same five stars and card. Only newly
+  // started rounds carry the policy that accepts a corrected final answer.
   function validClaim(unit, zone, claim) {
     const questions = unit.questions[zone];
     if (!unit.reward?.zones.some(item => item.id === zone) || !questions?.length || !record(claim) ||
-        claim.edition !== unit.reward.edition || claim.roundPolicy !== unit.reward.edition ||
-        typeof claim.runId !== 'string' || !claim.runId || claim.runId.length > 100 ||
+        claim.edition !== unit.reward.edition || !supportsPolicy(claim.edition, claim.roundPolicy) ||
+        typeof claim.runId !== 'string' || !claim.runId || claim.runId.length > 100 || claim.runId.startsWith('merged:') ||
         claim.index !== questions.length || !Array.isArray(claim.states) || claim.states.length !== questions.length) return false;
     try {
       if (signature(JSON.parse(claim.contentSignature)) !== signature([unit.version ?? null, questions])) return false;
@@ -23,7 +27,9 @@
     return questions.every((q, i) => {
       const state = claim.states[i];
       if (!record(state) || state.runId !== claim.runId || state.questionId !== q.id ||
-          state.attempts !== 1 || state.firstCorrect !== true || state.checked !== true ||
+          !Number.isSafeInteger(state.attempts) || state.attempts < 1 ||
+          state.firstCorrect !== (state.attempts === 1) ||
+          (claim.roundPolicy === claim.edition && !state.firstCorrect) || state.checked !== true ||
           state.correct !== true || state.selection !== q.answer) return false;
       if (q.type === 'order' || q.type === 'wordbank') {
         const count = q.type === 'order' ? q.tokens.length : q.slots;
@@ -45,5 +51,8 @@
       return ['choice', 'locate', 'scene-find'].includes(q.type || 'choice') && Array.isArray(q.options) && q.options.includes(state.selection);
     });
   }
-  return { validClaim };
+  function isPerfectClaim(unit, zone, claim) {
+    return validClaim(unit, zone, claim) && claim.states.every(state => state.firstCorrect);
+  }
+  return { COMPLETION_POLICY, completionPolicy, supportsPolicy, validClaim, isPerfectClaim };
 });

@@ -249,7 +249,7 @@ test('当前与过去记录图在账号中真实可见：未答读图、错答�
    }
    await select(room,ANSWERS.apply[i]);await expect(room.locator('.forest-application')).toHaveAttribute('data-recorded','false');await check.click();await expect(room.locator('.fb')).toHaveText('答对了！');await expect(room.locator('.forest-application')).toHaveAttribute('data-recorded','true');await courseButton(room, i===7?"finishPractice":'下一题').click();
   }
-  await expectRoundCounts(room.locator('.completion-number'), ['7','8','1']);await expect(p.locator('#starCount')).toHaveText('0');
+  await expectRoundCounts(room.locator('.completion-number'), ['7','8','1']);await expect(p.locator('#starCount')).toHaveText('1');
  }finally{await student.context.close();}
 });
 
