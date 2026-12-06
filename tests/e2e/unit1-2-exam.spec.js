@@ -2,6 +2,7 @@
 const {expectRoundCounts,openLearningRecord}=require('../support/course-controls');
 const { test, expect } = require('@playwright/test');
 const { EXAMS, choose } = require('../support/units1-6-exam');
+const { finishRewardPresentation } = require('../support/reward-dialog');
 test.use({ reducedMotion: 'reduce', actionTimeout: 5000 });
 test('1–2 十题覆盖礼貌话轮、指代、词义以及 is are am 的独立运用', async ({ page }) => {
   test.setTimeout(60000);
@@ -22,6 +23,8 @@ test('1–2 十题覆盖礼貌话轮、指代、词义以及 is are am 的独立
     await expect(room.getByRole('progressbar')).toHaveAttribute('aria-valuenow', String(i + 1));
     await room.getByRole('button', { name: i === 9 ? '完成挑战' : '下一题', exact: true }).click();
   }
+  await expect(page.locator('dialog.award-reveal[open]')).toBeVisible();
+  await finishRewardPresentation(page, room);
   await expectRoundCounts(room.getByRole('list', { name: '本轮成果', exact: true }).locator('.completion-number'), ['10', '10', '1']);
   await expect(room.getByText(/首次独立答对/)).toHaveCount(0);
   await openLearningRecord(page);

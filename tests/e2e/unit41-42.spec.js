@@ -289,7 +289,7 @@ test('旧空白草稿升级可正常获星，未改语法保留选项与本轮�
  }
  await expectRoundCounts(room.locator('.completion-number'), ['12','12','1']);
  await expect(page.locator('#starCount')).toHaveText('1');
- await activity(page,'apply');await expect(page.locator('#starCount')).toHaveText('1');
+ await activity(page,'apply');await expect(page.locator('#starCount')).toHaveText('2');
 });
 
 

@@ -1,4 +1,5 @@
 'use strict';
+const { finishRewardPresentation } = require('../support/reward-dialog');
 const {courseButton,expectRoundCounts,finishStoryAndReturn}=require('../support/course-controls');
 const {reloadWithLatestCheck}=require('../support/offline-reentry');
 const { test, expect } = require('@playwright/test');
@@ -75,6 +76,8 @@ test('柜台否认和最后确认展示不同的伞，紫色圆点伞确认后�
     }
     await courseButton(room, i === 3 ? "finishPractice" : '下一题').click();
   }
+  await expect(page.locator('dialog.award-reveal[open]')).toBeVisible();
+  await finishRewardPresentation(page, room);
   // Finishing now uses the shared result card; the same purple umbrella stays in its artwork.
   await expect(room.locator('.current-completion>img')).toHaveAttribute('src', '/assets/course-journey/umbrella-counter-v1.webp');
   await expect(room.getByRole('heading', { name: '雨伞领回来了！', exact: true })).toBeVisible();
