@@ -13,7 +13,7 @@ test('真实答题首星显示悬浮纪念卡，无按钮，点击卡片退出�
   await expect(reveal.getByRole('button')).toHaveCount(0);
   await expect(reveal.locator('.story-award-illustration')).toHaveAttribute('src', /unit1-2-handbag-closeup/);
   await expect(reveal.locator('time')).toBeHidden();
-  await expect(reveal).not.toContainText('课程已升级');
+  await expect(reveal).not.toContainText('旧轮记录已保留');
   await waitForRewardDismissal(page); await reveal.getByRole('article').click();
   await expect(reveal).not.toBeVisible();
   await expect(page.locator('#starCount')).toHaveText('1');
@@ -26,7 +26,7 @@ test('真实答题首星显示悬浮纪念卡，无按钮，点击卡片退出�
 const otherFlow = require('../support/units1-30-tasks');
 const fs = require('node:fs/promises');
 const OUT = 'output/playwright/award-reveal';
-const upgradeCopy = '课程已升级，重新挑战，全对即可点亮星星！';
+const upgradeCopy = '旧轮记录已保留。新一轮全部答对得一颗星，订正也算。';
 const zones = { '1-2': ['listen','roles','trans','manners','exam'], '3-4': ['listen','roles','manners','reply','exam'], '5-6': ['listen','roles','introduce','cars','exam'] };
 const activity = (page,pair,id,options) => (pair==='1-2'?flow:otherFlow).activity(page,pair,id,{...options,keepAward:true});
 
@@ -89,16 +89,16 @@ for(const pair of Object.keys(zones)) test(`${pair} 历史途中升级只提醒�
   await expect(reveal.getByRole('group',{name:'已获得 1 / 5 颗星',exact:true})).toBeVisible();await expect(reveal).not.toContainText(upgradeCopy);
 });
 
-test('错答订正不弹获星，重练全对展示已有卡片但不重复点星，刷新不重播',async({page})=>{
+test('错答订正点亮第一颗星，重练全对展示已有卡片，刷新不重播',async({page})=>{
   await page.goto('/unit1-2/#learn/manners');const room=page.locator('.stage-manners');
   await flow.select(room,{fills:['it']});await room.getByRole('button',{name:'检查答案',exact:true}).click();
   await page.reload();await room.getByRole('button',{name:'再试一次',exact:true}).click();
   await flow.select(room,{fills:['me']});await room.getByRole('button',{name:'检查答案',exact:true}).click();
   await activity(page,'1-2','manners');
-  await expect(page.locator('#starCount')).toHaveText('0');await expect(room.locator('.award-round-result')).toContainText('再练一轮全对，可点亮星星');
-  await expect(page.locator('dialog.award-reveal')).not.toBeVisible();
-  await room.getByRole('button',{name:'再练一轮',exact:true}).click();await activity(page,'1-2','manners');
-  await waitForRewardDismissal(page); await page.getByRole('dialog',{name:/纪念卡结算/}).click({position:{x:8,y:8}});
+  const firstStar=page.getByRole('dialog',{name:/纪念卡结算/});
+  await expect(firstStar).toHaveAttribute('data-kind','earned');
+  await dismissRewardDialog(page);
+  await expect(room.locator('.award-round-result')).toHaveText('已获星 · 你订正了 1 题');
   await expect(page.locator('#starCount')).toHaveText('1');
   await room.getByRole('button',{name:'再练一轮',exact:true}).click();await activity(page,'1-2','manners');
   const replay=page.getByRole('dialog',{name:/纪念卡结算/});
@@ -110,7 +110,7 @@ test('错答订正不弹获星，重练全对展示已有卡片但不重复点�
   const opacity=await glint.evaluate(el=>getComputedStyle(el).opacity);
   await expect.poll(()=>glint.evaluate(el=>getComputedStyle(el).opacity)).not.toBe(opacity);
   await waitForRewardDismissal(page); await replay.click({position:{x:8,y:8}});
-  await expect(page.locator('#starCount')).toHaveText('1');await expect(room.locator('.award-round-result')).toHaveText('已获星');
+  await expect(page.locator('#starCount')).toHaveText('1');await expect(room.locator('.award-round-result')).toHaveText('已保留这颗星 · 一次全对');
   await page.reload();await expect(replay).not.toBeVisible();
 });
 

@@ -1,6 +1,7 @@
 'use strict';
 const {courseButton,courseReference,courseTimeline,expectVocabulary,finishStoryAndReturn,incorrectFeedback,openCourseReference,openLearningRecord}=require('../support/course-controls');
 const {reloadWithLatestCheck}=require('../support/offline-reentry');
+const {finishRewardPresentation}=require('../support/reward-dialog');
 const {directoryReady}=require('../support/directory-ready');
 const {viewports:requiredPhoneViewports}=require('../support/required-phone-devices');
 const { test, expect } = require('@playwright/test');
@@ -164,6 +165,8 @@ for (const width of [320, 1280]) test(width + '柜台答对才交接，灯泡和
     }
     await courseButton(room, i === 3 ? "finishPractice" : '下一题').click();
   }
+  await expect(page.locator('dialog.award-reveal[open]')).toBeVisible();
+  await finishRewardPresentation(page, room);
   await expect(room).toContainText('雨伞领回来了！');
   await expect(room.getByRole('group', { name: '完成后的操作', exact: true }).getByRole('button')).toHaveCount(2);
   await room.screenshot({ path: output + 'counter-finish-' + width + '.png' });
@@ -243,6 +246,8 @@ test('工坊词块可撤回，未知归属不猜，末题刷新没有自动作�
     await choose(room, ANSWERS.reply[i]);
     await courseButton(room, i === 9 ? "finishPractice" : '下一题').click();
   }
+  await expect(page.locator('dialog.award-reveal[open]')).toBeVisible();
+  await finishRewardPresentation(page, room);
   await expect(room.getByRole('button', { name: '下一站：认领柜台', exact: true })).toBeVisible();
 });
 

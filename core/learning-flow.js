@@ -5,7 +5,7 @@
  const unit=root.CanranCore.learningContext,options=root.CanranCore.learningFlowOptions||{};
  const pair=/^unit(\d+)-(\d+)$/.exec(unit?.id||''),first=Number(pair?.[1]);
  if(!pair||first<1||first>143||first%2!==1||Number(pair[2])!==first+1)return;
- unit.copy=Object.assign({questions:{},recordNames:{}},unit.copy||{},{compact:true,incorrectFeedback:'答错了，再试试。',roundIntro:'本组每题一次答对，可点亮一颗星。',reviewCorrect:'首答正确',reviewCorrected:'订正后答对',recordScope:true,completionStatistics:'questions',correctedCompletion:'已完成！再练一轮全对，可点亮星星。'});
+ unit.copy=Object.assign({questions:{},recordNames:{}},unit.copy||{},{compact:true,incorrectFeedback:'答错了，再试试。',roundIntro:'本组全部答对得一颗星，订正也算。',reviewCorrect:'首答正确',reviewCorrected:'订正后答对',recordScope:true,completionStatistics:'questions'});
  const body=document.body,media=matchMedia('(prefers-reduced-motion: reduce)'),seen=new WeakSet(),motions=new WeakMap(),logs=new WeakMap();
  const storySize=log=>[log.clientWidth,log.clientHeight,log.scrollHeight].join(':');
  function restoreStoryScroll(log,state){

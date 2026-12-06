@@ -105,7 +105,12 @@ function openStore(directory) {
   function applyAwards(who,course,reward,claims) {
     const saved=award(who,course,reward.edition),now=new Date().toISOString();
     let changed=false;
-    for(const [zone,claim] of claims)if(!saved.zones[zone]){saved.zones[zone]={runId:claim.runId,earnedAt:now};changed=true;}
+    for (const [zone, claim] of claims) {
+      if (saved.zones[zone]) continue;
+      saved.zones[zone] = {runId:claim.runId, earnedAt:now};
+      if (claim.roundPolicy) saved.zones[zone].roundPolicy = claim.roundPolicy;
+      changed = true;
+    }
     if(!saved.firstFullStarAt && reward.zones.length===5 && reward.zones.every(z=>saved.zones[z.id])){saved.firstFullStarAt=now;changed=true;}
     if(changed)db.prepare('INSERT INTO unit_awards VALUES (?,?,?,?) ON CONFLICT(student,course,edition) DO UPDATE SET value=excluded.value')
       .run(who,course,reward.edition,JSON.stringify(saved));

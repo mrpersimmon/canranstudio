@@ -116,7 +116,7 @@
     }
     finish.classList.add('completion-card'); finish.dataset.activity = activity;
     finish.replaceChildren(artwork || illustration(theme), title, ...(caption ? [caption] : []), stats, actions);
-    if (awardStatus) actions.before(node('p', 'completion-award', awardStatus));
+    if (awardStatus) actions.before(typeof awardStatus === 'string' ? node('p', 'completion-award', awardStatus) : awardStatus);
     if (details?.childElementCount) finish.append(details);
     if (celebrate) celebrateResult(finish, stats, values, waitForCelebration);
   }

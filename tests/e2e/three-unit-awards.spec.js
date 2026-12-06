@@ -22,12 +22,12 @@ for(const pair of ['3-4','5-6'])test(`${pair} 只打开旧页面的空白草稿�
  await page.reload();await expect(page.locator('#starCount')).toHaveText('1');
 });
 
-for(const pair of ['3-4','5-6'])test(`${pair} 五答题区整轮零错才获星，订正和刷新不补星，重练获星后不撤回`,async({page})=>{
+for(const pair of ['3-4','5-6'])test(`${pair} 订正完成获星，刷新及重练不重复获星`,async({page})=>{
  const id=pair==='3-4'?'listen':'introduce',wrong=pair==='3-4'?'ticket':'He';
  await page.goto(`/unit${pair}/#learn/${id}`);const room=page.locator('.stage-'+id);
  await room.getByRole('button',{name:wrong,exact:true}).click();await room.getByRole('button',{name:'检查答案',exact:true}).click();await page.reload();
  await expect(room.getByRole('status')).toHaveText(await incorrectFeedback(room));await room.getByRole('button',{name:'再试一次',exact:true}).click();await tasks.activity(page,pair,id);
- await expect(page.locator('#starCount')).toHaveText('0');await expect(room.locator('.award-round-result')).toContainText('本轮有过错答');
+ await expect(page.locator('#starCount')).toHaveText('1');await expect(room.locator('.award-round-result')).toContainText('你订正了 1 题');
  await room.getByRole('button',{name:'再练一轮',exact:true}).click();await tasks.activity(page,pair,id);await expect(page.locator('#starCount')).toHaveText('1');
  await room.getByRole('button',{name:'再练一轮',exact:true}).click();await room.getByRole('button',{name:wrong,exact:true}).click();await room.getByRole('button',{name:'检查答案',exact:true}).click();await page.reload();await expect(page.locator('#starCount')).toHaveText('1');
  await page.goto(`/unit${pair}/#learn/certificate`);await expect(page.locator('#certificateDate')).toBeHidden();await expect(page.locator('.story-award-tasks')).toHaveCount(0);await expect(page.locator('.stage-certificate .story-award-paper')).toHaveAttribute('data-stars','1');

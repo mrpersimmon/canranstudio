@@ -7,7 +7,7 @@ const { select } = require('../support/units1-30-tasks');
 const { courseResponse } = require('../support/course-response-faults');
 test.use({ actionTimeout: 10000, browserName: process.env.UNIT34_REVIEW_BROWSER || 'chromium' });
 
-test('实际提交统计跨设备保留：同题两次错答计两次，重练归零且零错才获星', async ({ page, browser }) => {
+test('实际提交统计跨设备保留：同题两次错答计两次，订正得星且重练统计归零', async ({ page, browser }) => {
   test.setTimeout(120000);
   const base = process.env.AWARD_TEST_BASE || '/lesson/';
   const prefix = base.slice(0, -1);
@@ -36,7 +36,7 @@ test('实际提交统计跨设备保留：同题两次错答计两次，重练�
       }
     } });
     await expectRoundCounts(learner.locator('.stage-reply .completion-number'), ['7', '10', '2']);
-    await expect(learner.locator('#starCount')).toHaveText('0');
+    await expect(learner.locator('#starCount')).toHaveText('1');
     await expect(learner.locator('dialog.award-reveal[open]')).toHaveCount(0);
     await expect(learner.locator('#studentSyncStatus')).toHaveText('学习成果已同步');
 
@@ -46,7 +46,7 @@ test('实际提交统计跨设备保留：同题两次错答计两次，重练�
     const room = second.page.locator('.stage-reply');
     await expectRoundCounts(room.locator('.completion-number'), ['7', '10', '2']);
     await expect(room.locator('.completion-unit')).toHaveText(['次', '题', '题']);
-    await expect(second.page.locator('#starCount')).toHaveText('0');
+    await expect(second.page.locator('#starCount')).toHaveText('1');
     await room.getByRole('button', { name: '再练一轮', exact: true }).click();
     await expect(room.locator('.progress-copy')).toHaveText('第 1 / 10 题');
     await completeActivity(second.page, 'reply', { prefix });

@@ -37,7 +37,7 @@ for (const selected of [false, true]) test(`六区旧版${selected ? '选中未�
   if (selected) await flow.select(page.locator('.stage-manners'), { fills: ['me'] });
   await restore(); await page.reload();
   const room = page.locator('.stage-manners');
-  await expect(room.locator('.fb')).toHaveText(/^(本组每题一次答对，可点亮一颗星。)?$/);
+  await expect(room.locator('.fb')).toHaveText(/^(本组全部答对得一颗星，订正也算。)?$/);
   if (selected) {
     await expect(room.getByRole('button', { name: 'me', exact: true })).toHaveAttribute('aria-pressed', 'true');
     await room.getByRole('button', { name: '检查答案', exact: true }).click();
@@ -74,7 +74,7 @@ test('六区旧记录迁入：未改题保留，改写题未答，历史结果�
     await page.goto('/unit1-2/#learn/' + id); const room = page.locator('.stage-' + id);
     await expect(room.locator('.progress-copy')).toHaveText(progress);
     await expect(room.getByRole('button', { name: '检查答案', exact: true })).toBeDisabled();
-    await expect(room.locator('.fb')).toHaveText(/^(本组每题一次答对，可点亮一颗星。)?$/);
+    await expect(room.locator('.fb')).toHaveText(/^(本组全部答对得一颗星，订正也算。)?$/);
     await flow.activity(page, '1-2', id);
   }
   await page.goto('/unit1-2/#learn/listen'); const listen = page.locator('.stage-listen');
@@ -91,7 +91,7 @@ test('六区旧记录迁入：未改题保留，改写题未答，历史结果�
   expect(await page.evaluate(() => { const a=JSON.parse(localStorage.getItem('canran:unit1-2:learning:v1')).activity; return [a.unitName,a.unitCertificateIssuedAt]; })).toEqual(metadata);
 });
 
-test('学习内容不发星；每区整轮首次零错得一星，改正后完成和重练不会多发或扣回', async ({ page }) => {
+test('学习内容不发星；每区订正完成得一星，重练不会多发或扣回', async ({ page }) => {
   test.setTimeout(60000);
   await flow.story(page, '1-2');
   await expect(page.locator('#starCountWrap')).toContainText('0/5');
@@ -99,13 +99,13 @@ test('学习内容不发星；每区整轮首次零错得一星，改正后完�
   await flow.select(room, { fills: ['it'] }); await room.getByRole('button', { name: '检查答案', exact: true }).click();
   await room.getByRole('button', { name: '再试一次', exact: true }).click();
   await flow.activity(page, '1-2', 'manners');
-  await expect(page.locator('#starCount')).toHaveText('0');
+  await expect(page.locator('#starCount')).toHaveText('1');
   await expectRoundCounts(room.getByRole('list', { name: '本轮成果' }).locator('.completion-number'), ['5', '5', '1']);
   await expectCorrectedCompletion(room);
   await room.getByRole('button', { name: '再练一轮', exact: true }).click();
   await flow.activity(page, '1-2', 'manners');
   await expect(page.locator('#starCount')).toHaveText('1');
-  await expect(room.locator('.completion-award')).toHaveText('已获星');
+  await expect(room.locator('.completion-award')).toHaveText('已保留这颗星 · 一次全对');
   await page.reload(); await expect(page.locator('#starCount')).toHaveText('1');
   await room.getByRole('button', { name: '再练一轮', exact: true }).click();
   await flow.select(room, { fills: ['it'] }); await room.getByRole('button', { name: '检查答案', exact: true }).click();

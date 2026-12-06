@@ -77,12 +77,12 @@ test('草稿、正在同步与联网后同步分别提示，不把未提交到�
     // Deliberately hold server confirmation: leave the foreground keepsake in
     // place until this test releases the request, rather than auto-dismiss it.
     await flow.activity(p, '1-2', 'manners', { base: base.slice(0, -1), keepAward: true });
-    await expect(room.locator('.award-round-result')).toHaveText('已在本机获得 · 待同步');
+    await expect(room.locator('.award-round-result')).toHaveText('已在本机获得 · 待同步 · 一次全对');
     await expect(p.getByRole('dialog',{name:/纪念卡结算/})).toBeVisible();
     await require('../support/reward-dialog').dismissRewardDialog(p);
     await expect.poll(() => Boolean(held)).toBe(true);
     await held.abort();
-    await expect(room.locator('.award-round-result')).toHaveText('已在本机获得 · 待同步');
+    await expect(room.locator('.award-round-result')).toHaveText('已在本机获得 · 待同步 · 一次全对');
     await expect(p.locator('#studentSyncStatus')).toHaveAttribute('data-sync-state','retry');
     await expect(p.locator('#starCount')).toHaveText('1');
     await openLearningRecord(p);

@@ -30,7 +30,7 @@ test('26张图鉴：首组翻义、IPA完整、末组推进与刷新',async({pag
  await expectVocabulary(page, words, ['like','want','coffee','cup','sugar','milk','fresh','egg','butter','pure','honey','ripe','banana','jam','sweet','orange','choice','apple','biscuit','ice cream','black coffee','tea','Scotch whisky','wine','beer','blackboard']);
  await page.reload();await expect(room.locator('#wordPageProgress')).toHaveText('5 / 5');await room.getByRole('button',{name:'下一站：单词寻宝',exact:true}).click();await expect(page).toHaveURL(/#learn\/listen/);
 });
-test('语法错两次、部分填空、撤回、提示和刷新，订正不发星',async({page})=>{
+test('语法错两次、部分填空、撤回、提示和刷新，订正后得星',async({page})=>{
  test.setTimeout(90000);await page.goto('/unit47-48/#learn/grammar');const room=page.locator('.stage-grammar'),check=room.getByRole('button',{name:'检查答案',exact:true});
  for(let i=0;i<2;i++){await select(room,'我此刻正在喝茶');await check.click();await expect(room.locator('.fb')).toHaveText(await incorrectFeedback(room));await expect(room.locator('.grammar-rule')).toBeHidden();await expect(room.locator('.is-correct')).toHaveCount(0);await page.reload();await room.getByRole('button',{name:'再试一次',exact:true}).click();}
  for(const[i,a]of ANSWERS.grammar.entries()){
@@ -46,7 +46,7 @@ test('语法错两次、部分填空、撤回、提示和刷新，订正不发�
   if(i>=12)await expect(room.getByRole('region',{name:'短示范'})).toHaveCount(0);
   await select(room,a);await check.click();await expect(room.locator('.fb')).toHaveText('答对了！');await courseButton(room, i===13?"finishPractice":'下一题').click();
  }
- await expectRoundCounts(room.locator('.completion-number'), ['14','14','2']);await expect(page.locator('#starCount')).toHaveText('0');await page.reload();await expectRoundCounts(room.locator('.completion-number'), ['14','14','2']);await room.getByRole('button',{name:'再练一轮',exact:true}).click();await activity(page,'grammar');await expect(page.locator('#starCount')).toHaveText('1');
+ await expectRoundCounts(room.locator('.completion-number'), ['14','14','2']);await expect(page.locator('#starCount')).toHaveText('1');await page.reload();await expectRoundCounts(room.locator('.completion-number'), ['14','14','2']);await room.getByRole('button',{name:'再练一轮',exact:true}).click();await activity(page,'grammar');await expect(page.locator('#starCount')).toHaveText('1');
 });
 test('配对可撤销，错项不消除；刷新不代答',async({page})=>{
  await page.goto('/unit47-48/#learn/listen');const room=page.locator('.stage-listen'),check=room.getByRole('button',{name:'检查答案',exact:true});
@@ -66,7 +66,7 @@ test('应用只有最后正确提交才准备茶点；两次错答保留为3／6
   if(i===5){await page.reload();await expect(world).toHaveAttribute('data-prepared','true');await expect(world.locator('.coffee-order')).toBeVisible();await expect(world.locator('.coffee-cup')).toBeHidden();}
   await courseButton(room, i===5?"finishPractice":'下一题').click();
  }
- await expectRoundCounts(room.locator('.completion-number'), ['3','6','2']);await expect(page.locator('#starCount')).toHaveText('0');
+ await expectRoundCounts(room.locator('.completion-number'), ['3','6','2']);await expect(page.locator('#starCount')).toHaveText('1');
 });
 test('全部声音失效也能完成五区',async({page})=>{
  test.setTimeout(120000);let failures=0;await page.route(/\.(mp3|wav|ogg)(?:\?|$)/,r=>{failures++;return r.abort();});await story(page);for(const id of Object.keys(ANSWERS))await activity(page,id);await expect(page.locator('#starCount')).toHaveText('5');expect(failures).toBeGreaterThan(0);

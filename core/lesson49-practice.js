@@ -126,7 +126,7 @@
     if (context.copy?.compact) { renderCompactRecord(box); return; }
     const records = Object.values(notebook.records).filter(record=>isRecord(record)&&typeof record.attempts==='number'&&typeof record.firstCorrect==='boolean');
     const intro = document.createElement('p');
-    intro.textContent = records.length ? (context.reward ? '每个答题区整轮零错获一颗星；用过线索会单独记录。这份小记不评价自由口语或独立写作。' : '记录的是有选项、词块或句式支持的表现。星星奖励完成活动；这份小记不评价自由口语或独立写作。') : '还没有新的作答记录。原有星星保留，新的任务从本次作答开始记录。';
+    intro.textContent = records.length ? (context.reward ? '新一轮全组答对可点亮一颗星，订正也算。用过线索会单独记录。这份小记不评价自由口语或独立写作。' : '记录的是有选项、词块或句式支持的表现。星星奖励完成活动；这份小记不评价自由口语或独立写作。') : '还没有新的作答记录。原有星星保留，新的任务从本次作答开始记录。';
     box.append(intro);
     const list = document.createElement('ul');
     records.forEach(record => {
@@ -296,6 +296,11 @@
     }
     const key = sessionId ? element.id+'/'+sessionId : element.id;
     activeDraftKeys.add(key);
+    // Course entry points supply the card edition. Pin the earning rule on
+    // the round so a resumed set of submitted answers keeps its original rule.
+    const completionPolicy = context.reward && root.CanranCore.awardRules?.completionPolicy?.(context.reward.edition);
+    if (completionPolicy && roundPolicy === context.reward.edition) roundPolicy = completionPolicy;
+    const zone = context.reward?.zones.find(item => context.questions[item.id] === questions);
     const contentSignature = JSON.stringify([context.version ?? null, questions], (field, value) => field === 'hint' ? undefined : value);
     /* @bench:seed */
     let group = notebook.groups[key];
@@ -547,6 +552,9 @@
       if(q.image)parcel.src=q.image;else{parcel.append(root.CanranCore.lesson49Icons.create('steak'));parcel.setAttribute('role','img');}
       if(q.delivery){const counter=document.createElement('span');counter.append(root.CanranCore.lesson49Icons.create('butcher'),'柜台');deliverySource.append(counter,parcel);}
       const feedback = document.createElement('div'); feedback.className = 'fb'; feedback.setAttribute('role', 'status'); feedback.setAttribute('aria-live','polite'); feedback.setAttribute('aria-atomic','true');
+      const reminder = document.createElement('span');
+      reminder.className = 'practice-star-reminder';
+      reminder.setAttribute('aria-live','polite');
       const hintCopy = document.createElement('p'); hintCopy.className = 'practice-hint'; hintCopy.hidden = !state.hintUsed; hintCopy.textContent = q.hint || '';
       hintCopy.id=element.id+'-hint';
       const hint = button('给点线索', () => { if(readOnly||state.checked)return; state.hintUsed = true; hintCopy.hidden = false; hint.setAttribute('aria-expanded','true'); save(); }, 'btn btn-mini btn-yellow');
@@ -688,9 +696,21 @@
         hint.disabled=state.checked;hintCopy.hidden=state.checked||!state.hintUsed;
         hint.setAttribute('aria-expanded',String(!hintCopy.hidden));
         morph.hidden = !q.morph || !state.checked || !state.correct;
+        const completionRound = completionPolicy && group.roundPolicy === completionPolicy;
+        const firstMiss = !readOnly && state.checked && !state.correct && state.attempts === 1 &&
+          !group.states.slice(0,displayIndex).some(prior => prior?.firstCorrect === false);
+        const showStarReminder = completionRound && firstMiss && zone &&
+          !root.CanranCore.learningProgress?.().some(item => item.id === zone.id && item.earned);
+        const corrected = completionRound && !readOnly && state.checked && state.correct && state.firstCorrect === false;
+        reminder.textContent = showStarReminder ? '订正也能得星。' : corrected ? '已订正。' : '';
+        let intro = context.copy?.roundIntro || '';
+        if (zone && !completionRound) {
+          intro = group.roundPolicy === context.reward.edition
+            ? '这轮按原规则，全组一次答对得一颗星。' : '这是旧练习。新一轮全组答对即可得星。';
+        }
         feedback.textContent = readOnly ? (state.firstCorrect ? context.copy?.reviewCorrect || '首答正确 · 只读回看' : context.copy?.reviewCorrected || '订正后答对 · 只读回看')
           : state.checked ? (state.correct ? '答对了！' : context.copy?.incorrectFeedback || (context.copy?.compact ? '再看看。' : '再看看，试一次。'))
-          : displayIndex===0&&state.attempts===0 ? context.copy?.roundIntro || '' : '';
+          : displayIndex===0&&state.attempts===0 ? intro : '';
         // Feedback never supplies the answer, including after repeated errors
         // or a restored draft. Only the child can solve the current question.
         feedback.className = 'fb ' + (state.checked ? (state.correct ? 'good' : 'bad') : '');
@@ -750,7 +770,7 @@
       if(q.morph){morph.classList.add('practice-morph');content.append(morph,morphScene);}
       const note=document.createElement('div');note.className='practice-answer-note';
       note.setAttribute('role','region');note.setAttribute('aria-label','答题反馈');note.tabIndex=0;
-      note.append(feedback);
+      note.append(feedback,reminder);
       if(hintsEnabled)note.append(hintCopy);
       const row=document.createElement('div');row.className='practice-submit-row';row.setAttribute('role','group');row.setAttribute('aria-label','作答操作');
       if(allowReview){

@@ -2,6 +2,7 @@
 const {expectRoundCounts}=require('../support/course-controls');
 const { test, expect } = require('@playwright/test');
 const flow = require('../support/thirteen-types-flow');
+const { finishRewardPresentation } = require('../support/reward-dialog');
 test.use({ actionTimeout: 5000, reducedMotion: 'reduce' });
 
 test('旧锦囊入口进入连续十二题，短示范与答对小结嵌入题目', async ({ page }) => {
@@ -73,7 +74,7 @@ test('十二题循序学习，are 与 am 不混教，提示和错答保留，结
     if (i >= 10) {
       await expect(room.getByRole('region', { name: '短示范' })).toHaveCount(0);
       await expect(room.locator('.grammar-phase')).toHaveCount(0);
-      await expect(room.locator('.fb')).toHaveText(/^(本组每题一次答对，可点亮一颗星。)?$/);
+      await expect(room.locator('.fb')).toHaveText(/^(本组全部答对得一颗星，订正也算。)?$/);
     }
     await flow.select(room, answer); await check.click();
     await expect(room.locator('.fb')).toHaveText('答对了！');
@@ -86,6 +87,8 @@ test('十二题循序学习，are 与 am 不混教，提示和错答保留，结
     await expect(room.getByRole('progressbar')).toHaveAttribute('aria-valuenow', String(i + 1));
     await room.getByRole('button', { name: i === 11 ? '完成练习' : '下一题', exact: true }).click();
   }
+  await expect(page.locator('dialog.award-reveal[open]')).toBeVisible();
+  await finishRewardPresentation(page, room);
   const result = room.getByRole('list', { name: '本轮成果', exact: true });
   await expectRoundCounts(result.locator('.completion-number'), ['9', '12', '2']);
   await page.reload(); await expectRoundCounts(result.locator('.completion-number'), ['9', '12', '2']);

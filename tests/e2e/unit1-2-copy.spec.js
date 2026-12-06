@@ -18,7 +18,7 @@ test('顶部阶段入口保留开始、继续与重练，绿色对号只表示�
   await flow.activity(page, '1-2', 'manners');
   await room.getByRole('button', { name: '下一站：综合挑战', exact: true }).click();
   await page.goto('/unit1-2/#learn/certificate');
-  await expect(task).toHaveAttribute('aria-label',/已学完，未获星/);
+  await expect(task).toHaveAttribute('aria-label',/已获星/);
   await task.getByRole('link').click();
   await room.getByRole('button', { name: '再练一轮', exact: true }).click();
   await expect(room.locator('.progress-copy')).toHaveText('第 1 / 5 题');
@@ -87,7 +87,7 @@ test('订正完成明确区分首次结果，学习记录收起详细信息', as
   await expect(room.getByText('订正完成', { exact: true })).toBeVisible();
   await page.reload();
   await expectRoundCounts(result.locator('.completion-number'), ['5', '5', '1']);
-  await expect(page.locator('#starCount')).toHaveText('0');
+  await expect(page.locator('#starCount')).toHaveText('1');
   await openLearningRecord(page);
   const log = page.getByRole('dialog', { name: '学习记录', exact: true });
   await expect(log.getByText('本轮订正完成', { exact: true })).toBeVisible();
@@ -121,11 +121,11 @@ test('仅更新文案保留中途作答，继续全对仍获星且不提示课�
   await page.unroute('**/unit1-2/content.js*'); await page.reload();
   await expect(room.locator('.progress-copy')).toHaveText('第 3 / 5 题');
   await expect(room.getByRole('button', { name: 'house', exact: true })).toHaveAttribute('aria-pressed', 'true');
-  await expect(room.locator('.fb')).toHaveText(/^(本组每题一次答对，可点亮一颗星。)?$/);
+  await expect(room.locator('.fb')).toHaveText(/^(本组全部答对得一颗星，订正也算。)?$/);
   await room.getByRole('button', { name: '检查答案', exact: true }).click();
   await room.getByRole('button', { name: '下一题', exact: true }).click();
   await flow.activity(page, '1-2', 'listen');
   await expect(room.getByRole('list', { name: '本轮成果' }).locator('.completion-number')).toHaveText(['5', '5', '0']);
   await expect(page.locator('#starCount')).toHaveText('1');
-  await expect(page.getByText('课程已升级，重新挑战，全对即可点亮星星！', { exact: true })).toHaveCount(0);
+  await expect(page.getByText('旧轮记录已保留。新一轮全部答对得一颗星，订正也算。', { exact: true })).toHaveCount(0);
 });

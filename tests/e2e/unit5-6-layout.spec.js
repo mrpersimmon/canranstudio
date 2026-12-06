@@ -1,5 +1,6 @@
 'use strict';
 const {courseButton,courseWord,expectVocabulary,incorrectFeedback,openLearningRecord}=require('../support/course-controls');
+const {finishRewardPresentation}=require('../support/reward-dialog');
 const { test, expect } = require('@playwright/test');
 test.use({reducedMotion:'reduce',actionTimeout:5000});
 for(const width of [320,390,768,1280])test(`${width} 宽度各站没有横向溢出，图片完整，帮助关闭后焦点回原处`,async({page})=>{
@@ -56,7 +57,10 @@ for(const width of [320,1280])test(`${width} 提示位于检查左侧，错答�
     await require('../support/units1-30-tasks').select(room,answer);await check.click();await expect(room.getByRole('progressbar')).toHaveAttribute('aria-valuenow',String(i+1));
     await courseButton(room, i===answers.length-1?"finishPractice":'下一题').click();
   }
-  await expect(page.locator('#starCount')).toHaveText('0');
+  await expect(page.locator('dialog.award-reveal[open]')).toBeVisible();
+  await finishRewardPresentation(page,room);
+  await expect(page.locator('#starCount')).toHaveText('1');
+  await expect(room.locator('.completion-award')).toContainText('你订正了 1 题');
   const finish=room.getByRole('group',{name:'完成后的操作',exact:true});await expect(finish.getByRole('button')).toHaveCount(2);
   for(const b of await finish.getByRole('button').all()){const box=await b.boundingBox();expect(box.x).toBeGreaterThanOrEqual(0);expect(box.x+box.width).toBeLessThanOrEqual(width);expect(box.height).toBeGreaterThanOrEqual(44);}
   await room.screenshot({path:`output/playwright/unit5-6/finish-${width}.png`});

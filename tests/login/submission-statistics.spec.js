@@ -174,7 +174,7 @@ test('旧课包升级保留中途错答、既有五星和首次满星日期，�
   }
 });
 
-test('有错轮次同步到另一设备仍为零星，重复传输不增加统计，重练从零开始', async ({ page, browser }, info) => {
+test('订正轮次获得的一颗星同步到另一设备，重复传输不增加统计，重练从零开始', async ({ page, browser }, info) => {
   test.setTimeout(90000);
   const started=Date.now(),mark=label=>{
     const description=`${label}: ${Date.now()-started} ms`;
@@ -221,14 +221,14 @@ test('有错轮次同步到另一设备仍为零星，重复传输不增加统�
     await expect(p.locator('#studentSyncStatus')).toHaveText('已同步');
     expect(completedTransmissions).toBeGreaterThanOrEqual(2);
     await expect(p.locator('.stage-manners .completion-number')).toHaveText(['3', '4', '1']);
-    await expect(p.locator('#starCount')).toHaveText('0');
+    await expect(p.locator('#starCount')).toHaveText('1');
     second = await studentLogin(browser, account, base, deviceSettings()); const other = second.page;
     mark('second login ready');
     await other.goto(base + 'unit1-2/#learn/manners');
     await courseReadyForAssertions(other);
     mark('second course ready');
     await expect(other.locator('.stage-manners .completion-number')).toHaveText(['3', '4', '1']);
-    await expect(other.locator('#starCount')).toHaveText('0');
+    await expect(other.locator('#starCount')).toHaveText('1');
     await other.locator('.stage-manners').getByRole('button', { name: '再练一轮', exact: true }).click();
     await other.reload(); await courseReadyForAssertions(other); await expect(other.locator('.stage-manners .progress-copy')).toHaveText('第 1 / 5 题');
     mark('fresh round restored');

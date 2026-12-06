@@ -75,7 +75,7 @@ test('词块撤回、重复错答与提示：本次统计按提交，重练归�
     await courseButton(room, i===11?"finishPractice":'下一题').click();
   }
   await expectRoundCounts(room.locator('.completion-number'), ['12','12','2']);
-  await expect(page.locator('#starCount')).toHaveText('0');
+  await expect(page.locator('#starCount')).toHaveText('1');
   await page.reload();await expectRoundCounts(room.locator('.completion-number'), ['12','12','2']);
   await page.goto('/unit41-42/#learn/certificate');
   await expect(page.locator('.story-award-tasks')).toHaveCount(0);
@@ -184,7 +184,7 @@ test('场景先选后检查：数量改变有依据，第三题两次错答结�
     await courseButton(room, i===4?"finishPractice":'下一题').click();
   }
   await expectRoundCounts(room.locator('.completion-number'), ['3','5','2']);
-  await expect(page.locator('#starCount')).toHaveText('0');
+  await expect(page.locator('#starCount')).toHaveText('1');
 });
 
 test('教材替换和书写保留为参考，不增加答题区',async({page})=>{
@@ -235,7 +235,7 @@ test('同一批物品连续整理：错答和选择不移动，一瓶移出后�
  await expect(bag.getByRole('img',{name:/牛奶/})).toHaveCount(1);await expect(table.getByRole('img')).toHaveCount(1);
  await expect(room.getByText('翻译这句话',{exact:true})).toHaveCount(0);
  await select(room,['There is','a bottle','of milk','on the table']);await room.getByRole('button',{name:'检查答案',exact:true}).click();
- await courseButton(room, "finishPractice").click();await expectRoundCounts(room.locator('.completion-number'), ['3','5','1']);await expect(page.locator('#starCount')).toHaveText('0');
+ await courseButton(room, "finishPractice").click();await expectRoundCounts(room.locator('.completion-number'), ['3','5','1']);await expect(page.locator('#starCount')).toHaveText('1');
 });
 
 test('旧页面真实获星后升级：相同题保留，改题未答，旧星不扣',async({page})=>{
@@ -288,8 +288,8 @@ test('旧空白草稿升级可正常获星，未改语法保留选项与本轮�
    await courseButton(room, i===11?"finishPractice":'下一题').click();
  }
  await expectRoundCounts(room.locator('.completion-number'), ['12','12','1']);
- await expect(page.locator('#starCount')).toHaveText('0');
- await activity(page,'apply');await expect(page.locator('#starCount')).toHaveText('1');
+ await expect(page.locator('#starCount')).toHaveText('1');
+ await activity(page,'apply');await expect(page.locator('#starCount')).toHaveText('2');
 });
 
 

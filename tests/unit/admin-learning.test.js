@@ -86,7 +86,7 @@ test('course closure, transfer and disabled accounts preserve learning status an
 });
 test('5-star adapters preserve independent awards and the first full-star date; totals never convert 15 to 5',()=>{
  const unit=structuredClone(definitions['unit39-40']);unit.reward={edition:'edition-one',zones:['listen','roles','observe','trans','exam'].map(id=>({id}))};const award={zones:{listen:{},roles:{},observe:{},trans:{},exam:{}},firstFullStarAt:'2026-10-01T00:00:00.000Z'};
- const s=progress.summary({},unit,'unit39-40',award);assert.equal(s.stars,5);assert.equal(s.maxStars,5);assert.equal(s.firstFullStarAt,award.firstFullStarAt);
+ const s=progress.summary({},unit,'unit39-40',award);assert.equal(s.stars,5);assert.equal(s.maxStars,5);assert.equal(s.firstFullStarAt,award.firstFullStarAt);assert.equal(s.rewardRule,'completed-round-v1');
  const c=learning.courseSummary({unit,course:'unit39-40',award});assert.equal(c.completed,false);assert.equal(c.stars,5);
  const all=learning.totals([c,learning.courseSummary({unit:definitions['unit39-40'],course:'unit39-40'})]);assert.equal(all.rewards.length,2);assert.deepEqual(all.rewards.map(r=>r.maxStarsPerCourse),[5,15]);
 });

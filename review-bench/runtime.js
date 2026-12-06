@@ -82,7 +82,9 @@
   const runner=surface.querySelector('.practice-runner'),snapshot=runner&&practices.get(runner.id)?.read?.();
   if(snapshot){
    if(dialog?.classList.contains('award-reveal')){
-    const card=dialog.querySelector('.award-card'),stars=dialog.dataset.phase==='ready'?Number(card?.dataset.stars)||selection.stars:selection.stars;return position(candidates.find(e=>e.kind==='award'),selection.state==='pending'?'pending':dialog.dataset.kind==='replay'?'replay':'earned',stars);
+    const card=dialog.querySelector('.award-card'),stars=dialog.dataset.phase==='ready'?Number(card?.dataset.stars)||selection.stars:selection.stars;
+    const state=selection.state==='pending'?'pending':dialog.dataset.kind==='replay'?'replay':snapshot.corrected?'correctedStar':'earned';
+    return position(candidates.find(e=>e.kind==='award'),state,stars);
    }
    if(snapshot.result)return position(candidates.find(e=>e.kind==='result'),snapshot.corrected?'corrected':'perfect');
    const item=candidates.find(e=>e.questionId===snapshot.questionId),state=snapshot.state||{};

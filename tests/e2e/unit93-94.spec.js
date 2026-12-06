@@ -37,14 +37,14 @@ test('连续错答不清零，部分填空和词块可撤回、刷新与重练',
    await page.reload();await room.getByRole('button',{name:'撤回 When',exact:true}).click();await expect(check).toBeDisabled();}
   if(i===8){await room.getByRole('button',{name:'给点线索',exact:true}).click();await page.reload();await expect(room.locator('.practice-hint')).toBeVisible();}
   await select(room,a);await check.click();await expect(room.locator('.fb')).toHaveText('答对了！');await courseButton(room, i===21?"finishPractice":'下一题').click();
- }await expectRoundCounts(room.locator('.completion-number'), ['22','22','2']);await expect(page.locator('#starCount')).toHaveText('0');await page.reload();await expectRoundCounts(room.locator('.completion-number'), ['22','22','2']);await room.getByRole('button',{name:'再练一轮',exact:true}).click();await activity(page,'grammar');await expect(page.locator('#starCount')).toHaveText('1');
+ }await expectRoundCounts(room.locator('.completion-number'), ['22','22','2']);await expect(page.locator('#starCount')).toHaveText('1');await page.reload();await expectRoundCounts(room.locator('.completion-number'), ['22','22','2']);await room.getByRole('button',{name:'再练一轮',exact:true}).click();await activity(page,'grammar');await expect(page.locator('#starCount')).toHaveText('1');
 });
 test('应用先读材料：错答不登记，刷新后记录不丢，三卡7／8／2',async({page})=>{
  test.setTimeout(120000);await page.goto('/unit93-94/#learn/apply');const room=page.locator('.stage-apply'),check=room.getByRole('button',{name:'检查答案',exact:true}),view=room.locator('.travel-application');
  for(const[i,a]of ANSWERS.apply.entries()){
   if(i===1){await expect(room.locator('.practice-context')).toContainText('This month: December 2026');for(let k=0;k<2;k++){await select(room,'2027年1月');await check.click();await expect(view).toHaveAttribute('data-recorded','false');await page.reload();await room.getByRole('button',{name:'再试一次',exact:true}).click();}}
   await select(room,a);await expect(view).toHaveAttribute('data-recorded','false');await check.click();await expect(room.locator('.fb')).toHaveText('答对了！');await expect(view).toHaveAttribute('data-recorded','true');if(i===1){await page.reload();await expect(view).toHaveAttribute('data-recorded','true');await expect(view).toContainText('Tokyo · February 2027');}await courseButton(room, i===7?"finishPractice":'下一题').click();
- }await expectRoundCounts(room.locator('.completion-number'), ['7','8','2']);await expect(page.locator('#starCount')).toHaveText('0');
+ }await expectRoundCounts(room.locator('.completion-number'), ['7','8','2']);await expect(page.locator('#starCount')).toHaveText('1');
 });
 test('全部声音不可用仍可完成五区',async({page})=>{test.setTimeout(240000);await page.addInitScript(()=>{window.testSoundFailures=0;HTMLMediaElement.prototype.play=function(){window.testSoundFailures++;return Promise.reject(new DOMException('Simulated unavailable audio','NotSupportedError'));};});await page.route(/\.(mp3|wav|ogg)(?:\?|$)/,r=>r.abort());await story(page);for(const id of Object.keys(ANSWERS))await activity(page,id);await expect(page.locator('#starCount')).toHaveText('5');expect(await page.evaluate(()=>window.testSoundFailures)).toBeGreaterThan(0);});
 test('打印10道书写题可见且编号完整，打印后恢复课程',async({page},info)=>{

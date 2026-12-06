@@ -507,7 +507,7 @@ function summary(value,unit,course,award=null,currentOnly=false){
   if(versioned)stars=unit.reward.zones.filter(zone=>zoneAwarded(normalized,zone.id,award)).length;
   const started=Boolean(stars||Object.keys(saved).length);
   return {stars,maxStars:versioned?unit.reward.zones.length:unit.stages.length*3,
-    rewardRule:versioned?'first-correct-v1':'completion-v1',rewardEdition:versioned?unit.reward.edition:null,
+    rewardRule:versioned?awardRules.COMPLETION_POLICY:'completion-v1',rewardEdition:versioned?unit.reward.edition:null,
     firstFullStarAt:versioned?(award?.firstFullStarAt||null):null,
     started,next:started?next:'words'};
 }

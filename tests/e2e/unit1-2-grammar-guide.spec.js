@@ -50,7 +50,7 @@ test('原有礼貌表达和十个替换物品保留；跨章节和键盘操作�
   await first.getByRole('button', { name: 'Yes?', exact: true }).click();
   await page.goto('/unit1-2/#learn/phrases'); const room = page.locator('.stage-trans');
   await room.getByRole('button', { name: 'Is this your book?', exact: true }).press('Enter');
-  await expect(room.locator('.fb')).toHaveText(/^(本组每题一次答对，可点亮一颗星。)?$/);
+  await expect(room.locator('.fb')).toHaveText(/^(本组全部答对得一颗星，订正也算。)?$/);
   await expect(room.getByRole('button', { name: '检查答案', exact: true })).toBeEnabled();
   await page.goto('/unit1-2/#cover'); await page.getByRole('button', { name: '继续冒险', exact: true }).click();
   await expect(page).toHaveURL(/#learn\/trans$/);
@@ -64,5 +64,5 @@ test('原有礼貌表达和十个替换物品保留；跨章节和键盘操作�
   await page.goto('/unit1-2/#learn/exam');
   await expect(first.getByRole('button', { name: 'Yes?', exact: true })).toHaveAttribute('aria-pressed','true');
   await expect(exam.getByRole('button', { name: '检查答案', exact: true })).toBeDisabled();
-  await expect(exam.locator('.fb')).toHaveText(/^(本组每题一次答对，可点亮一颗星。)?$/); await expect(page.locator('#starCount')).toHaveText('0');
+  await expect(exam.locator('.fb')).toHaveText(/^(本组全部答对得一颗星，订正也算。)?$/); await expect(page.locator('#starCount')).toHaveText('0');
 });

@@ -1,6 +1,6 @@
 (function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.CanranReviewState=api;})(globalThis,function(){
  'use strict';
- const labels={view:'查看页面',collapsed:'收起词义',english:'英文对白',before:'未作答',selected:'已选未检查',correct:'答对',wrong:'答错',corrected:'订正完成',review:'只读回看',hint:'线索',explanation:'讲解',full:'完整材料',expanded:'展开词义',translated:'显示中文',perfect:'全对结算',earned:'新得星',replay:'重看纪念',pending:'待同步',open:'打开',card:'纪念卡'};
+ const labels={view:'查看页面',collapsed:'收起词义',english:'英文对白',before:'未作答',selected:'已选未检查',correct:'答对',wrong:'答错',corrected:'订正完成',review:'只读回看',hint:'线索',explanation:'讲解',full:'完整材料',expanded:'展开词义',translated:'显示中文',perfect:'一次全对',earned:'新得星',correctedStar:'订正得星',replay:'重看纪念',pending:'待同步',open:'打开',card:'纪念卡'};
  const types={choice:'选择',match:'配对',cloze:'填空',wordbank:'词块组句',order:'词块排序',locate:'指认',handoff:'交接',write:'拼写','scene-find':'场景指认'};
  const rotate=items=>items.length>1?[...items.slice(1),items[0]]:items.slice();
  function tokensFor(q){
@@ -53,7 +53,7 @@
      add('q:'+q.id,'question',stage.title,`${title} · 第 ${index+1} 题`,route,{activity,index,questionId:q.id,subtitle:copy.title||q.display?.title||q.prompt,type:types[q.type]||'选择',states});
     });
     add('result:'+activity,'result',stage.title,title+' · 结算',route,{activity,states:['perfect','corrected']});
-    add('award:'+activity,'award',stage.title,title+' · 得星纪念',route,{activity,states:['earned','pending','replay']});
+    add('award:'+activity,'award',stage.title,title+' · 得星纪念',route,{activity,states:['earned','correctedStar','pending','replay']});
    }else if(activity==='certificate'){
     add('card','card',stage.title,'我的纪念卡',route,{states:['card','pending']});add('writing','writing','资料与弹层','书面练习',route,{states:['open']});
    }
@@ -85,8 +85,11 @@
    const completed=entry.kind==='result'||selection.state==='review';
    group.index=completed?questions.length:entry.kind==='award'?questions.length-1:entry.index;
    group.states=questions.slice(0,Math.min(questions.length,group.index+1)).map((q,i)=>{
-    if(entry.kind==='result')return questionState(q,runId,selection.state==='corrected'&&i===0?'corrected':'correct');
-    if(completed||entry.kind==='award'||i<group.index)return questionState(q,runId,'correct');
+    if(entry.kind==='result'||entry.kind==='award'){
+     const corrected=selection.state==='corrected'||selection.state==='correctedStar';
+     return questionState(q,runId,corrected&&i===0?'corrected':'correct');
+    }
+    if(completed||i<group.index)return questionState(q,runId,'correct');
     return questionState(q,runId,selection.state==='explanation'?'correct':selection.state);
    });
   }

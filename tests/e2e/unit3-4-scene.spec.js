@@ -2,6 +2,7 @@
 const {courseButton,finishStoryAndReturn,incorrectFeedback}=require('../support/course-controls');
 const { test, expect } = require('@playwright/test');
 const { ANSWERS, DIALOGUE } = require('../support/unit3-4-flow');
+const { finishRewardPresentation } = require('../support/reward-dialog');
 test.use({ reducedMotion: 'reduce' });
 const output = 'output/playwright/unit3-4-scene/';
 async function capture(room, name) {
@@ -52,6 +53,8 @@ for (const width of [390, 1280]) test(width + '衣帽间人物站在前景，正
     } else await capture(room, 'counter-step-' + (i + 1) + '-' + width + '.png');
     await courseButton(room, i === 3 ? "finishPractice" : '下一题').click();
   }
+  await expect(page.locator('dialog.award-reveal[open]')).toBeVisible();
+  await finishRewardPresentation(page, room);
   await capture(room, 'counter-finish-' + width + '.png');
   await room.getByRole('button', { name: '再练一轮', exact: true }).click();
   await expect(stage).not.toContainText('客人已领回');

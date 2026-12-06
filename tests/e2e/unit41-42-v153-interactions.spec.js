@@ -31,7 +31,7 @@ test('场景先选后检查：数量改变有依据，第三题两次错答结�
     await courseButton(room, i===4?"finishPractice":'下一题').click();
   }
   await expectRoundCounts(room.locator('.completion-number'), ['3','5','2']);
-  await expect(page.locator('#starCount')).toHaveText('0');
+  await expect(page.locator('#starCount')).toHaveText('1');
 });
 
 test('同一批物品连续整理：错答和选择不移动，一瓶移出后刷新仍守恒',async({page})=>{
@@ -55,5 +55,5 @@ test('同一批物品连续整理：错答和选择不移动，一瓶移出后�
  await expect(bag.getByRole('img',{name:/牛奶/})).toHaveCount(1);await expect(table.getByRole('img')).toHaveCount(1);
  await expect(room.getByText('翻译这句话',{exact:true})).toHaveCount(0);
  await select(room,['There is','a bottle','of milk','on the table']);await room.getByRole('button',{name:'检查答案',exact:true}).click();
- await courseButton(room, "finishPractice").click();await expectRoundCounts(room.locator('.completion-number'), ['3','5','1']);await expect(page.locator('#starCount')).toHaveText('0');
+ await courseButton(room, "finishPractice").click();await expectRoundCounts(room.locator('.completion-number'), ['3','5','1']);await expect(page.locator('#starCount')).toHaveText('1');
 });

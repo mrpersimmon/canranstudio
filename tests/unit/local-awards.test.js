@@ -10,7 +10,10 @@ function setup(storage=new Map(),canonical={edition:'test-v1',zones:{},firstFull
  env.addEventListener=(name,fn)=>{const callbacks=listeners.get(name)||[];callbacks.push(fn);listeners.set(name,callbacks);};env.dispatchEvent=e=>{for(const fn of listeners.get(e.type)||[])fn(e);};
  const practice={activity(id,value){if(arguments.length>1){book.activity[id]=value;try{env.localStorage.setItem(key,JSON.stringify(book));}catch{}}return book.activity[id];}};
  vm.runInNewContext(source,env);const api=env.CanranCore.unitAwards.create({unit,practice,onChange(){},onAward(event){assert.ok(storage.get(key),'proof must be durable before visual reward');flights.push(event);}});
- function earn(id='a',runId='r1',bad=false){const states=[{questionId:id,runId,attempts:bad?2:1,firstCorrect:!bad,checked:true,correct:true,selection:'yes'}];return api.record(id,states,{runId,index:1,roundPolicy:'test-v1',contentSignature:JSON.stringify([1,questions[id]])});}
+ function earn(id='a',runId='r1',corrected=false,roundPolicy=rules.completionPolicy(unit.reward.edition)){
+  const states=[{questionId:id,runId,attempts:corrected?2:1,firstCorrect:!corrected,checked:true,correct:true,selection:'yes'}];
+  return api.record(id,states,{runId,index:1,roundPolicy,contentSignature:JSON.stringify([1,questions[id]])});
+ }
  const sync=(zones,reviews=[],date=null)=>env.dispatchEvent({type:'lesson-awards:synced',detail:{edition:'test-v1',zones,firstFullStarAt:date,reviews}});
  return{api,earn,sync,env,storage,book,flights,state:()=>JSON.parse(JSON.stringify(api.state()))};
 }
@@ -21,8 +24,15 @@ test('durable local proof immediately adds a pending star and emits one visual r
 test('refresh restores pending local stars without replaying the flight',()=>{
  const first=setup();first.earn();const next=setup(first.storage);assert.equal(next.state().stars,1);assert.deepEqual(next.state().pendingZones,['a']);assert.equal(next.flights.length,0);
 });
-test('failed local save does not display a star, and a corrected round never earns one',()=>{
- const f=setup();f.env.failMain=true;f.earn();assert.equal(f.state().stars,0);assert.equal(f.flights.length,0);assert.deepEqual(f.state().unsavedZones,['a']);const g=setup();assert.equal(g.earn('a','wrong',true),false);assert.equal(g.state().stars,0);
+test('failed local save does not display a star',()=>{
+ const f=setup();f.env.failMain=true;f.earn('a','corrected',true);assert.equal(f.state().stars,0);assert.equal(f.flights.length,0);assert.deepEqual(f.state().unsavedZones,['a']);
+});
+test('correcting a new round earns a durable pending star; later perfection does not earn it twice',()=>{
+ const first=setup();assert.equal(first.earn('a','older',true,'test-v1'),false);
+ assert.equal(first.earn('a','corrected',true),true);assert.equal(first.state().stars,1);assert.equal(first.flights.length,1);
+ const restored=setup(first.storage);assert.deepEqual(restored.state().pendingZones,['a']);
+ restored.earn('a','perfect');assert.equal(restored.state().zones.a.runId,'corrected');
+ assert.equal(restored.flights.length,0);assert.equal(restored.state().stars,1);
 });
 test('a server rejection corrects only the reviewed local claim and preserves its evidence',()=>{
  const f=setup();f.earn();const proof=JSON.stringify(f.book);f.sync({},[{zone:'a',runId:'r1',edition:'test-v1',accepted:false,reason:'version'}]);assert.equal(f.state().stars,0);assert.deepEqual(f.state().rejectedZones,['a']);assert.equal(JSON.stringify(f.book),proof);

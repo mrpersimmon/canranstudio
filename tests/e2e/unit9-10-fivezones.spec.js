@@ -16,10 +16,10 @@ test('54题、完整原文、五区五星及教材参考均可真实完成',asyn
  await page.goto('/unit9-10/#learn/certificate');await page.getByText('课后练习纸',{exact:true}).click();await expect(page.locator('.writing-a li')).toHaveCount(6);await expect(page.locator('.writing-b li')).toHaveCount(12);await expect(page.locator('.writing-rule')).toHaveCount(30);
  expect(errors).toEqual([]);expect(voices).toEqual([]);
 });
-test('错误和部分填答刷新保留，完整重练才获星，已获星不扣回',async({page})=>{
+test('错误和部分填答刷新保留，订正完成即可获星，已获星不扣回',async({page})=>{
  test.setTimeout(120000);await page.goto('/unit9-10/#learn/grammar');const room=page.locator('.stage-grammar'),check=room.getByRole('button',{name:'检查答案',exact:true});
  await select(room,{fills:['is','are']});await check.click();await expect(room.locator('.fb')).toHaveText(await incorrectFeedback(room));await room.getByRole('button',{name:'再试一次',exact:true}).click();await check.click();await page.reload();await expect(room.locator('.fb')).toHaveText(await incorrectFeedback(room));await room.getByRole('button',{name:'再试一次',exact:true}).click();await expect(check).toBeEnabled();await select(room,ANSWERS.grammar[0]);await check.click();await room.getByRole('button',{name:'下一题',exact:true}).click();
- await activity(page,'grammar',{expectPerfect:false});await expectRoundCounts(room.locator('.completion-number'), ['14','14','2']);await expect(page.locator('#starCount')).toHaveText('0');
+ await activity(page,'grammar',{expectPerfect:false});await expectRoundCounts(room.locator('.completion-number'), ['14','14','2']);await expect(page.locator('#starCount')).toHaveText('1');
  await room.getByRole('button',{name:'再练一轮',exact:true}).click();await activity(page,'grammar');await expect(page.locator('#starCount')).toHaveText('1');
  await room.getByRole('button',{name:'再练一轮',exact:true}).click();await select(room,{fills:['is','are']});await check.click();await page.reload();await expect(page.locator('#starCount')).toHaveText('1');
 });

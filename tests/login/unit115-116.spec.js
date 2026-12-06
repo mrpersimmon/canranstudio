@@ -243,6 +243,6 @@ test('最终查找图在完整账号可见：先读图，错答续做，正确�
   await p.reload();await ready(p);await room.getByRole('button',{name:'再试一次',exact:true}).click();await expect(map).toBeVisible();await expect(room.getByRole('button',{name:'检查答案',exact:true})).toBeDisabled();
   await require('../support/unit115116').select(room,'She looked everywhere on this map.');await room.getByRole('button',{name:'检查答案',exact:true}).click();await expect(room.locator('.fb')).toHaveText('答对了！');await expect(room.locator('.garden-application')).toHaveAttribute('data-recorded','true');await room.getByRole('button',{name:'下一题',exact:true}).click();
   for(let i=2;i<8;i++){if(i===4)await expect(room.getByRole('img',{name:'打开的空盒子。',exact:true})).toBeVisible();await require('../support/unit115116').select(room,require('../support/unit115116').ANSWERS.apply[i]);await room.getByRole('button',{name:'检查答案',exact:true}).click();await expect(room.locator('.fb')).toHaveText('答对了！');await courseButton(room, i===7?"finishPractice":'下一题').click();}
-  await expectRoundCounts(room.locator('.completion-number'), ['7','8','1']);await expect(p.locator('#starCount')).toHaveText('0');
+  await expectRoundCounts(room.locator('.completion-number'), ['7','8','1']);await expect(p.locator('#starCount')).toHaveText('1');
  }finally{await student.context.close();}
 });

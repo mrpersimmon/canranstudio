@@ -1,7 +1,8 @@
 (function (root) {
   'use strict';
   const core = root.CanranCore;
-  const UPGRADE = '课程已升级，重新挑战，全对即可点亮星星！';
+  const UPGRADE = '旧轮记录已保留。新一轮全部答对得一颗星，订正也算。';
+  const PENDING = '已在本机获得 · 待同步';
   const earnedImage = '/assets/awards/star-earned.webp';
   const landingDuration = 540;
   // A foreground round owns its reveal and result handoff. This is transient
@@ -25,11 +26,12 @@
     view.element.append(decorative('gold-light-ring'));
     const source = decorative('star-source'); source.hidden = true; wrap.append(source);
     const reminder = node('p', 'award-upgrade-reminder'); reminder.id = 'awardUpgradeReminder';
-    reminder.append(node('span', '', '课程已升级，重新挑战，'), node('span', '', '全对即可点亮星星！'));
+    reminder.textContent = UPGRADE;
     const confirmation = node('p', 'award-confirmation'); confirmation.setAttribute('role', 'status');
     panel.append(wrap, confirmation); stage.append(panel); dialog.append(stage); document.body.append(dialog);
     let generation = 0, loading = false, queue = [], current = null, focusTarget, latestState;
     const seen = new Set(), rounds = new Map();
+    const resultDetails = new WeakMap();
     // Keep the actual animation image ready, not just another image with the
     // same URL. A fresh unready <img> would reopen the course's page guard.
     const flightImage = new Image(); flightImage.src = earnedImage; flightImage.alt = '';
@@ -143,8 +145,20 @@
         enqueue(round.item);
       }
     }
-    function pendingMessage() {
-      return '已在本机获得 · 待同步';
+    function paintResult(result, state) {
+      const detail = resultDetails.get(result);
+      if (!detail) return;
+      const { id, runId, feedback, fallback } = detail;
+      const zone = state.zones[id];
+      let message;
+      if (state.unsavedZones?.includes(id)) message = '本机尚未保存，请重试保存后再继续。';
+      else if (state.rejectionMessages?.[id]) message = state.rejectionMessages[id];
+      else if (zone) {
+        const status = state.pendingZones.includes(id) ? PENDING
+          : zone.runId === runId ? '已获星' : '已保留这颗星';
+        message = feedback ? status + ' · ' + feedback : status + '。' + fallback;
+      } else message = fallback;
+      if (result.textContent !== message) result.textContent = message;
     }
     function complete({ id, states, round, awards, element }) {
       const finish = element.querySelector('.practice-finish');
@@ -153,18 +167,21 @@
       if (foreground) { rounds.set(id, foreground); completions.set(finish, foreground); }
       else rounds.delete(id);
       const previous = awards.state();
-      const perfect = awards.record(id, states, round), state = awards.state();
-      let message;
-      if (state.unsavedZones?.includes(id)) message = '本机尚未保存，请重试保存后再继续。';
-      else if (state.rejectedZones?.includes(id)) message = state.rejectionMessages[id];
-      else if (state.pendingZones.includes(id)) message = pendingMessage();
-      else if (state.zones[id]) message = unit.copy?.compact ? '已获星' : '这颗星已经点亮。';
-      else if (states.some(item => item.firstCorrect === false)) message = unit.copy?.correctedCompletion || (unit.copy?.compact ? '这轮有过答错，再挑战一轮争取星星。' : '本轮有过错答。再练一轮，整轮零错就能点亮星星。');
-      else if (round.roundPolicy !== unit.reward.edition) {
-        message = UPGRADE;
-        if (foreground) enqueue({ kind: 'upgrade', before: state, state, round: foreground,
-          key: 'upgrade:' + id + ':' + round.runId, target: element.querySelector('.practice-finish-actions button') });
-      } else message = '学习记录已保留。请重新挑战完整一轮。';
+      const qualifies = awards.record(id, states, round), state = awards.state();
+      const perfect = qualifies && states.every(answer => answer.firstCorrect === true);
+      const corrected = states.filter(answer => answer.firstCorrect === false).length;
+      const oldCorrected = round.roundPolicy === unit.reward.edition && corrected > 0;
+      const upgrade = !core.awardRules.supportsPolicy(unit.reward.edition, round.roundPolicy);
+      const fallback = oldCorrected ? '旧轮已订正完成。新一轮里，订正也能得星。'
+        : upgrade ? UPGRADE : '已保留作答记录。新一轮完成全部题目即可得星。';
+      const feedback = qualifies ? (perfect ? '一次全对' : '你订正了 ' + corrected + ' 题') : '';
+      const result = node('p', 'completion-award award-round-result');
+      result.dataset.zone = id;
+      result.dataset.perfect = String(perfect);
+      resultDetails.set(result, { id, runId: round.runId, feedback, fallback });
+      paintResult(result, state);
+      if (upgrade && !state.zones[id] && foreground) enqueue({ kind: 'upgrade', before: state, state, round: foreground,
+        key: 'upgrade:' + id + ':' + round.runId, target: element.querySelector('.practice-finish-actions button') });
       // A perfect replay still deserves a card presentation. It reuses the
       // earned snapshot, so neither a new flying star nor a new award is made.
       if (perfect && previous.zones[id] && foreground && root.CanranStudentAccess?.retainedCertificate?.kind !== 'legacy-paper') enqueue({
@@ -175,7 +192,8 @@
       // The Finish button has been replaced by the completion actions. Restore
       // focus there after a foreground award, never to a detached old button.
       for (const item of queue) if (item.kind !== 'upgrade' && !item.target) item.target = element.querySelector('.practice-finish-actions button');
-      return { perfect, message };
+      // Older course controllers consume the original text and boolean fields.
+      return { result, message: result.textContent, perfect };
     }
     async function animate(item, token) {
       if (item.kind === 'upgrade') return;
@@ -237,11 +255,7 @@
     });
     function reconcileResults() {
       if(!latestState)return;
-      for(const result of document.querySelectorAll('.award-round-result[data-perfect="true"]')){
-        const id=result.dataset.zone;
-        const message=latestState.rejectionMessages?.[id] || (latestState.unsavedZones?.includes(id)?'本机尚未保存，请重试保存后再继续。':null);
-        if(message&&result.textContent!==message)result.textContent=message;
-      }
+      for(const result of document.querySelectorAll('.award-round-result')) paintResult(result, latestState);
     }
     root.addEventListener('lesson-awards:local-state',event=>{
       if(event.detail?.unitId!==unit.id)return;
@@ -262,7 +276,7 @@
     root.addEventListener('hashchange', cancel);
     root.addEventListener('pagehide', cancel);
     document.addEventListener('visibilitychange', () => { if (document.hidden) cancel(); else void showNext(); });
-    return { earned, complete, pendingMessage, isPresenting: () => dialog.open || loading || queue.length > 0 };
+    return { earned, complete, pendingMessage: () => PENDING, isPresenting: () => dialog.open || loading || queue.length > 0 };
   }
   core.awardReveal = { create, completion: finish => completions.get(finish) };
 })(globalThis);

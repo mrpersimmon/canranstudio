@@ -41,7 +41,7 @@ test('账号姓名、跨设备五星、首次日期、重开练习与学生隔�
   // Continue answering the already open page while offline. Reloading this
   // same URL tests a separate offline-entry contract, not offline submission.
   await finishZone(learner, 'trans', { base, keepAward: true, navigate: false });
-  await expect(learner.locator('.stage-trans .award-round-result')).toHaveText('已在本机获得 · 待同步');
+  await expect(learner.locator('.stage-trans .award-round-result')).toHaveText('已在本机获得 · 待同步 · 一次全对');
   await expect(learner.locator('#starCount')).toHaveText('1');
   const reveal=learner.getByRole('dialog',{name:/纪念卡结算/});
   await expect(reveal).toBeVisible();
@@ -162,10 +162,10 @@ test('账号姓名、跨设备五星、首次日期、重开练习与学生隔�
   await Promise.all([first.context.close(), fresh.context.close(), different.context.close()]);
 });
 
-// Finishing with a correction is learning progress even though it earns no star.
-test('订正完成但零星，课程首页仍可继续学习',async({browser,page})=>{
+// An unfinished correction earns nothing until the whole round is solved.
+test('错答尚未得星，订正完成后获星并可继续学习',async({browser,page})=>{
  const mount=process.env.AWARD_TEST_BASE||'/lesson/';
- await adminLogin(page,mount);const account=await createStudent(page,'零星续学班','继续学习同学',[/Lesson 1–2/]);
+ await adminLogin(page,mount);const account=await createStudent(page,'订正续学班','继续学习同学',[/Lesson 1–2/]);
  const student=await studentLogin(browser,account,mount);
  try{
   const p=student.page,base=mount+'unit1-2/';await gotoUnit(p, base+'#learn/trans');const room=p.locator('.stage-trans');
@@ -173,7 +173,7 @@ test('订正完成但零星，课程首页仍可继续学习',async({browser,pag
   await expect(p.locator('#studentSyncStatus')).toHaveText('已同步');
   await expectManagedLearning(page, account, mount, '学习中', 0);
   await room.getByRole('button',{name:'再试一次',exact:true}).click();await finishZone(p,'trans',{base});
-  await expect(p.locator('#starCount')).toHaveText('0');await expect(p.locator('#studentSyncStatus')).toHaveText('已同步');
+  await expect(p.locator('#starCount')).toHaveText('1');await expect(p.locator('#studentSyncStatus')).toHaveText('已同步');
   const home=await returnToHome(p);
   await expect(home.locator('.journey-dock').getByRole('link',{name:'继续学习：礼貌小帮手',exact:true})).toBeVisible();
  }finally{await student.context.close();}
