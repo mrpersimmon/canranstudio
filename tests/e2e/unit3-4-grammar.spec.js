@@ -5,7 +5,7 @@ const { select } = require('../support/units1-30-tasks');
 const { GRAMMAR, TRANSFER, predecessor } = require('../support/unit34-grammar');
 const { completeActivity, completeUnit34 } = require('../support/unit3-4-flow');
 const { EXAMS, choose } = require('../support/units1-6-exam');
-const { dismissRewardDialog } = require('../support/reward-dialog');
+const { dismissRewardDialog, finishRewardPresentation } = require('../support/reward-dialog');
 test.use({ actionTimeout: 5000 });
 
 test('旧锦囊入口进入语法小工坊：先示范，错答不揭底，再撤去示范', async ({ page }) => {
@@ -71,6 +71,8 @@ test('十题完成：拼句撤回、逐空选择、配对、提示、错答和�
     await expect(room.locator('.fb')).toHaveText('答对了！');
     await courseButton(room, i === 9 ? "finishPractice" : '下一题').click();
   }
+  await expect(page.locator('dialog.award-reveal[open]')).toBeVisible();
+  await finishRewardPresentation(page, room);
   const cards = room.getByRole('list', { name: '本轮成果', exact: true });
   await expect(cards.locator('li')).toHaveCount(3);
   await expectRoundCounts(cards.locator('.completion-number'), ['7', '10', '1']);

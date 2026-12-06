@@ -72,11 +72,16 @@ test('37题未答材料逐题审查、五区与零英语声音、声音失败仍
  expect(count).toBe(37);await expect(page.locator('#starCount')).toHaveText('5');expect(voice).toEqual([]);expect(errors).toEqual([]);expect(await page.evaluate(()=>window.audioFailures)).toBeGreaterThan(0);
 });
 test('真实前版中途错答和未提交选择升级后保留同一轮，已完成五星与精确日期不变',async({page})=>{
- test.setTimeout(90000);let restore=await installPrevious(page);
+ test.setTimeout(90000);const restore=await installPrevious(page);
+ // The previous lesson also needs its original first-try rule for this round.
+ const rulesUrl='**/core/award-rules.js*';
+ const previousRules=route=>route.fulfill({contentType:'text/javascript',path:require.resolve('../fixtures/unit1-2-before-v154/core/award-rules.js')});
+ await page.route(rulesUrl,previousRules);
  await page.goto('/unit1-2/#learn/trans');const room=page.locator('.stage-trans');
  await flow.select(room,'This is your book.');await room.getByRole('button',{name:'检查答案',exact:true}).click();
  await room.getByRole('button',{name:'再试一次',exact:true}).click();await flow.select(room,'Is this your book?');const before=await book(page);
- await restore();await page.reload();const after=await book(page);
+ expect(before.groups['unit12-trans-practice/five-zones-v1'].roundPolicy).toBe('grammar-five-zones-v1');
+ await restore();await page.unroute(rulesUrl,previousRules);await page.reload();const after=await book(page);
  expect(after.groups['unit12-trans-practice/five-zones-v1']).toEqual(before.groups['unit12-trans-practice/five-zones-v1']);
  expect(after.records).toEqual(before.records);expect(after.activity.unit12HistorySnapshot.groups).toEqual(before.groups);
  await expect(room.getByRole('button',{name:'Is this your book?',exact:true})).toHaveAttribute('aria-pressed','true');

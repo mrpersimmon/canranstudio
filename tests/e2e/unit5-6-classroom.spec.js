@@ -4,6 +4,7 @@ const {reloadWithLatestCheck}=require('../support/offline-reentry');
 const { test, expect } = require('@playwright/test');
 const { DIALOGUE, PEOPLE, ANSWERS, completeActivity, completeUnit56 } = require('../support/unit5-6-flow');
 const { isFeedbackAudio } = require('../support/course-resource-urls');
+const { finishRewardPresentation } = require('../support/reward-dialog');
 const { finishExam } = require('../support/units1-6-exam');
 test.use({ actionTimeout: 5000 });
 test.beforeEach(async ({ page }) => { await page.emulateMedia({ reducedMotion: 'reduce' }); });
@@ -73,7 +74,11 @@ test('正误与完成反馈仍真实播放，词义题末三题没有预选或�
     await courseButton(room, i === ANSWERS.listen.length - 1 ? "finishPractice" : '下一题').click();
   }
   await expect.poll(() => page.evaluate(() => window.soundEvents.some(x => x.ended && x.src.endsWith('duolingo-complete.mp3')))).toBe(true);
+  await expect(page.locator('dialog.award-reveal[open]')).toBeVisible();
+  await finishRewardPresentation(page, room);
+  await expect(room.locator('.completion-award')).toHaveText('已获星 · 你订正了 1 题');
   await room.getByRole('button', { name: '再练一轮', exact: true }).click();
+  await expect(page.locator('#starCount')).toHaveText('1');
   await expect(room.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '0');
   await expect(room.getByRole('button', { name: '检查答案', exact: true })).toBeDisabled();
 });
