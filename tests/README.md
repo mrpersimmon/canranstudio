@@ -1113,6 +1113,10 @@ CI 按下方触发范围执行，同分支的新版本会取消过时检查。�
 
 ## 针对某个问题复查
 
+首页地标刚滚停时漏选，用 `npx playwright test -c playwright.login.config.js tests/login/journey-touch.spec.js`。WebKit 使用同一文件和 `playwright.recovery.config.js`。覆盖按压期间发生真实位移、坐标未变却收到滚动事件、单击选课和双击进课。
+
+旧缓存迁移用 `npx playwright test -c playwright.login.config.js tests/login/recovery.spec.js -g "旧公开缓存在线迁移|旧缓存未注册"`。同时跑 `tests/login/portal-worker.spec.js` 检查登录输入，以及 `tests/login/root-mount.spec.js -g "新版首页更新旧 lesson 缓存标签页"` 检查原有子路径退役流程。分别验证新缓存程序已接管、目标页已实际收到 410 或回到首页、旧匿名成果保留。只下载成功不足以证明这些步骤已完成。
+
 在 `npm run test:e2e --` 后加测试文件路径，例如：
 
 ```bash
