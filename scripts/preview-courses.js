@@ -3,9 +3,9 @@ const http = require('node:http');
 const { createCoursePackages } = require('./course-packages');
 const { LESSON_HEADER_CONTRACT } = require('./http-header-contract');
 
-async function serveCourses({ root = process.cwd(), port = 4176 } = {}) {
-  const base = '/lesson/';
-  const { generated, index } = await createCoursePackages({ root, basePath: base });
+async function serveCourses({ root = process.cwd(), port = 4176, basePath: base = '/lesson/', courseIds = null } = {}) {
+  if (!['/', '/lesson/'].includes(base)) throw new Error('Unsupported course preview base');
+  const { generated, index } = await createCoursePackages({ root, basePath: base, courseIds });
   const logical = new Map();
   for (const descriptor of Object.values(index.courses)) {
     const pack = JSON.parse(generated.get(descriptor.manifest.slice(base.length)).body);
@@ -13,7 +13,8 @@ async function serveCourses({ root = process.cwd(), port = 4176 } = {}) {
   }
   const server = http.createServer((request, response) => {
     const url = new URL(request.url, 'http://127.0.0.1');
-    if (url.pathname === '/' || url.pathname === '/lesson' || /^\/lesson\/home(?:\/|\/index\.html)?$/.test(url.pathname)) return response.writeHead(308, { Location: base }).end();
+    if ((base !== '/' && (url.pathname === '/' || url.pathname === base.slice(0,-1))) ||
+        ['home', 'home/', 'home/index.html'].some(route => url.pathname === base + route)) return response.writeHead(308, { Location: base }).end();
     if (!url.pathname.startsWith(base) || !['GET', 'HEAD'].includes(request.method)) return response.writeHead(404).end();
     const relative = url.pathname.slice(base.length) + (url.pathname.endsWith('/') ? 'index.html' : '');
     const item = generated.get(relative) || logical.get(relative);

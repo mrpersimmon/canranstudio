@@ -3,13 +3,22 @@
 const DOUBLE_TAP_MS=350;
 export function bindLandmarkEntry(map,enter) {
   const selector='button[data-landmark-select],button[data-map-course]';
+  const doc=map.ownerDocument,view=doc.defaultView;
   let press=null,lastTap=null;
   const reset=()=>{press=null;lastTap=null;};
+  const hasScrolled=tap=>tap&&(tap.scrollX!==view.scrollX||tap.scrollY!==view.scrollY);
+  function onScroll(){
+    // The map scrolls with its document. WebKit may deliver a scroll event
+    // after pointerdown for a scroll that already finished before the press.
+    if(hasScrolled(press))press.valid=false;
+    if(hasScrolled(lastTap))lastTap=null;
+  }
   function start(event){
     const button=event.target.closest?.(selector);
     if(!button||!map.contains(button)||event.button!==0||!event.isPrimary||modified(event)){reset();return;}
-    if(lastTap?.button!==button)lastTap=null;
-    press={button,id:event.pointerId,type:event.pointerType,x:event.clientX,y:event.clientY,start:event.timeStamp,valid:true};
+    if(lastTap?.button!==button||hasScrolled(lastTap))lastTap=null;
+    press={button,id:event.pointerId,type:event.pointerType,x:event.clientX,y:event.clientY,
+      scrollX:view.scrollX,scrollY:view.scrollY,start:event.timeStamp,valid:true};
   }
   function measure(event){
     if(press?.id===event.pointerId&&Math.hypot(event.clientX-press.x,event.clientY-press.y)>10){
@@ -28,7 +37,7 @@ export function bindLandmarkEntry(map,enter) {
     const button=event.target.closest?.(selector),tap=press,first=lastTap;
     reset();
     if(!button||event.button!==0||modified(event))return;
-    if(tap?.button===button&&(!tap.valid||tap.end===undefined)){
+    if(tap?.button===button&&(!tap.valid||tap.end===undefined||hasScrolled(tap))){
       event.preventDefault();event.stopPropagation();return;
     }
     if(!tap||tap.button!==button)return;
@@ -43,8 +52,8 @@ export function bindLandmarkEntry(map,enter) {
     // can cancel the navigation just requested by this shortcut.
     event.preventDefault();event.stopPropagation();enter(button);
   }
-  const doc=map.ownerDocument,listeners=[
-    [doc,'pointerdown',start],[doc,'scroll',cancelPress],[doc,'keydown',reset],
+  const listeners=[
+    [doc,'pointerdown',start],[doc,'scroll',onScroll],[doc,'keydown',reset],
     [map,'pointermove',measure],[map,'pointerup',end],[map,'pointerout',leave],
     [map,'pointercancel',cancelPress],[map,'contextmenu',cancelPress],[map,'click',click]
   ];

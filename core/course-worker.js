@@ -25,20 +25,36 @@ courseStore.onQuota = () => cleanup(true);
 self.addEventListener('install', event => {
   if (self.courseAccessRequired || !self.registration.active) event.waitUntil(self.skipWaiting());
 });
-self.addEventListener('activate', event => event.waitUntil((async()=>{
-  // Only an already controlled page needs the old public-cache access check.
-  // claim() also takes over fresh login pages; reloading those would erase a
-  // student's input while the first service worker finishes installing.
-  const previousClients = self.courseAccessRequired ? await self.clients.matchAll({type:'window'}) : [];
+async function claimCourseWindows() {
   await self.clients.claim();
-  for (const client of previousClients) {
-    // Navigation may wait for this activation to finish; awaiting it here
-    // would deadlock an existing cached classroom tab during migration.
-    const pathname = new URL(client.url).pathname;
-    const relative = pathname.startsWith(COURSE_BASE) ? pathname.slice(COURSE_BASE.length) : null;
-    if (relative !== null && /^(?:$|(?:lesson\d+|soundmark|unit\d+-\d+)\/)/.test(relative)) void client.navigate(client.url).catch(()=>{});
-  }
-})()));
+  if (!self.courseAccessRequired) return;
+  // Only our own clients, including ones first claimed above. A more
+  // specific /lesson/ registration is responsible for its own windows.
+  const windows = await self.clients.matchAll({type: 'window'});
+  await Promise.all(windows.map(async client => {
+    const path = new URL(client.url).pathname;
+    if (!path.startsWith(COURSE_BASE)) return;
+    const relative = path.slice(COURSE_BASE.length);
+    let destination = client.url;
+    if (COURSE_BASE === '/' && /^lesson(?:\/|$)/.test(relative)) {
+      destination = '/';
+    } else {
+      const doc = /^([^/]+)(?:\/(?:index\.html)?)?$/.exec(relative);
+      if (!doc || !self.courseRetiredIds?.includes(doc[1])) {
+        if (!/^(?:unit\d+-\d+\/)?(?:index\.html)?$/.test(relative)) return;
+        // Public shells are pinned to this document's own client ID without
+        // an access permit. Login documents have no pin and protected
+        // courses carry access. A worker update must not discard their input.
+        const pin = await courseStore.get('pins', client.id);
+        if (!pin || pin.access) return;
+      }
+    }
+    // A navigation can wait for activation. Start it here, outside waitUntil's
+    // promise chain, so the newly active worker can fetch the protected page.
+    void client.navigate(destination).catch(() => {});
+  }));
+}
+self.addEventListener('activate', event => event.waitUntil(claimCourseWindows()));
 self.addEventListener('message', event => {
   const message = event.data || {}, port = event.ports[0];
   const respond = value => port?.postMessage(value);

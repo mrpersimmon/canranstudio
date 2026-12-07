@@ -113,7 +113,13 @@ async function createApp({ root = path.resolve(__dirname, '..'), dataDir = path.
     return { student, className: store.classes().find(c => c.id === student.classId)?.name || '', courses: store.allowed(student.id), preview: false, auth };
   }
   const json = (res, value, status = 200) => { res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }).end(JSON.stringify(value)); };
-  async function publicFile(res, file, type, status = 200, excludedMetrics=false) { const content = await fs.readFile(path.join(root, 'server/public', file), 'utf8'); const replaced=content.replaceAll('/lesson/', BASE);res.writeHead(status, { 'Content-Type': type, 'Cache-Control':'no-store' }).end(file==='index.html'?instrument(replaced,'portal',excludedMetrics):replaced); }
+  async function publicFile(res, file, type, status = 200, excludedMetrics=false) {
+    const content = await fs.readFile(path.join(root, 'server/public', file), 'utf8');
+    let body = content.replaceAll('/lesson/', BASE);
+    if (file === 'index.html') body = instrument(body, 'portal', excludedMetrics);
+    if (file === 'access-worker.js') body += '\nself.courseRetiredIds = ' + JSON.stringify(RETIRED) + ';\n';
+    res.writeHead(status, { 'Content-Type': type, 'Cache-Control':'no-store' }).end(body);
+  }
   function notice(res, title, code) { res.writeHead(code, { 'Content-Type': 'text/html; charset=utf-8' }).end(`<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="${BASE}portal.css"><title>${escape(title)}</title><main><section class="login panel"><h1>${escape(title)}</h1><a class="button primary" href="${BASE}">返回课程</a></section></main></html>`); }
   const server = http.createServer(async (request, response) => {
     response.setHeader('Cache-Control', 'no-store'); response.setHeader('X-Content-Type-Options', 'nosniff'); response.setHeader('Referrer-Policy', 'no-referrer'); response.setHeader('X-Frame-Options', 'DENY');

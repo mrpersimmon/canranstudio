@@ -89,6 +89,13 @@ for(const device of requiredPhones)test(device.name+' 人物和 Lesson 标签双
       await home.getByRole('button',{name:'搜索 Lesson 或课程名称',exact:true}).tap();
       await home.getByRole('button',{name:'关闭课程目录',exact:true}).tap();
       const pair=await visibleTouchPoint(home,selector,courseId);
+      if(i===0){
+        // A previously queued scroll arriving between two native taps must
+        // preserve the first tap when the viewport has stayed in place.
+        await control.evaluate(button=>button.addEventListener('click',()=>{
+          button.ownerDocument.dispatchEvent(new Event('scroll'));
+        },{once:true}));
+      }
       await p.touchscreen.tap(pair.x,pair.y);await p.touchscreen.tap(pair.x+1,pair.y+1);
       await expect(home.getByRole('button',{name:'取消切换'})).toBeInViewport();
       await expect(control).toHaveAttribute('aria-busy','true');
@@ -210,6 +217,37 @@ test('点击三课人物可选中并回弹，重复点击不叠加动画，键�
     const after=await(await p.request.get(base+'api/me')).json();
     expect(after.courses.map(c=>[c.id,c.stars,c.firstFullStarAt])).toEqual(before.courses.map(c=>[c.id,c.stars,c.firstFullStarAt]));
   }finally{await student.context.close();}
+});
+
+test('地标按下后只因实际滚动取消选课，迟到的滚动通知不会吞掉点击',async({page,browser})=>{
+  await adminLogin(page,base);
+  const account=await createStudent(page,'滚动后选课','小禾',[/Lesson 1–2 /,/Lesson 3–4 /,/Lesson 5–6 /]);
+  const {page:p,context}=await studentLogin(browser,account,base,{viewport:{width:390,height:844}});
+  try{
+    await p.getByRole('button',{name:'关闭课程目录',exact:true}).click();
+    await waitForModulesReady(p,['unit1-2','unit3-4','unit5-6']);
+    const id='unit3-4',dock=p.locator('.journey-dock');
+    const point=await visibleTouchPoint(p,`[data-story-course="${id}"]`,id);
+    await p.mouse.move(point.x,point.y);
+    await p.mouse.down();
+    const distance=await p.evaluate(()=>{
+      const before=scrollY;
+      document.addEventListener('scroll',()=>{window.__pressScrolled=true;},{once:true});
+      window.scrollBy({top:-8,behavior:'instant'});
+      return scrollY-before;
+    });
+    expect(distance).toBe(-8);
+    await expect.poll(()=>p.evaluate(()=>window.__pressScrolled)).toBe(true);
+    await p.mouse.up();
+    await expect(dock).toHaveAttribute('data-selected-course','unit1-2');
+
+    // Reproduce WebKit's captured event order after the viewport has settled:
+    // the press begins, the earlier scroll notification arrives, then click.
+    await p.mouse.down();
+    await p.evaluate(()=>document.dispatchEvent(new Event('scroll')));
+    await p.mouse.up();
+    await expect(dock).toHaveAttribute('data-selected-course',id);
+  }finally{await context.close();}
 });
 
 test('触摸纵向拖动人物是滚动，不误选课程或触发回弹',async({page,browser,browserName})=>{
