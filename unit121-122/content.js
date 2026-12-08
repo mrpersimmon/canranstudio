@@ -61,14 +61,14 @@ unit.questions.grammar=[
 g('kind','用从句指明人或物','用关系词补好两句。',ctx(fill([blank('The woman','is reading is May.',['who','whom','which']),blank('The book','is on the desk is mine.',['which','who','whom'])],['who','which']),'May is the woman reading. The book on the desk belongs to the speaker. Use the words offered to identify each one.'),'这里人用who，物用which；它们在从句中做动作或处于所说状态。','先找在说明人还是物。',model(['The boy who is running is Ben.','The bag which is on the chair is mine.'])),
 g('that','that可指人或物的本课用法','本课用来辨认对象的两句，哪项判断正确？',choice(['两句都可以，that可用于这两种限定描述','第一句错，that绝不能指人','第二句错，that绝不能指物'],'两句都可以，that可用于这两种限定描述',{context:'The man that is waiting is Ben.\nThe book that is on the desk is mine.'}),'本课限定对象的从句里that可指人或物，不推广到所有带逗号的补充说明。','先看这两句的用途。',model(['The woman that helped me is May.','The bag that I bought is blue.'])),
 g('whom','人作宾语的whom形式','按要求用whom合并，保留谁接待谁。',ctx(bank(['He is the man','whom','I served','yesterday','he served me'],'He is the man whom I served yesterday',4),'He is the man. I served him yesterday. Practise the formal object form whom.'),'I是接待者，man是被接待的人；whom替代从句中的him。','动作由谁完成，又落在谁身上？',model(['She is the woman whom Ben invited.','Ben邀请她。'])),
-g('object-who','宾语位置也可用who','原文中的who用错了吗？',choice(['没有；这里who作宾语，whom或that也可用','错了，宾语只准用whom','错了，必须在served后再加him'],'没有；这里who作宾语，whom或that也可用',{context:'The man who I served was wearing a hat.'}),'who在这类宾语从句中很常见，原文不是错误示范；不把合法变体设成错项。','原文里谁在served前面？',model(['The woman who I met is May.','The woman whom I met is May.'])),
+g('object-who','宾语位置也可用who','原文中的who用错了吗？',choice(['没有；这里who作宾语，whom或that也可用','错了，宾语只准用whom','错了，必须在served后再加him'],'没有；这里who作宾语，whom或that也可用',{context:'The man who I served was wearing a hat.'}),'who 在这类关系从句里作宾语，在日常英语中很常见，原文不是错误示范；不把合法变体设成错项。','原文里谁在served前面？',model(['The woman who I met is May.','The woman whom I met is May.'])),
 g('agent','主语关系说明谁做动作','这句话里是谁接待了我？',choice(['the woman所指的女士','说话人I','另一位未出现的人'],'the woman所指的女士',{context:'She is the woman who served me.'}),'who代表woman并作served的主语，me是被接待者。','谁在做served这个动作？',model(['He is the boy who called me.','那个男孩打电话给我。'])),
 g('patient','宾语关系说明动作对谁','这句话里是谁接待了谁？',choice(['我接待了那位女士','那位女士接待了我','经理接待了我们两人'],'我接待了那位女士',{context:'She is the woman whom I served.'}),'I做动作，whom代表被接待的woman；与上一句的方向不同。','不要只看句首的She。',model(['He is the boy whom I called.','我打电话给那个男孩。'])),
 g('join-subject','合并时不重复从句主语','用who合并两句，保持原意。',ctx(bank(['He is the man','who','came here','last week','he'],'He is the man who came here last week',4),'He is the man. He came here last week. The two uses of he refer to the same person.'),'who已代替第二句的he，不再写who he came。','两个he指向同一个人。',model(['She is the girl. She helped Ben.','She is the girl who helped Ben.'])),
 g('join-object','合并时不重复从句宾语','用which合并，保持单数物品和时间。',ctx(bank(['This is the car','which','the mechanic repaired','yesterday','it'],'This is the car which the mechanic repaired yesterday',4),'This is the car. The mechanic repaired it yesterday. It refers to this car.'),'which已指向被修的car，不再在repaired后加it。','改写后哪个词已经代表it？',model(['This is the bag. I bought it yesterday.','This is the bag which I bought yesterday.'])),
 g('agreement','从句谓语与所指名词单复数一致','按两组数量补好is或are。',ctx(fill([blank('The man who','waiting is Ben.',['is','are']),blank('The men who','waiting are Ben and Tom.',['are','is'])],['is','are']),'First describe one man, Ben. Then describe two men, Ben and Tom. They are waiting now.'),'who本身不决定单复数，man配is、men配are。','比较man和men。',model(['The book which is on the desk is mine.','The books which are on the desk are mine.'])),
 g('tense','合并不改变原有时间与状态','按原句补好从句，保留时间。',ctx(fill([blank('She is the woman who','me yesterday.',['helped','helps']),blank('He is the man who','the road now.',['is repairing','repaired'])],['helped','is repairing']),'She helped me yesterday. He is in the middle of repairing the road now. Use these facts to identify them.'),'关系词不会自动把时态改成过去或现在；保留原来的事件和状态。','两句各自说什么时候？',model(['The woman who called yesterday is May.','The man who is calling now is Ben.'])),
-g('preposition','宾语从句保留必要介词','按原来的talk to关系合并，使用whom。',ctx(bank(['The woman','whom','I was talking','to','is May'],'The woman whom I was talking to is May',5),'The woman is May. I was talking to the woman. Keep the meaning and practise whom with to at the end.'),'to仍属于talk to，不能因换了whom而丢掉；本题练句末介词这一种写法。','原句中talking后有什么？',model(['The man whom I was speaking to is Ben.','句末to保留说话对象关系。'])),
+g('preposition','关系从句保留必要介词（whom 作宾语）','按原来的talk to关系合并，使用whom。',ctx(bank(['The woman','whom','I was talking','to','is May'],'The woman whom I was talking to is May',5),'The woman is May. I was talking to the woman. Keep the meaning and practise whom with to at the end.'),'to仍属于talk to，不能因换了whom而丢掉；本题练句末介词这一种写法。','原句中talking后有什么？',model(['The man whom I was speaking to is Ben.','句末to保留说话对象关系。'])),
 g('day','时间名词也可能是动作的宾语','用给出的关系代词补句。',ctx(fill([blank('That is the day','I’ll never forget.',['which','who','whom'])],['which']),'The speaker will always remember that day. Here the day is what the speaker will never forget.'),'the day是forget的对象；不因为day是时间词就忽略它在句中的作用。','forget的对象是什么？',model(['This is the trip which I remember.','记得的是这次旅行。'])),
 g('attachment','修饰部分紧跟所说明对象','按材料选择没有改变对象的描述。',choice(['I met the woman who carries a red bag.','I met the bag who carries a red woman.','I met the woman which the red bag carries.'],'I met the woman who carries a red bag.',{context:'May is a woman. She carries a red bag. I met May. The description should identify the woman.'}),'who carries…说明woman；不能把包和人物的关系颠倒。','需要说明的是人还是包？',model(['I saw the man who was holding a book.','从句跟在man后说明是哪位男士。'])),
 g('forget','forget to与forget doing的不同事实','按两种事实补好forget后面的形式。',ctx(fill([blank('I forgot','the letter.',['to post','posting']),blank('I’ll never forget','May.',['meeting','to meet'])],['to post','meeting']),'Yesterday I did not post the letter because I forgot the task. I met May last year, and I will always remember that meeting.'),'忘了要做而没做用forget to；记得已经发生的经历用never forget doing。','一件未做，一件已经发生。',model(['I forgot to bring my book.','I’ll never forget visiting that town.'])),
@@ -96,7 +96,7 @@ q('e-words','核心词义抽样','配好三个词。',match([['customer','顾客
 q('e-story','独立核对故事结局','原文结尾明确发生了什么？',choice(['Caroline认出了顾客','经理已经把词典交给顾客','顾客已经离店回家'],'Caroline认出了顾客',{context:'Caroline: Yes. I recognize him now.\nThe conversation ends here.'}),'认出有原文依据，交还和离店没有。'),
 q('e-kind','独立区分人和物','按给定词补好两句。',ctx(fill([blank('The boy','is running is Tom.',['who','whom','which']),blank('The bag','is on the chair is mine.',['which','who','whom'])],['who','which']),'Tom is the boy running. The bag on the chair belongs to the speaker.'),'这里who指人作主语，which指物作主语。'),
 q('e-that','独立识别that合法范围','在本课限定描述中，哪项判断正确？',choice(['两句都可以，that在这里既可指人也可指物','只能第一句用that','只能第二句用that'],'两句都可以，that在这里既可指人也可指物',{context:'The nurse that helped me is May.\nThe coat that I bought is green.'}),'限定对象的两类从句都可用that。'),
-q('e-whom','独立组织whom宾语从句','用whom连接，保留邀请方向。',ctx(bank(['She is the woman','whom','I invited','to the party','she invited me'],'She is the woman whom I invited to the party',4),'She is the woman. I invited her to the party. Practise whom.'),'我邀请她，不反转为她邀请我。'),
+q('e-whom','用 whom 组成关系从句（whom 作宾语）','用whom连接，保留邀请方向。',ctx(bank(['She is the woman','whom','I invited','to the party','she invited me'],'She is the woman whom I invited to the party',4),'She is the woman. I invited her to the party. Practise whom.'),'我邀请她，不反转为她邀请我。'),
 q('e-variants','独立保留合法宾语写法','原文The man who I served…里的who还可怎样写？',choice(['可用whom或that；这一宾语关系中也可省略','只能改成which','必须保留who并在served后加him'],'可用whom或that；这一宾语关系中也可省略',{context:'The man who I served was wearing a hat.\nThe man is the person served by the speaker.'}),'本题只理解原文合法变体，省略的系统训练留待后续单元。'),
 q('e-direction','独立区分谁看见谁','根据两句描述选择正确对应。',choice(['第一句是男孩看见我；第二句是我看见男孩','两句都是我看见男孩','两句都是男孩看见我'],'第一句是男孩看见我；第二句是我看见男孩',{context:'1. He is the boy who saw me.\n2. He is the boy whom I saw.'}),'主语关系和宾语关系不能因人物相同而混为一谈。'),
 q('e-join-subject','独立合并主语从句','用who合并，保持人物和事件。',ctx(bank(['I am the person','who','wrote to you','I'],'I am the person who wrote to you',3),'I am the person. I wrote to you.'),'关系词代替重复的I，wrote to you保持不变。'),
@@ -151,5 +151,27 @@ unit.learning.WRITING=[
 {title:'B · 询问谁做了动作',answerLines:3,instruction:'保留8题。按例写Who问句、That man／That woman确认问句、Yes回应三部分，每题三行。假定双方正在指同一人；me在对方提问时变you，回答时回到me；him／her等第三人称按原对象保留。',examples:['He served me. → Who served you? That man? Yes, he’s the man who served me.'],items:['She met him.','He sat there.','She made it.','He read it.','He shut it.','She took it.','He told me.','She saw me.']},
 {title:'C · 询问动作对谁',answerLines:3,instruction:'保留8题。按教材正式形式写Whom did you…?、That man／That woman?、Yes回应三部分，每题三行。原句I是回答者；问句用did＋动词原形，回应从句保留原过去式，不重复him／her。口语Who did you…?也是合法表达。',examples:['I met him yesterday. → Whom did you meet yesterday? That man? Yes, he’s the man whom I met yesterday.'],items:['I saw him.','I telephoned her.','I invited him.','I took him to the cinema.','I found him in the garden.','I drove her to London.','I heard her.','I remembered him.']}
 ];
+// Keep the exact published assessment signatures for these copy corrections.
+// Match both the question id and the corrected text; a later content change
+// (including to these fields) must still invalidate the old signature.
+const signatureCopy={
+ 'u121122-v1-g-object-who':{
+  explanation:['who 在这类关系从句里作宾语，在日常英语中很常见，原文不是错误示范；不把合法变体设成错项。','who在这类宾语从句中很常见，原文不是错误示范；不把合法变体设成错项。']
+ },
+ 'u121122-v1-g-preposition':{target:['关系从句保留必要介词（whom 作宾语）','宾语从句保留必要介词']},
+ 'u121122-v1-a-books':{target:['用关系从句说明是哪几本书（which 作宾语）','根据记录组织宾语从句']},
+ 'u121122-v1-e-whom':{target:['用 whom 组成关系从句（whom 作宾语）','独立组织whom宾语从句']}
+};
+unit.progressQuestions=questions=>questions.map(q=>{
+ if(!Object.hasOwn(signatureCopy,q.id))return q;
+ const {target,explanation}=signatureCopy[q.id], copy={...q};
+ if(target&&q.target===target[0])copy.target=target[1];
+ if(explanation&&q.explanation===explanation[0])copy.explanation=explanation[1];
+ if(explanation&&q.workshop?.rule===explanation[0])copy.workshop={...q.workshop,rule:explanation[1]};
+ return copy;
+});
+unit.copy={...unit.copy,recordTargets:{...unit.copy?.recordTargets,...Object.fromEntries(
+ Object.entries(signatureCopy).filter(([,fields])=>fields.target).map(([id,fields])=>[id,fields.target[0]])
+)}};
 core.unit121122=unit;if(typeof document!=='undefined'&&document.documentElement.dataset.unit===unit.id)core.learningContext=unit;
 })(globalThis);

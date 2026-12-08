@@ -160,7 +160,7 @@ function normalize(value, unit, course, currentOnly = false) {
   // The course id stays the same when the old 15-completion-star edition is
   // replaced. Its wire format must not be applied to the new five-zone unit.
   const legacyFormat=course==='unit49-50'&&!unit.reward;
-  const signatures = Object.fromEntries(Object.entries(unit.questions).map(([id,items])=>[id,legacyFormat?'v1:'+items.map(q=>q.id).join('|'):JSON.stringify([unit.version,items])]));
+  const signatures = Object.fromEntries(Object.entries(unit.questions).map(([id,items])=>[id,legacyFormat?'v1:'+items.map(q=>q.id).join('|'):JSON.stringify([unit.version,unit.progressQuestions?.(items)??items])]));
   signatures.text=legacyFormat?'v1:'+unit.learning.DIALOGUE.map(line=>line.text).join('|'):JSON.stringify([unit.version,unit.learning.DIALOGUE]);
   if(legacyFormat)signatures.subjects='v1:'+unit.learning.SUBJECTS.version;
   for(const [id,signature] of Object.entries(value.activity.unitCompleted||{})) {
@@ -184,7 +184,7 @@ function normalize(value, unit, course, currentOnly = false) {
       const entry=(expectedKey&&entries.find(item=>item[0]===expectedKey&&valid(item)))||entries.find(valid);
       if(!entry)continue;
       if(['__proto__','constructor','prototype'].includes(entry[0]))continue;
-      const currentContent=JSON.stringify([unit.version??null,questions],(key,item)=>key==='hint'?undefined:item);
+      const currentContent=JSON.stringify([unit.version??null,unit.progressQuestions?.(questions)??questions],(key,item)=>key==='hint'?undefined:item);
       result.groups[entry[0]]=sameSignature(entry[1].contentSignature,currentContent)?{...entry[1],contentSignature:currentContent}:entry[1];
       for(const q of questions)if(record(value.records?.[q.id]))result.records[q.id]=value.records[q.id];
     }

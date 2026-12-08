@@ -28,7 +28,7 @@ test('every published answer zone awards its star for a completed new round and 
   for(const {id} of zones){
    const questions=unit.questions[id], runId='round-'+id;
    const states=questions.map(q=>questionState(q,runId,'correct'));
-   const claim={edition,roundPolicy:completionPolicy(edition),runId,states,index:questions.length,contentSignature:JSON.stringify([unit.version,questions])};
+   const claim={edition,roundPolicy:completionPolicy(edition),runId,states,index:questions.length,contentSignature:JSON.stringify([unit.version,unit.progressQuestions?.(questions)??questions])};
    const label=course+'/'+id;
    assert.equal(validClaim(unit,id,claim),true,label);
    assert.equal(isPerfectClaim(unit,id,claim),true,label);

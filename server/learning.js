@@ -20,9 +20,10 @@ function activities(unit, course) {
     const stage = unit.stages.find(s => s.required.includes(key));
     const subjects = course === 'unit49-50' && key === 'subjects';
     const questions = subjects ? unit.learning.SUBJECTS.questions : unit.questions[key] || [];
-    const content = subjects ? unit.learning.SUBJECTS : key === 'text' ? unit.learning.DIALOGUE : questions;
+    const assessed = unit.progressQuestions?.(questions) ?? questions;
+    const content = subjects ? unit.learning.SUBJECTS : key === 'text' ? unit.learning.DIALOGUE : assessed;
     return { id:key, title:stage.activities.find(a=>a[0]===key)?.[1] || key, stage:stage.title,
-      questions, revision:digest([unit.version ?? null, content]), contentSignature:canonical([unit.version ?? null, questions]),
+      questions, revision:digest([unit.version ?? null, content]), contentSignature:canonical([unit.version ?? null, assessed]),
       subjects, dialogue:key === 'text' };
   });
 }
