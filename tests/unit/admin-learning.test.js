@@ -14,7 +14,7 @@ const definitions={...currentDefinitions,'unit39-40':historicalContext.CanranCor
 const descriptions=UNITS.map(id=>({id,title:definitions[id].title,label:id}));
 function book(course='unit39-40',ids=['observe'],runId='round-1',source=definitions){
  const unit=source[course],groups={},records={},activity={unitCompleted:{}};
- for(const id of ids){const questions=unit.questions[id];const states=questions.map(q=>({questionId:q.id,runId,checked:true,selection:q.answer,attempts:1,firstCorrect:true,correct:true}));groups[id]={signature:questions.map(q=>q.id).join('|'),contentSignature:JSON.stringify([unit.version??null,questions],(k,v)=>k==='hint'?undefined:v),runId,states,index:questions.length,draftVersion:2};states.forEach(s=>records[s.questionId]={...s});activity.unitCompleted[id]=course==='unit49-50'&&!unit.reward?'v1:'+questions.map(q=>q.id).join('|'):JSON.stringify([unit.version,questions]);}
+ for(const id of ids){const questions=unit.questions[id],assessed=unit.progressQuestions?.(questions)??questions;const states=questions.map(q=>({questionId:q.id,runId,checked:true,selection:q.answer,attempts:1,firstCorrect:true,correct:true}));groups[id]={signature:questions.map(q=>q.id).join('|'),contentSignature:JSON.stringify([unit.version??null,assessed],(k,v)=>k==='hint'?undefined:v),runId,states,index:questions.length,draftVersion:2};states.forEach(s=>records[s.questionId]={...s});activity.unitCompleted[id]=course==='unit49-50'&&!unit.reward?'v1:'+questions.map(q=>q.id).join('|'):JSON.stringify([unit.version,assessed]);}
  return {version:1,groups,records,activity};
 }
 function completeBook(course='unit39-40',source=definitions){

@@ -22,7 +22,7 @@
         typeof claim.runId !== 'string' || !claim.runId || claim.runId.length > 100 || claim.runId.startsWith('merged:') ||
         claim.index !== questions.length || !Array.isArray(claim.states) || claim.states.length !== questions.length) return false;
     try {
-      if (signature(JSON.parse(claim.contentSignature)) !== signature([unit.version ?? null, questions])) return false;
+      if (signature(JSON.parse(claim.contentSignature)) !== signature([unit.version ?? null, unit.progressQuestions?.(questions) ?? questions])) return false;
     } catch { return false; }
     return questions.every((q, i) => {
       const state = claim.states[i];

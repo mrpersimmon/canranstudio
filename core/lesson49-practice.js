@@ -301,7 +301,7 @@
     const completionPolicy = context.reward && root.CanranCore.awardRules?.completionPolicy?.(context.reward.edition);
     if (completionPolicy && roundPolicy === context.reward.edition) roundPolicy = completionPolicy;
     const zone = context.reward?.zones.find(item => context.questions[item.id] === questions);
-    const contentSignature = JSON.stringify([context.version ?? null, questions], (field, value) => field === 'hint' ? undefined : value);
+    const contentSignature = JSON.stringify([context.version ?? null, context.progressQuestions?.(questions) ?? questions], (field, value) => field === 'hint' ? undefined : value);
     /* @bench:seed */
     let group = notebook.groups[key];
     // Explicit activity consolidation only. An existing destination (including

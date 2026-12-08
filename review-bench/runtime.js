@@ -40,7 +40,7 @@
   const book=JSON.parse(localStorage.getItem(unit.progress.learningKey)||'{"activity":{}}');book.activity||={};book.activity.unitAwardClaims={};
   if(entry.kind==='card'&&selection.state==='pending'&&selection.stars){
    const id=zoneIds[selection.stars-1],questions=unit.questions[id],runId='review-pending-'+id;
-   book.activity.unitAwardClaims[id]={edition:unit.reward.edition,roundPolicy:unit.reward.edition,runId,index:questions.length,contentSignature:JSON.stringify([unit.version??null,questions]),states:questions.map(q=>model.questionState(q,runId,'correct'))};
+   book.activity.unitAwardClaims[id]={edition:unit.reward.edition,roundPolicy:unit.reward.edition,runId,index:questions.length,contentSignature:JSON.stringify([unit.version??null,unit.progressQuestions?.(questions)??questions]),states:questions.map(q=>model.questionState(q,runId,'correct'))};
    ledger.zones[id]={runId,pending:true};
    root.CanranStudentAccess.awards={...ledger,zones:{...zones}};delete root.CanranStudentAccess.awards.zones[id];
   }
