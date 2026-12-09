@@ -1,4 +1,5 @@
 'use strict';
+const {openRequiredQuestion}=require('../support/required-question-draft');
 const {courseButton,courseReference,expectNoVerdict,expectRecordExample,expectCompletionDestination,expectResultIcons,expectRoundCounts,expectVocabulary,incorrectFeedback,openCourseReference,openLearningRecord}=require('../support/course-controls');
 const {test,expect}=require('@playwright/test');
 test.use(process.env.UNIT77_BROWSER==='webkit'?{browserName:'webkit'}:{});const {publishedIndex,activity,story,ANSWERS,select}=require('../support/unit7778');
@@ -59,10 +60,14 @@ test('检查正确才核对提议；第二题错两次的三卡为7／8／2',asy
   await courseButton(room, i===7?"finishPractice":'下一题').click();
  }await expectRoundCounts(room.locator('.completion-number'), ['7','8','2']);await expect(page.locator('#starCount')).toHaveText('1');
 });
-test('两处填空未完成时不允许提交；刷新不代答',async({page})=>{
- test.setTimeout(90000);await page.goto('/unit77-78/#learn/exam');const room=page.locator('.stage-exam'),check=room.getByRole('button',{name:'检查答案',exact:true});
- for(let i=0;i<19;i++){await select(room,ANSWERS.exam[i]);await check.click();await expect(room.locator('.fb')).toHaveText('答对了！');await room.getByRole('button',{name:'下一题',exact:true}).click();}
- await room.getByRole('group',{name:'第1处填空',exact:true}).getByRole('button',{name:'in',exact:true}).click();await expect(check).toBeDisabled();await page.reload();await expect(check).toBeDisabled();await expectNoVerdict(room.locator('.fb'));await room.getByRole('group',{name:'第2处填空',exact:true}).getByRole('button',{name:'in',exact:true}).click();await expect(check).toBeEnabled();await check.click();await expect(room.locator('.fb')).toHaveText('答对了！');
+test('时间介词未配完不能提交；刷新只保留已配的一组',async({page})=>{
+ const {room,check,answer}=await openRequiredQuestion(page,'unit77-78','apply','u7778-v1-a-prepositions',ANSWERS,select);
+ await select(room,{...answer,pairs:answer.pairs.slice(0,1)});
+ await expect(check).toBeDisabled();await page.reload();
+ await expect(room.locator('.match-count')).toHaveText('已配 1 / 3 对');
+ await expect(check).toBeDisabled();await expectNoVerdict(room.locator('.fb'));
+ await select(room,{...answer,pairs:answer.pairs.slice(1)});
+ await expect(check).toBeEnabled();await check.click();await expect(room.locator('.fb')).toHaveText('答对了！');
 });
 test('全部声音失效也能完成五区',async({page})=>{test.setTimeout(160000);let failures=0;await page.route(/\.(mp3|wav|ogg)(?:\?|$)/,r=>{failures++;return r.abort();});await story(page);for(const id of Object.keys(ANSWERS))await activity(page,id);await expect(page.locator('#starCount')).toHaveText('5');expect(failures).toBeGreaterThan(0);});
 test('78课十二钟点、星期月份年份日期、A5/B4与三例完整参考',async({page},info)=>{

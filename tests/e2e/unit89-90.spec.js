@@ -1,4 +1,5 @@
 'use strict';
+const {expectTwoBlankDraft}=require('../support/required-question-draft');
 const {courseButton,courseReference,expectNoVerdict,expectRecordExample,expectCompletionDestination,expectResultIcons,expectRoundCounts,expectVocabulary,incorrectFeedback,openCourseReference,openLearningRecord}=require('../support/course-controls');
 const {test,expect}=require('@playwright/test');
 test.use(process.env.UNIT89_BROWSER==='webkit'?{browserName:'webkit'}:{});const {publishedIndex,activity,story,ANSWERS,select}=require('../support/unit8990');test.use({actionTimeout:7000});
@@ -43,8 +44,8 @@ test('检查后才写入看房笔记；第二题错两次三卡7／8／2',async(
   await select(room,ANSWERS.apply[i]);await expect(world).toHaveAttribute('data-recorded','false');if(i===1){await page.reload();await expect(world).toHaveAttribute('data-recorded','false');}await check.click();await expect(room.locator('.fb')).toHaveText('答对了！');await expect(world).toHaveAttribute('data-recorded',String([1,7].includes(i)));if([1,7].includes(i)){await page.reload();await expect(world).toHaveAttribute('data-recorded','true');}await courseButton(room, i===7?"finishPractice":'下一题').click();
  }await expectRoundCounts(room.locator('.completion-number'), ['7','8','2']);await expect(page.locator('#starCount')).toHaveText('1');
 });
-test('两处填空未完成不能提交，刷新不代答',async({page})=>{
- await page.goto('/unit89-90/#learn/grammar');const room=page.locator('.stage-grammar'),check=room.getByRole('button',{name:'检查答案',exact:true});for(let i=0;i<2;i++){await select(room,ANSWERS.grammar[i]);await check.click();await room.getByRole('button',{name:'下一题',exact:true}).click();}await room.getByRole('group',{name:'第1处填空',exact:true}).getByRole('button',{name:'for',exact:true}).click();await expect(check).toBeDisabled();await page.reload();await expect(check).toBeDisabled();await expectNoVerdict(room.locator('.fb'));await room.getByRole('group',{name:'第2处填空',exact:true}).getByRole('button',{name:'since',exact:true}).click();await check.click();await expect(room.locator('.fb')).toHaveText('答对了！');
+test('两处填空未完成不能提交；刷新不代答',async({page})=>{
+ await expectTwoBlankDraft(page,'unit89-90','apply','u8990-v1-a-timeline',ANSWERS,select);
 });
 test('全部声音失效也能完成五区',async({page})=>{test.setTimeout(210000);let failures=0;await page.route(/\.(mp3|wav|ogg)(?:\?|$)/,r=>{failures++;return r.abort();});await story(page);for(const id of Object.keys(ANSWERS))await activity(page,id);await expect(page.locator('#starCount')).toHaveText('5');expect(failures).toBeGreaterThan(0);});
 test('90课4组问答、15组动词、Grammar与A6/B6完整参考',async({page},info)=>{

@@ -1,4 +1,5 @@
 'use strict';
+const {expectTwoBlankDraft}=require('../support/required-question-draft');
 const {courseButton,courseReference,expectNoVerdict,expectRecordExample,expectCompletionDestination,expectResultIcons,expectRoundCounts,expectVocabulary,incorrectFeedback,openCourseReference,openLearningRecord}=require('../support/course-controls');
 const {test,expect}=require('@playwright/test');
 test.use(process.env.UNIT87_BROWSER==='webkit'?{browserName:'webkit'}:{});const {publishedIndex,activity,story,ANSWERS,select}=require('../support/unit8788');
@@ -53,8 +54,8 @@ test('检查正确才更新维修记录；第二题错两次三卡为7／8／2',
   if([0,1].includes(i)){await page.reload();await expect(world).toHaveAttribute('data-opened','true');await expect(world.locator('.record-page strong')).toHaveText(i===0?'Car A · 维修中':'Car B · 留言已写好');}await courseButton(room, i===7?"finishPractice":'下一题').click();
  }await expectRoundCounts(room.locator('.completion-number'), ['7','8','2']);await expect(page.locator('#starCount')).toHaveText('1');
 });
-test('两处填空未完成时不允许提交；刷新不代答',async({page})=>{
- test.setTimeout(90000);await page.goto('/unit87-88/#learn/exam');const room=page.locator('.stage-exam'),check=room.getByRole('button',{name:'检查答案',exact:true});for(let i=0;i<4;i++){await select(room,ANSWERS.exam[i]);await check.click();await expect(room.locator('.fb')).toHaveText('答对了！');await room.getByRole('button',{name:'下一题',exact:true}).click();}await room.getByRole('group',{name:'第1处填空',exact:true}).getByRole('button',{name:'met',exact:true}).click();await expect(check).toBeDisabled();await page.reload();await expect(check).toBeDisabled();await expectNoVerdict(room.locator('.fb'));await room.getByRole('group',{name:'第2处填空',exact:true}).getByRole('button',{name:'met',exact:true}).click();await expect(check).toBeEnabled();await check.click();await expect(room.locator('.fb')).toHaveText('答对了！');
+test('两处填空未完成不能提交；刷新不代答',async({page})=>{
+ await expectTwoBlankDraft(page,'unit87-88','exam','u8788-v1-e-forms',ANSWERS,select);
 });
 test('全部声音失效也能完成五区',async({page})=>{test.setTimeout(210000);let failures=0;await page.route(/\.(mp3|wav|ogg)(?:\?|$)/,r=>{failures++;return r.abort();});await story(page);for(const id of Object.keys(ANSWERS))await activity(page,id);await expect(page.locator('#starCount')).toHaveText('5');expect(failures).toBeGreaterThan(0);});
 test('88课4组问答、12组动词、Grammar与A6/B10完整参考',async({page},info)=>{
