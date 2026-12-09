@@ -75,8 +75,8 @@ async function activity(page,pair,id,{base='',capture,keepAward=false,navigate=t
   await expect(room.locator('.completion-stats')).toBeVisible();
  }
 }
-async function complete(page,pair,base=''){
- await story(page,pair,base);for(const id of Object.keys(ANSWERS[pair]))await activity(page,pair,id,{base});
+async function complete(page,pair,base='',answers=ANSWERS[pair]){
+ await story(page,pair,base);for(const [id,items] of Object.entries(answers))await activity(page,pair,id,{base,answers:items});
  await page.goto(`${base}/unit${pair}/#learn/certificate`);
  if(pair==='1-2')await expect(page.getByRole('article',{name:'我的纪念卡'})).toBeVisible();
  else await expect(page.getByRole('button',{name:'领取单元证书',exact:true})).toBeEnabled();

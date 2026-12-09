@@ -189,7 +189,7 @@ test('Lesson 1–2 升级使变化的找物、挑战与精简拼句重新作答'
   await expect(page).toHaveURL(/#learn\/listen$/);
   await expectFresh(page, 'unit1-2', 'listen', 5);
   await expectFresh(page, 'unit1-2', 'exam', 10);
-  await expectFresh(page, 'unit1-2', 'trans', 12);
+  await expectFresh(page, 'unit1-2', 'trans', 10);
   await expect(page.locator('#starCount')).toHaveText('0');
 });
 
