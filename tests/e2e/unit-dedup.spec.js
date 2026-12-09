@@ -51,7 +51,7 @@ test('Lesson 1–2 找物并入词汇，十题挑战保持各自判断', async (
   await expect(exam.getByRole('button', { name: '查看纪念卡', exact: true })).toBeVisible();
 });
 
-test('Lesson 3–4 五区33题，语法与综合挑战保留各自判断', async ({ page }) => {
+test('Lesson 3–4 五区32题，语法与综合挑战保留各自判断', async ({ page }) => {
   const { completeActivity } = require('../support/unit3-4-flow');
   await page.goto('/unit3-4/#learn/reply');
   await expect(page.locator('.stage-ask, .stage-trans')).toHaveCount(0);
@@ -60,11 +60,11 @@ test('Lesson 3–4 五区33题，语法与综合挑战保留各自判断', async
   await page.goto('/unit3-4/#learn/reply');
   await expect(page.locator('.stage-reply').getByRole('progressbar')).toHaveAttribute('aria-valuemax', '10');
   await page.goto('/unit3-4/#learn/exam');
-  await expect(page.locator('.stage-exam').getByRole('progressbar')).toHaveAttribute('aria-valuemax', '11');
+  await expect(page.locator('.stage-exam').getByRole('progressbar')).toHaveAttribute('aria-valuemax', '10');
   await completeActivity(page, 'reply'); await completeActivity(page, 'exam');
   const earned=page.locator('.stage-exam .completion-stats');
   await expect(earned.locator('.completion-stat-label')).toHaveText(['连续答对','首答正确','订正完成']);
-  await expect(earned.locator('.completion-number')).toHaveText(['11','11','0']);
+  await expect(earned.locator('.completion-number')).toHaveText(['10','10','0']);
 });
 
 test('Lesson 49–50 区分本次需求和喜好，分拣错题就地重试，五题挑战需要综合判断', async ({ page }) => {

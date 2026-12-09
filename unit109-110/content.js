@@ -173,3 +173,33 @@ core.unit109110=unit;if(typeof document!=='undefined'&&document.documentElement.
   unit.copy.questions[id]={...existing,title:existing.title||question.display?.title||question.prompt,material:[prior,'Lesson 109',...lines].filter(Boolean).join('\n')};
  }
 })(globalThis.CanranCore);
+
+// 用可数性、数量单位、少量的语气和不规则比较组织例题，以购物建议收束。
+(function (core) {
+  core.courseCatalog.limitRequiredQuestions(core.unit109110, {
+    grammar: [
+      'u109110-v1-g-much-many',
+      'u109110-v1-g-few-little',
+      'u109110-v1-g-few-focus',
+      'u109110-v1-g-enough',
+      'u109110-v1-g-less-fewer',
+      'u109110-v1-g-measure',
+      'u109110-v1-g-independent-nouns',
+      'u109110-v1-g-independent-focus',
+      'u109110-v1-g-independent-compare',
+      'u109110-v1-g-independent-far'
+    ],
+    exam: [
+      'u109110-v1-e-sugar',
+      'u109110-v1-e-much-many',
+      'u109110-v1-e-a-few',
+      'u109110-v1-e-little-focus',
+      'u109110-v1-e-enough',
+      'u109110-v1-e-less-fewer',
+      'u109110-v1-e-measure',
+      'u109110-v1-e-good-well',
+      'u109110-v1-e-rewrite',
+      'u109110-v1-e-advice'
+    ]
+  });
+})(globalThis.CanranCore);

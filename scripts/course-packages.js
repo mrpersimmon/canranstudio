@@ -70,7 +70,12 @@ async function createCoursePackages({ root, basePath = '/', courseIds = null, is
       if (isolatedDefinitions && relative === 'core/course-catalog.js') {
         const learning = catalog.requireCourseDefinition('lesson49').learning;
         const definition = { learning: { FEEDBACK: learning.FEEDBACK } };
-        value = Buffer.from(`(function(root){root.CanranCore=root.CanranCore||{};const definition=${JSON.stringify(definition)};root.CanranCore.courseCatalog={publicAssetUrl:value=>${JSON.stringify(basePath)} + value.replace(/^\\//,''),requireCourseDefinition:id=>{if(id!=='lesson49')throw new Error('Unknown teaching definition');return definition;}};})(globalThis);`);
+        // Include the selector only in course sources that use it. Rebuilding a
+        // historical or unrelated package still produces its original catalog.
+        const needsSelection = /^unit\d+-\d+$/.test(currentCourse) &&
+          (await bytes(currentCourse + '/content.js')).includes('limitRequiredQuestions(');
+        const selectionApi = needsSelection ? 'limitRequiredQuestions:' + catalog.limitRequiredQuestions.toString() + ',' : '';
+        value = Buffer.from(`(function(root){root.CanranCore=root.CanranCore||{};const definition=${JSON.stringify(definition)};root.CanranCore.courseCatalog={${selectionApi}publicAssetUrl:value=>${JSON.stringify(basePath)} + value.replace(/^\\//,''),requireCourseDefinition:id=>{if(id!=='lesson49')throw new Error('Unknown teaching definition');return definition;}};})(globalThis);`);
       }
       if (/\.(?:html|js|css|json|svg)$/.test(relative)) value = Buffer.from(scopeSource(value.toString(), relative, basePath));
       // Account-owned drafts keep their established namespace when URLs move.

@@ -20,6 +20,9 @@ const ANSWERS={
   exam:['甲图','桌上有杯子。','左边 · 右边 · 中间','bottle · cup','It',{fills:['an','The']},['Where','is','the','bottle?'],'There is a bottle in the refrigerator.',"There's a clean cup on the table."]
  }
 };
+// Preserve the published answer sheet for the historical course fixtures.
+const publishedGrammar = ANSWERS['1-2'].trans;
+ANSWERS['1-2'].trans = publishedGrammar.filter((_, index) => index !== 1 && index !== 6);
 async function select(room,answer){
  if(Array.isArray(answer)&&await room.locator('.translation-input').count()){
   const placed=room.getByRole('group',{name:'已选词块',exact:true});while(await placed.getByRole('button').count())await placed.getByRole('button').first().click();
@@ -80,4 +83,4 @@ async function complete(page,pair,base=''){
  // Completion and zero-error stars are separate in the five-zone edition.
  if(pair!=='1-2')await expect(page.locator('#starCount')).toHaveText('15');
 }
-module.exports={ANSWERS,select,story,activity,complete};
+module.exports={ANSWERS,publishedGrammar,select,story,activity,complete};

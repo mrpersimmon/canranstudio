@@ -151,3 +151,30 @@ core.unit8384=unit;if(typeof document!=='undefined'&&document.documentElement.da
   unit.copy.questions[id]={...existing,title:existing.title||question.display?.title||question.prompt,material:[prior,'Lesson 83',...lines].filter(Boolean).join('\n')};
  }
 })(globalThis.CanranCore);
+
+globalThis.CanranCore.courseCatalog.limitRequiredQuestions(globalThis.CanranCore.unit8384, {
+  grammar: [
+    'u8384-v1-g-result',
+    'u8384-v1-g-continue',
+    'u8384-v1-g-auxiliary',
+    'u8384-v1-g-irregular',
+    'u8384-v1-g-already',
+    'u8384-v1-g-question',
+    'u8384-v1-g-no',
+    'u8384-v1-g-substitute',
+    'u8384-v1-g-time',
+    'u8384-v1-g-independent-continue'
+  ],
+  exam: [
+    'u8384-v1-e-number',
+    'u8384-v1-e-story',
+    'u8384-v1-e-result',
+    'u8384-v1-e-continue',
+    'u8384-v1-e-negative',
+    'u8384-v1-e-already',
+    'u8384-v1-e-yet',
+    'u8384-v1-e-time',
+    'u8384-v1-e-transfer',
+    'u8384-v1-e-meaning'
+  ]
+});

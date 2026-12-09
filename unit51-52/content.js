@@ -134,3 +134,30 @@ if(root.document?.documentElement.dataset.unit===unit.id)core.learningContext=un
   unit.copy.questions[id]={...existing,title:existing.title||question.display?.title||question.prompt,material:[prior,'Lesson 51',...lines].filter(Boolean).join('\n')};
  }
 })(globalThis.CanranCore);
+
+globalThis.CanranCore.courseCatalog.limitRequiredQuestions(globalThis.CanranCore.unit5152, {
+  grammar: [
+    'u5152-v1-g-meaning',
+    'u5152-v1-g-order',
+    'u5152-v1-g-climate',
+    'u5152-v1-g-it',
+    'u5152-v1-g-rain',
+    'u5152-v1-g-person',
+    'u5152-v1-g-object',
+    'u5152-v1-g-detail',
+    'u5152-v1-g-independent-object',
+    'u5152-v1-g-independent-weather'
+  ],
+  exam: [
+    'u5152-v1-e-scale',
+    'u5152-v1-e-origin',
+    'u5152-v1-e-winter',
+    'u5152-v1-e-weather',
+    'u5152-v1-e-person',
+    'u5152-v1-e-form',
+    'u5152-v1-e-third',
+    'u5152-v1-e-does',
+    'u5152-v1-e-ordinal',
+    'u5152-v1-e-transfer'
+  ]
+});

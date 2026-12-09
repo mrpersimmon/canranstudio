@@ -407,3 +407,10 @@ unit.questions["reply"][3]]};
   A02:'A3/A4为按归属事实选择回应的场景改编，与E12同题不重复计数；原报告中文流程仍待核。'
  }};
 })(globalThis.CanranCore);
+
+// The counter activity already checks presenting the visitor's ticket.
+(function (unit) {
+  const exam = unit.questions.exam;
+  unit.priorRequiredQuestions = {exam};
+  unit.questions.exam = exam.filter(question => question.id !== 'u34-final-v2-show-ticket');
+})(globalThis.CanranCore.unit34);

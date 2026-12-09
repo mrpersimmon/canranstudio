@@ -25,7 +25,7 @@ test('前版27题已完成：语法新题从空白开始，八道未改综合题
   await restore(); await page.reload(); await expect(claim).toHaveCount(0);
   await expect(page.locator('#certificateName')).toHaveText('登录后显示姓名');
   await expect(page.locator('#certificateDate')).toBeHidden();
-  for (const [id, count] of [['trans', '第 1 / 12 题'], ['exam', '第 9 / 10 题']]) {
+  for (const [id, count] of [['trans', '第 1 / 10 题'], ['exam', '第 9 / 10 题']]) {
     await page.goto(`/unit1-2/#learn/${id}`); const room = page.locator('.stage-' + id);
     await expect(room.locator('.progress-copy')).toHaveText(count);
     await expect(room.getByRole('button', { name: '检查答案', exact: true })).toBeDisabled();

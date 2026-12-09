@@ -166,3 +166,30 @@ core.unit5960=unit;if(root.document?.documentElement?.dataset.unit===unit.id)cor
   unit.copy.questions[id]={...existing,title:existing.title||question.display?.title||question.prompt,material:[prior,'Lesson 59',...lines].filter(Boolean).join('\n')};
  }
 })(globalThis.CanranCore);
+
+globalThis.CanranCore.courseCatalog.limitRequiredQuestions(globalThis.CanranCore.unit5960, {
+  grammar: [
+    'u5960-v1-g-meaning',
+    'u5960-v1-g-positive',
+    'u5960-v1-g-negative',
+    'u5960-v1-g-question',
+    'u5960-v1-g-some',
+    'u5960-v1-g-count',
+    'u5960-v1-g-own',
+    'u5960-v1-g-action',
+    'u5960-v1-g-independent-question',
+    'u5960-v1-g-independent-context'
+  ],
+  exam: [
+    'u5960-v1-e-envelope',
+    'u5960-v1-e-story',
+    'u5960-v1-e-chalk',
+    'u5960-v1-e-question',
+    'u5960-v1-e-some',
+    'u5960-v1-e-count',
+    'u5960-v1-e-we',
+    'u5960-v1-e-ones',
+    'u5960-v1-e-measure',
+    'u5960-v1-e-transfer'
+  ]
+});

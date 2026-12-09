@@ -5,12 +5,13 @@ const {select:commonSelect}=require('./units1-30-tasks');
 const {ANSWERS:OLD,DIALOGUE}=require('./unit29-30-flow');
 // Independent manuscript: reviewed source pages and target map, never runtime answers.
 const SPEAKERS=['琼斯太太','琼斯太太','琼斯太太','艾米','琼斯太太','琼斯太太','琼斯太太','琼斯太太','琼斯太太'];
-const ANSWERS={
+const PUBLISHED_ANSWERS={
  listen:OLD.listen,roles:OLD.roles,
  grammar:['sweep',{fills:['must','must']},{fills:['mustn’t','needn’t']},['Must','I','clean','the window?'],'Yes, you must.',{fills:['you needn’t']},['You','mustn’t','open','the door.'],{fills:['it','them']},...OLD.observe],
  apply:[...OLD.be,...OLD.trans,'No, you needn’t.'],
  exam:[...OLD.exam,'She must clean the window.',{fills:['mustn’t']},{fills:['needn’t']},['Must','we','clean','the room?'],'Yes, you must.','No, I needn’t.','甲：不准开窗；乙：不必开窗。',{fills:['them']}]
 };
+const ANSWERS = require('./required-answers').requiredAnswers('unit29-30', PUBLISHED_ANSWERS);
 
 async function select(room,answer){await commonSelect(room,answer);}
 async function story(page,base=''){
@@ -36,4 +37,4 @@ async function activity(page,id,{base='',inspect,keepAward=false,expectPerfect=t
  }
  return room;
 }
-module.exports={ANSWERS,DIALOGUE,SPEAKERS,select,story,activity};
+module.exports={PUBLISHED_ANSWERS,ANSWERS,DIALOGUE,SPEAKERS,select,story,activity};

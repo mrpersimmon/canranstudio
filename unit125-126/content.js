@@ -150,3 +150,33 @@ unit.learning.WRITING=[
 ];
 core.unit125126=unit;if(typeof document!=='undefined'&&document.documentElement.dataset.unit===unit.id)core.learningContext=unit;
 })(globalThis);
+
+// 保留义务在过去、将来和完成时中的表达，区分不必、禁止和事件界限。
+(function (core) {
+  core.courseCatalog.limitRequiredQuestions(core.unit125126, {
+    grammar: [
+      'u125126-v1-g-agreement',
+      'u125126-v1-g-questions',
+      'u125126-v1-g-past-question',
+      'u125126-v1-g-past',
+      'u125126-v1-g-perfect',
+      'u125126-v1-g-neednt',
+      'u125126-v1-g-must-replies',
+      'u125126-v1-g-event-boundary',
+      'u125126-v1-g-transfer-a',
+      'u125126-v1-g-transfer-time'
+    ],
+    exam: [
+      'u125126-v1-e-story',
+      'u125126-v1-e-questions',
+      'u125126-v1-e-future',
+      'u125126-v1-e-viewpoint',
+      'u125126-v1-e-neednt',
+      'u125126-v1-e-must-replies',
+      'u125126-v1-e-past-negative',
+      'u125126-v1-e-event',
+      'u125126-v1-e-invitation',
+      'u125126-v1-e-tomorrow'
+    ]
+  });
+})(globalThis.CanranCore);

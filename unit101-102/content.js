@@ -147,3 +147,33 @@ core.unit101102=unit;if(typeof document!=='undefined'&&document.documentElement.
   unit.copy.questions[id]={...existing,title:existing.title||question.display?.title||question.prompt,material:[prior,'Lesson 101',...lines].filter(Boolean).join('\n')};
  }
 })(globalThis.CanranCore);
+
+// 结合转述与反意问句，检查含否定成分的句子、回答的真实含义和语调。
+(function (core) {
+  core.courseCatalog.limitRequiredQuestions(core.unit101102, {
+    grammar: [
+      'u101102-v1-g-quote',
+      'u101102-v1-g-person',
+      'u101102-v1-g-tense',
+      'u101102-v1-g-be',
+      'u101102-v1-g-do',
+      'u101102-v1-g-perfect',
+      'u101102-v1-g-negative-words',
+      'u101102-v1-g-reply-yes',
+      'u101102-v1-g-independent-report',
+      'u101102-v1-g-independent-tag'
+    ],
+    exam: [
+      'u101102-v1-e-author',
+      'u101102-v1-e-we',
+      'u101102-v1-e-complete',
+      'u101102-v1-e-past',
+      'u101102-v1-e-modal',
+      'u101102-v1-e-little',
+      'u101102-v1-e-yes',
+      'u101102-v1-e-no',
+      'u101102-v1-e-rise',
+      'u101102-v1-e-organize'
+    ]
+  });
+})(globalThis.CanranCore);

@@ -31,7 +31,7 @@ test('纸笔练习保留四组指代与十组替换，实际打印三页 A4 并�
   expect(pdf.toString('latin1').match(/\/Type \/Page\b/g)).toHaveLength(3);
 });
 
-test('真实完成20句和36题获得五星，日期固定、重练连续，各单元记录独立',async({page})=>{
+test('真实完成20句和31题获得五星，日期固定、重练连续，各单元记录独立',async({page})=>{
  test.setTimeout(200000);const errors=[];page.on('pageerror',e=>errors.push(e.message));await completeUnit56(page);
  const card=page.getByRole('region',{name:'我的单元纪念卡',exact:true}).getByRole('article',{name:'我的纪念卡',exact:true});await expect(card.getByRole('img',{name:'布莱克先生和苏菲、汉斯在教室见面'})).toBeVisible();
  await expect(page.getByRole('textbox',{name:'证书上的名字'})).toHaveCount(0);await expect(page.getByRole('button',{name:'保存动图',exact:true})).toBeDisabled();

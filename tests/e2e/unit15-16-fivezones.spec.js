@@ -3,17 +3,17 @@ const {courseWord,courseButton,courseReference,expectRoundCounts,incorrectFeedba
 const {test,expect}=require('@playwright/test');
 const {ANSWERS,DIALOGUE,SPEAKERS,select,story,activity}=require('../support/unit1516-fivezones');
 test.use({actionTimeout:7000,...(process.env.UNIT1516_BROWSER==='webkit'?{browserName:'webkit'}:{})});
-test('55题、完整原文、五区五星及教材参考均可真实完成',async({page},info)=>{
+test('38题、完整原文、五区五星及教材参考均可真实完成',async({page},info)=>{
  test.setTimeout(180000);const errors=[],voices=[];page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(/\/audio\/|\/tts(?:\/|\?)/.test(r.url()))voices.push(r.url());});
  await story(page);await expect(page.locator('#starCount')).toHaveText('0');
  for(const [id,answers]of Object.entries(ANSWERS)){
   const room=await activity(page,id,{inspect:async(room,i,phase)=>{if(phase==='before'){
-   if(id==='grammar'&&[0,1,2,3,4,5,6,7,8,11,13,14,15].includes(i))await expect(room.locator('.practice-context')).not.toBeEmpty();
-   if(id==='grammar'&&i===12)await expect(room.getByRole('heading',{name:'两位姑娘一起介绍自己和自己的箱子',exact:true})).toBeVisible();
-   if(id==='exam'&&[2,3,4,5,7,8,11,12,13,14,16,17,18,19,20].includes(i))await expect(room.locator('.practice-context')).not.toBeEmpty();
+   if(id==='grammar'&&[0,1,2,3,4,5,6,7,9].includes(i))await expect(room.locator('.practice-context')).not.toBeEmpty();
+   if(id==='grammar'&&i===8)await expect(room.getByRole('heading',{name:'两位姑娘一起介绍自己和自己的箱子',exact:true})).toBeVisible();
+   if(id==='exam'&&[1,2,4,5,6,8,9].includes(i))await expect(room.locator('.practice-context')).not.toBeEmpty();
    if(id==='apply'&&i===0)await expect(room).toContainText('两位姑娘都是游客');
    if(id==='apply'&&i===5)await expect(room.locator('.practice-context')).not.toBeEmpty();
-   if(id==='exam'&&i===6){await withQuestionMaterial(room,async(material,image)=>{await expect(image).toBeVisible();await expect(image).toHaveAttribute('alt','两顶灰色帽子，都带黑色帽带');expect(await image.evaluate(e=>e.complete&&e.naturalWidth>0)).toBe(true);});}
+   if(id==='exam'&&i===3){await withQuestionMaterial(room,async(material,image)=>{await expect(image).toBeVisible();await expect(image).toHaveAttribute('alt','两顶灰色帽子，都带黑色帽带');expect(await image.evaluate(e=>e.complete&&e.naturalWidth>0)).toBe(true);});}
   }}});
   await expect(room.locator('.completion-stat')).toHaveCount(3);await room.locator('.completion-card').scrollIntoViewIfNeeded();await expect(room.locator('.completion-card')).toHaveAttribute('data-result-motion','finished');await room.screenshot({path:info.outputPath(id+'-completed.png')});
  }
@@ -27,7 +27,7 @@ test('55题、完整原文、五区五星及教材参考均可真实完成',asyn
 test('错误和部分填答刷新保留，订正完成即可获星，已获星不扣回',async({page})=>{
  test.setTimeout(120000);await page.goto('/unit15-16/#learn/grammar');const room=page.locator('.stage-grammar'),check=room.getByRole('button',{name:'检查答案',exact:true});
  await select(room,{fills:['officeres']});await check.click();await expect(room.locator('.fb')).toHaveText(await incorrectFeedback(room));await room.getByRole('button',{name:'再试一次',exact:true}).click();await check.click();await page.reload();await expect(room.locator('.fb')).toHaveText(await incorrectFeedback(room));await room.getByRole('button',{name:'再试一次',exact:true}).click();await expect(check).toBeEnabled();await select(room,ANSWERS.grammar[0]);await check.click();await room.getByRole('button',{name:'下一题',exact:true}).click();
- await activity(page,'grammar',{expectPerfect:false});await expectRoundCounts(room.locator('.completion-number'), ['16','16','2']);await expect(page.locator('#starCount')).toHaveText('1');
+ await activity(page,'grammar',{expectPerfect:false});await expectRoundCounts(room.locator('.completion-number'), ['10','10','2']);await expect(page.locator('#starCount')).toHaveText('1');
  await room.getByRole('button',{name:'再练一轮',exact:true}).click();await activity(page,'grammar');await expect(page.locator('#starCount')).toHaveText('1');
  await room.getByRole('button',{name:'再练一轮',exact:true}).click();await select(room,{fills:['officeres']});await check.click();await page.reload();await expect(page.locator('#starCount')).toHaveText('1');
 });

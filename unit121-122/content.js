@@ -153,3 +153,33 @@ unit.learning.WRITING=[
 ];
 core.unit121122=unit;if(typeof document!=='undefined'&&document.documentElement.dataset.unit===unit.id)core.learningContext=unit;
 })(globalThis);
+
+// 保留辨认主宾语关系、介词位置、单复数和独立合并的原题。
+(function (core) {
+  core.courseCatalog.limitRequiredQuestions(core.unit121122, {
+    grammar: [
+      'u121122-v1-g-kind',
+      'u121122-v1-g-that',
+      'u121122-v1-g-whom',
+      'u121122-v1-g-object-who',
+      'u121122-v1-g-agent',
+      'u121122-v1-g-join-object',
+      'u121122-v1-g-agreement',
+      'u121122-v1-g-preposition',
+      'u121122-v1-g-transfer-join',
+      'u121122-v1-g-transfer-object'
+    ],
+    exam: [
+      'u121122-v1-e-story',
+      'u121122-v1-e-whom',
+      'u121122-v1-e-variants',
+      'u121122-v1-e-join-subject',
+      'u121122-v1-e-join-object',
+      'u121122-v1-e-tense',
+      'u121122-v1-e-preposition',
+      'u121122-v1-e-wear',
+      'u121122-v1-e-unique',
+      'u121122-v1-e-questions'
+    ]
+  });
+})(globalThis.CanranCore);

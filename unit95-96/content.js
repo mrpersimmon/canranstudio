@@ -149,3 +149,30 @@ core.unit9596=unit;if(typeof document!=='undefined'&&document.documentElement.da
   unit.copy.questions[id]={...existing,title:existing.title||question.display?.title||question.prompt,material:[prior,'Lesson 95',...lines].filter(Boolean).join('\n')};
  }
 })(globalThis.CanranCore);
+
+globalThis.CanranCore.courseCatalog.limitRequiredQuestions(globalThis.CanranCore.unit9596, {
+  grammar: [
+    'u9596-v1-g-base',
+    'u9596-v1-g-negative',
+    'u9596-v1-g-time',
+    'u9596-v1-g-subject',
+    'u9596-v1-g-rewrite',
+    'u9596-v1-g-to',
+    'u9596-v1-g-slow',
+    'u9596-v1-g-possessive',
+    'u9596-v1-g-independent-negative',
+    'u9596-v1-g-independent-question'
+  ],
+  exam: [
+    'u9596-v1-e-story',
+    'u9596-v1-e-words',
+    'u9596-v1-e-negative',
+    'u9596-v1-e-must',
+    'u9596-v1-e-specific',
+    'u9596-v1-e-clock',
+    'u9596-v1-e-slow',
+    'u9596-v1-e-fast',
+    'u9596-v1-e-duration',
+    'u9596-v1-e-boundary'
+  ]
+});

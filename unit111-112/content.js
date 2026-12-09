@@ -162,3 +162,33 @@ core.unit111112=unit;if(typeof document!=='undefined'&&document.documentElement.
   unit.copy.questions[id]={...existing,title:existing.title||question.display?.title||question.prompt,material:[prior,'Lesson 111',...lines].filter(Boolean).join('\n')};
  }
 })(globalThis.CanranCore);
+
+// 保留同级比较、比较方向与范围，联系原文价格、首付及无法确定的信息。
+(function (core) {
+  core.courseCatalog.limitRequiredQuestions(core.unit111112, {
+    grammar: [
+      'u111112-v1-g-more-most',
+      'u111112-v1-g-less-least',
+      'u111112-v1-g-as-pair',
+      'u111112-v1-g-not-as',
+      'u111112-v1-g-same-property',
+      'u111112-v1-g-reverse',
+      'u111112-v1-g-afford',
+      'u111112-v1-g-scope',
+      'u111112-v1-g-independent-degree',
+      'u111112-v1-g-independent-equal'
+    ],
+    exam: [
+      'u111112-v1-e-payments',
+      'u111112-v1-e-view',
+      'u111112-v1-e-not-so',
+      'u111112-v1-e-property',
+      'u111112-v1-e-cold',
+      'u111112-v1-e-no',
+      'u111112-v1-e-reverse',
+      'u111112-v1-e-unknown',
+      'u111112-v1-e-deposit',
+      'u111112-v1-e-ending'
+    ]
+  });
+})(globalThis.CanranCore);

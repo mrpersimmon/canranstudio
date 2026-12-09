@@ -1,13 +1,13 @@
 'use strict';
 const {courseButton,courseReference,expectRecordExample,expectCompletionDestination,expectResultIcons,expectRoundCounts,expectVocabulary,incorrectFeedback,openCourseReference,openLearningRecord}=require('../support/course-controls');
 const {test,expect}=require('@playwright/test');
-test.use(process.env.UNIT75_BROWSER==='webkit'?{browserName:'webkit'}:{});const {activity,story,ANSWERS,select}=require('../support/unit7576');
+test.use(process.env.UNIT75_BROWSER==='webkit'?{browserName:'webkit'}:{});const {publishedIndex,activity,story,ANSWERS,select}=require('../support/unit7576');
 test.use({actionTimeout:7000});
-test('60题、五区五星、统一三卡、示范记录与零英语配音',async({page},info)=>{
+test('41题、五区五星、统一三卡、示范记录与零英语配音',async({page},info)=>{
  test.setTimeout(160000);const errors=[],voices=[];page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(/\/audio\/|\/tts(?:\/|\?)/.test(r.url()))voices.push(r.url());});
  await story(page);await expect(page.locator('.bubble-row')).toHaveCount(15);await expect(page.locator('#starCount')).toHaveText('0');let n=0;
  for(const id of Object.keys(ANSWERS)){
-  const room=await activity(page,id,{inspect:async(room,i,phase)=>{if(phase==='before'&&id==='exam'&&i===20)await expect(room.locator('.practice-context')).toHaveText('Ann went on Wednesday. Ben went on Thursday. Tom went on Monday.');if(phase==='before'&&((id==='grammar'&&[0,3,6,13].includes(i))||(id==='apply'&&[1,3,6].includes(i))))await room.screenshot({path:info.outputPath(`${id}-${i+1}.png`)});}});
+  const room=await activity(page,id,{inspect:async(room,currentIndex,phase)=>{const i=publishedIndex(id,currentIndex);if(phase==='before'&&id==='exam'&&i===20)await expect(room.locator('.practice-context')).toHaveText('Ann went on Wednesday. Ben went on Thursday. Tom went on Monday.');if(phase==='before'&&((id==='grammar'&&[0,3,6,13].includes(i))||(id==='apply'&&[1,3,6].includes(i))))await room.screenshot({path:info.outputPath(`${id}-${i+1}.png`)});}});
   await expect(page.locator('#starCount')).toHaveText(String(++n));await expect(room.getByRole('list',{name:'本轮成果'}).locator('li')).toHaveCount(3);
   await expectResultIcons(room);
   await expect(room.getByRole('group',{name:'完成后的操作'}).getByRole('button')).toHaveCount(2);
@@ -27,19 +27,20 @@ test('连续两次错答、两空门槛、词块撤回、提示与刷新；订�
  test.setTimeout(140000);await page.goto('/unit75-76/#learn/grammar');const room=page.locator('.stage-grammar'),check=room.getByRole('button',{name:'检查答案',exact:true});
  await select(room,{locate:'bought this pair'});
  for(let i=0;i<2;i++){await check.click();await expect(room.locator('.fb')).toHaveText(await incorrectFeedback(room));await expect(room.locator('.grammar-rule')).toBeHidden();await expect(room.locator('.is-correct')).toHaveCount(0);await page.reload();await room.getByRole('button',{name:'再试一次',exact:true}).click();}
- for(const[i,a]of ANSWERS.grammar.entries()){
+ for(const[currentIndex,a]of ANSWERS.grammar.entries()){
+  const i=publishedIndex('grammar',currentIndex);
   if(i===4){await room.getByRole('group',{name:'第1处填空',exact:true}).getByRole('button',{name:'minute',exact:true}).click();await page.reload();await expect(check).toBeDisabled();await room.getByRole('group',{name:'第1处填空',exact:true}).getByRole('button',{name:'minute',exact:true}).click();}
   if(i===3){
-   await expect(room.locator('.progress-copy')).toHaveText(`第 ${i+1} / ${ANSWERS.grammar.length} 题`);
+   await expect(room.locator('.progress-copy')).toHaveText(`第 ${currentIndex+1} / ${ANSWERS.grammar.length} 题`);
    await expect(room.locator('.grammar-intro .practice-progress')).toBeFocused();
    await room.getByRole('group',{name:'待选词块'}).getByRole('button',{name:'She',exact:true}).press('Enter');
    await expect(room.getByRole('group',{name:'已选词块',exact:true}).getByRole('button',{name:'撤回 She',exact:true})).toBeVisible();
    await page.reload();await room.getByRole('button',{name:'撤回 She',exact:true}).click();await expect(check).toBeDisabled();}
   if(i===5){await room.getByRole('button',{name:'给点线索',exact:true}).click();await page.reload();await expect(room.locator('.practice-hint')).toBeVisible();}
   if(i>=14)await expect(room.getByRole('region',{name:'短示范'})).toHaveCount(0);
-  await select(room,a);await check.click();await expect(room.locator('.fb')).toHaveText('答对了！');await courseButton(room, i===15?"finishPractice":'下一题').click();
+  await select(room,a);await check.click();await expect(room.locator('.fb')).toHaveText('答对了！');await courseButton(room, currentIndex===ANSWERS.grammar.length-1?"finishPractice":'下一题').click();
  }
- await expectRoundCounts(room.locator('.completion-number'), ['16','16','2']);await expect(page.locator('#starCount')).toHaveText('1');await page.reload();await expectRoundCounts(room.locator('.completion-number'), ['16','16','2']);await room.getByRole('button',{name:'再练一轮',exact:true}).click();await activity(page,'grammar');await expect(page.locator('#starCount')).toHaveText('1');
+ await expectRoundCounts(room.locator('.completion-number'), ['10','10','2']);await expect(page.locator('#starCount')).toHaveText('1');await page.reload();await expectRoundCounts(room.locator('.completion-number'), ['10','10','2']);await room.getByRole('button',{name:'再练一轮',exact:true}).click();await activity(page,'grammar');await expect(page.locator('#starCount')).toHaveText('1');
 });
 test('配对撤销、错误不消除选项、刷新保留但不代答',async({page})=>{
  await page.goto('/unit75-76/#learn/listen');const room=page.locator('.stage-listen'),check=room.getByRole('button',{name:'检查答案',exact:true});await select(room,'a pair of shoes');await check.click();await room.getByRole('button',{name:'下一题',exact:true}).click();
@@ -69,7 +70,7 @@ test('76课15动作与21时间短语、A5/B12完整练习纸、Grammar参考',as
 for(const width of [320,390,768,1280])test(`${width}宽与短屏：题型、三卡、字体及操作`,async({page},info)=>{
  test.setTimeout(170000);await page.setViewportSize({width,height:width===320?568:width===390?500:844});
  for(const id of ['grammar','apply','exam']){
-  const room=await activity(page,id,{inspect:async(room,i,phase)=>{if(phase==='before'){
+  const room=await activity(page,id,{inspect:async(room,currentIndex,phase)=>{const i=publishedIndex(id,currentIndex);if(phase==='before'){
    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);expect(await room.locator('img').evaluateAll(els=>els.every(e=>e.complete&&e.naturalWidth>0))).toBe(true);
    for(const btn of await room.locator('button:visible').all()){const b=await btn.boundingBox();expect(b.height).toBeGreaterThanOrEqual(43);}
    if(id==='exam'||(id==='grammar'&&i>=14))await expect(room.getByRole('region',{name:'短示范'})).toHaveCount(0);

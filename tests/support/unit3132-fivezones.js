@@ -5,11 +5,12 @@ const {select:commonSelect}=require('./unit31-32-flow');
 const {ANSWERS:OLD,DIALOGUE}=require('./unit31-32-flow');
 // Independent manuscript: reviewed source pages and target map, never runtime answers.
 const SPEAKERS=['琼','杰克','琼','杰克','琼','杰克','杰克','琼','琼','杰克','琼','杰克','杰克','杰克'];
-const ANSWERS={listen:OLD.listen,roles:OLD.roles,
+const PUBLISHED_ANSWERS={listen:OLD.listen,roles:OLD.roles,
 grammar:['is climbing',{cloze:['am','are']},['The children','aren’t','cleaning','the room.'],['Is','she','typing','a letter?'],'Yes, I am.',{cloze:['it isn’t']},'表示这周正在进行的阅读，不要求此刻正翻书。','She is in the garden.',{cloze:['opening','putting']},...OLD.observe],
 apply:[...OLD.be,...OLD.trans,{cloze:['Where is']},'They are reading a magazine.'],
 exam:[...OLD.exam,{cloze:['am','are']},['The children','aren’t','reading','a book.'],['Is','he','opening','the window?'],'Yes, I am.','可以，它也能说现阶段正在进行的活动。','The dog is in the garden.',{cloze:['opening','taking']}]
 };
+const ANSWERS = require('./required-answers').requiredAnswers('unit31-32', PUBLISHED_ANSWERS);
 
 async function select(room,answer){await commonSelect(room,answer);}
 async function story(page,base=''){
@@ -35,4 +36,4 @@ async function activity(page,id,{base='',inspect,keepAward=false,expectPerfect=t
  }
  return room;
 }
-module.exports={ANSWERS,DIALOGUE,SPEAKERS,select,story,activity};
+module.exports={PUBLISHED_ANSWERS,ANSWERS,DIALOGUE,SPEAKERS,select,story,activity};

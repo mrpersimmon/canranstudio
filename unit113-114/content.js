@@ -170,3 +170,33 @@ core.unit113114=unit;if(typeof document!=='undefined'&&document.documentElement.
   unit.copy.questions[id]={...existing,title:existing.title||question.display?.title||question.prompt,material:[prior,'Lesson 113',...lines].filter(Boolean).join('\n')};
  }
 })(globalThis.CanranCore);
+
+// 覆盖附和语的极性、助动词与倒装，保留 none 和否定问句的回答判定。
+(function (core) {
+  core.courseCatalog.limitRequiredQuestions(core.unit113114, {
+    grammar: [
+      'u113114-v1-g-can',
+      'u113114-v1-g-polarity',
+      'u113114-v1-g-be-past',
+      'u113114-v1-g-do-does',
+      'u113114-v1-g-have-got',
+      'u113114-v1-g-had-action',
+      'u113114-v1-g-order',
+      'u113114-v1-g-no-none',
+      'u113114-v1-g-independent-polarity',
+      'u113114-v1-g-independent-do'
+    ],
+    exam: [
+      'u113114-v1-e-none',
+      'u113114-v1-e-polarity',
+      'u113114-v1-e-had',
+      'u113114-v1-e-modals',
+      'u113114-v1-e-perfect',
+      'u113114-v1-e-order',
+      'u113114-v1-e-endings',
+      'u113114-v1-e-no-none',
+      'u113114-v1-e-unknown',
+      'u113114-v1-e-negative-no'
+    ]
+  });
+})(globalThis.CanranCore);

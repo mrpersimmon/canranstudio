@@ -3,13 +3,13 @@ const {courseButton,expectRoundCounts,incorrectFeedback,openLearningRecord}=requ
 const { test, expect } = require('@playwright/test');
 const { EXAMS, choose } = require('../support/units1-6-exam');
 test.use({ reducedMotion: 'reduce', actionTimeout: 5000 });
-test('5–6 十四题介绍综合练习，全声音失败仍可逐题完成，末三题刷新不代答', async ({ page }) => {
+test('5–6 十题介绍综合练习，全声音失败仍可逐题完成，末三题刷新不代答', async ({ page }) => {
   test.setTimeout(60000);
   const voices = [], errors = []; page.on('pageerror', error => errors.push(error.message));
   page.on('request', request => { if (/unit5-6\/audio\//.test(request.url())) voices.push(request.url()); });
   await page.route(/\.mp3(?:\?|$)/, route => route.abort());
   await page.goto('/unit5-6/#learn/exam'); const room = page.locator('.stage-exam');
-  await expect(room.getByRole('progressbar')).toHaveAttribute('aria-valuemax', '14');
+  await expect(room.getByRole('progressbar')).toHaveAttribute('aria-valuemax', '10');
   for (const [i, question] of EXAMS['5-6'].entries()) {
     await expect(room.locator('.practice-content')).toContainText(question.prompt.replace(/。$/u,''));
     const check = room.getByRole('button', { name: '检查答案', exact: true }); await expect(check).toBeDisabled();
@@ -20,16 +20,16 @@ test('5–6 十四题介绍综合练习，全声音失败仍可逐题完成，�
       await room.getByRole('button', { name: '再试一次', exact: true }).click();
     }
     if (i === 3) await room.getByRole('button', { name: '给点线索', exact: true }).click();
-    if (i >= 11) { await page.reload(); await expect(check).toBeDisabled(); await expect(room.locator('.practice-options [aria-pressed="true"]')).toHaveCount(0); }
+    if (i >= 7) { await page.reload(); await expect(check).toBeDisabled(); await expect(room.locator('.practice-options [aria-pressed="true"]')).toHaveCount(0); }
     await choose(room, question); await check.click(); await expect(room.getByRole('status')).toHaveText('答对了！');
     await expect(room.getByRole('progressbar')).toHaveAttribute('aria-valuenow', String(i + 1));
-    await courseButton(room, i === 13 ? "finishExam" : '下一题').click();
+    await courseButton(room, i === 9 ? "finishExam" : '下一题').click();
   }
-  await expectRoundCounts(room.locator('.completion-number'), ['14', '14', '1']);
+  await expectRoundCounts(room.locator('.completion-number'), ['10', '10', '1']);
   await openLearningRecord(page);
   const entries=page.locator('.learning-record-group[data-activity="exam"] li summary');
-  await expect(entries).toHaveCount(14);
-  await expect(entries.filter({hasText:'本轮首答正确'}).filter({hasNotText:'用过线索'})).toHaveCount(12);
+  await expect(entries).toHaveCount(10);
+  await expect(entries.filter({hasText:'本轮首答正确'}).filter({hasNotText:'用过线索'})).toHaveCount(8);
   await expect(entries.filter({hasText:'用过线索'})).toHaveCount(1);
   await expect(entries.filter({hasText:'本轮订正完成'})).toHaveCount(1);
   await page.getByRole('dialog',{name:'学习记录',exact:true}).getByRole('button',{name:'关闭',exact:true}).click();

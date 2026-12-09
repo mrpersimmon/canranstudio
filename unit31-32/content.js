@@ -1690,3 +1690,21 @@ core.unit3132=unit;if(globalThis.document?.documentElement.dataset.unit===unit.i
   unit.copy.questions[id]={...existing,title:existing.title||question.display?.title||question.prompt,material:[prior,'Lesson 31',...lines].filter(Boolean).join('\n')};
  }
 })(globalThis.CanranCore);
+
+// Keep the published question set available for resuming and syncing older rounds.
+globalThis.CanranCore.courseCatalog.limitRequiredQuestions(globalThis.CanranCore.unit3132, {
+  grammar: [
+    'u3132-five-g-form', 'u3132-five-g-agreement',
+    'u3132-five-g-negative', 'u3132-five-g-question',
+    'u3132-five-g-yes', 'u3132-five-g-no',
+    'u3132-five-g-period', 'u3132-five-g-state',
+    'u3132-five-g-spelling', 'u3132-v1-question-purpose'
+  ],
+  exam: [
+    'u3132-v1-where', 'u3132-v1-reader',
+    'u3132-v1-across', 'u3132-v1-after-meaning',
+    'u3132-v1-no-correction', 'u3132-v1-spelling',
+    'u3132-v1-double', 'u3132-five-e-negative',
+    'u3132-five-e-question', 'u3132-five-e-period'
+  ]
+});

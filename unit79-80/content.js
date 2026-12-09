@@ -151,3 +151,30 @@ core.unit7980=unit;if(typeof document!=='undefined'&&document.documentElement.da
   unit.copy.questions[id]={...existing,title:existing.title||question.display?.title||question.prompt,material:[prior,'Lesson 79',...lines].filter(Boolean).join('\n')};
  }
 })(globalThis.CanranCore);
+
+globalThis.CanranCore.courseCatalog.limitRequiredQuestions(globalThis.CanranCore.unit7980, {
+  grammar: [
+    'u7980-v1-g-must-meaning',
+    'u7980-v1-g-must-form',
+    'u7980-v1-g-prohibition',
+    'u7980-v1-g-optional',
+    'u7980-v1-g-must-reply',
+    'u7980-v1-g-contrast',
+    'u7980-v1-g-need-question',
+    'u7980-v1-g-need-to',
+    'u7980-v1-g-does-need',
+    'u7980-v1-g-independent-need'
+  ],
+  exam: [
+    'u7980-v1-e-words',
+    'u7980-v1-e-story',
+    'u7980-v1-e-must',
+    'u7980-v1-e-prohibition',
+    'u7980-v1-e-optional',
+    'u7980-v1-e-need-no',
+    'u7980-v1-e-does',
+    'u7980-v1-e-quantity',
+    'u7980-v1-e-any',
+    'u7980-v1-e-plan'
+  ]
+});

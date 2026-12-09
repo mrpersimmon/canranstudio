@@ -92,11 +92,6 @@ const ANSWERS={
     },
     {
       "fills": [
-        "thrown"
-      ]
-    },
-    {
-      "fills": [
         "already",
         "yet"
       ]
@@ -113,24 +108,7 @@ const ANSWERS={
       ]
     },
     "The work must be finished before five.",
-    {
-      "fills": [
-        "be"
-      ]
-    },
     "The flowers must not be picked.",
-    {
-      "fills": [
-        "Has",
-        "been"
-      ]
-    },
-    {
-      "fills": [
-        "Yes",
-        "No"
-      ]
-    },
     [
       "It hasn’t been repaired yet",
       "but",
@@ -139,22 +117,15 @@ const ANSWERS={
     ],
     {
       "fills": [
-        "be"
-      ]
-    },
-    {
-      "fills": [
         "would be"
       ]
     },
-    "A描述感受，B明确说明接受了邀请",
     {
       "fills": [
         "was posted",
         "arrived"
       ]
-    },
-    "说明从星期一起一直保持锁着，直到现在"
+    }
   ],
   "apply": [
     "The baskets in Area A have been placed.",
@@ -183,22 +154,6 @@ const ANSWERS={
   ],
   "exam": [
     {
-      "pairs": [
-        [
-          "rusty",
-          "生锈的"
-        ],
-        [
-          "visitor",
-          "游客；来访者"
-        ],
-        [
-          "rubbish",
-          "垃圾"
-        ]
-      ]
-    },
-    {
       "fills": [
         "hundred",
         "hundreds"
@@ -208,22 +163,6 @@ const ANSWERS={
       "fills": [
         "has",
         "have"
-      ]
-    },
-    {
-      "fills": [
-        "been"
-      ]
-    },
-    {
-      "fills": [
-        "taken"
-      ]
-    },
-    {
-      "fills": [
-        "already",
-        "yet"
       ]
     },
     [
@@ -242,41 +181,14 @@ const ANSWERS={
         "be"
       ]
     },
-    "The room can be used by pupils.",
     "The gate must not be blocked.",
-    {
-      "fills": [
-        "Have",
-        "been"
-      ]
-    },
-    {
-      "fills": [
-        "Yes",
-        "No"
-      ]
-    },
     "It hasn’t been sent yet. It will be sent tomorrow.",
-    {
-      "fills": [
-        "be"
-      ]
-    },
-    {
-      "fills": [
-        "would be"
-      ]
-    },
-    "A描述感受，B说明明确的被动事件",
     {
       "fills": [
         "was sent",
         "arrived"
       ]
     },
-    "不能，明确说保护持续到现在",
-    "保持整洁的要求已传达，仍有人乱扔垃圾",
-    "Five tyres have been removed; two bottles haven’t been removed yet.",
     "有这样的告示，但没有给出实际起诉结果",
     "筐空不等于环境干净；告示与满地杂物形成反差"
   ]

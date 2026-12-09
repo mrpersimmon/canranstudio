@@ -2,10 +2,11 @@
 const {test,expect}=require('@playwright/test');
 const {devices}=require('../support/required-phone-devices');
 const {definition}=require('../../server/progress');
-const cases=[['unit37-38','u3738-v1-final-bookcase'],['unit125-126','u125126-v1-a-tomorrow'],['unit127-128','u127128-v1-a-reply']];
+const cases=[['unit25-26','u2526-types-v1-c08'],['unit125-126','u125126-v1-a-tomorrow'],['unit127-128','u127128-v1-a-reply']];
 test.describe.configure({mode:'parallel'});
 for(const [unit,id]of cases)test(id+' uses available space and preserves materials',async({page},info)=>{
  await page.goto('/?'+new URLSearchParams({unit,page:'q:'+id,state:'before',device:devices[0].id}));await expect(page.locator('#loading')).toBeHidden({timeout:45000});
+ await expect(page.locator('#entries [aria-current="page"]')).toHaveAttribute('data-page','q:'+id);
  const frame=page.frames().find(f=>f.parentFrame()===page.mainFrame()),q=Object.values(definition(process.cwd(),unit,'/').questions).flat().find(q=>q.id===id);
  for(const device of devices){
   await page.locator('#device').selectOption(device.id);await frame.waitForFunction(size=>document.body.dataset.practiceViewport===size,device.viewport.width+'x'+device.viewport.height);

@@ -156,9 +156,17 @@ function mergeRemote(local,remote){
  // server must not replace it on reload; the earned star is kept separately.
  for(const [id,draft] of Object.entries(v.groups||{})){
   const saved=remote.groups?.[id];
-  if(saved&&typeof draft?.runId==='string'&&typeof draft.signature==='string'&&typeof draft.contentSignature==='string'&&draft.runId!==saved.runId&&
-    draft.contentSignature===saved.contentSignature&&draft.signature===saved.signature&&
-    Number.isInteger(draft.index)&&draft.index>=0&&draft.index<draft.signature.split('|').length)groups[id]=draft;
+  if(!saved || typeof draft?.runId!=='string' || typeof draft.signature!=='string' ||
+      typeof draft.contentSignature!=='string' || draft.runId===saved.runId ||
+      !Number.isInteger(draft.index) || draft.index<0 || draft.index>=draft.signature.split('|').length)continue;
+  if(draft.contentSignature===saved.contentSignature && draft.signature===saved.signature)groups[id]=draft;
+  else if(saved.priorRequiredSignature===draft.signature){
+   // The question definitions have not loaded yet. Preserve the candidate
+   // alongside the server proof, then let the runner verify the whole old
+   // signature and answer ownership before resuming the local round.
+   if(!v.recoveredDrafts || typeof v.recoveredDrafts!=='object' || Array.isArray(v.recoveredDrafts))v.recoveredDrafts={};
+   v.recoveredDrafts[id]={reason:'before-required-reduction',draft};
+  }
  }
  v.groups=groups;v.records={...v.records,...remote.records};
  v.activity={...v.activity,...remote.activity,unitCompleted:{...v.activity?.unitCompleted,...remote.activity?.unitCompleted},...(v.activity?.unitAwardClaims||remote.activity?.unitAwardClaims?{unitAwardClaims:{...v.activity?.unitAwardClaims,...remote.activity?.unitAwardClaims}}:{})};

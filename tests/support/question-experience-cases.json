@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "totalQuestions": 4329,
-  "families": 55,
+  "totalQuestions": 2985,
+  "families": 54,
   "cases": [
     {
       "unit": "unit1-2",
@@ -78,7 +78,7 @@
     {
       "unit": "unit1-2",
       "activity": "trans",
-      "index": 3,
+      "index": 2,
       "family": "cloze:reading:material:model:blanks1",
       "reason": "该结构中可见文字最多的代表",
       "id": "u12-grammar-v4-move-are",
@@ -96,7 +96,7 @@
     {
       "unit": "unit1-2",
       "activity": "trans",
-      "index": 5,
+      "index": 4,
       "family": "choice:reading:material:model",
       "reason": "该结构中可见文字最多的代表",
       "id": "u12-grammar-v4-change-addressee",
@@ -105,16 +105,16 @@
     {
       "unit": "unit1-2",
       "activity": "trans",
-      "index": 6,
+      "index": 7,
       "family": "cloze:reading:model:blanks1",
       "reason": "该结构中可见文字最多的代表",
-      "id": "u12-grammar-v4-affirmative-replies",
+      "id": "u12-grammar-v4-expand-isnt",
       "type": "cloze"
     },
     {
       "unit": "unit1-2",
       "activity": "trans",
-      "index": 7,
+      "index": 5,
       "family": "choice:reading:model",
       "reason": "该结构中可见文字最多的代表",
       "id": "u12-grammar-v4-negative-reply",
@@ -123,7 +123,7 @@
     {
       "unit": "unit1-2",
       "activity": "trans",
-      "index": 8,
+      "index": 6,
       "family": "match:material:pairs2",
       "reason": "该结构中可见文字最多的代表",
       "id": "u12-five-zones-v1-reply-pairs",
@@ -132,7 +132,7 @@
     {
       "unit": "unit1-2",
       "activity": "trans",
-      "index": 11,
+      "index": 9,
       "family": "cloze:reading:material:blanks1",
       "reason": "该结构中可见文字最多的代表",
       "id": "u12-grammar-v4-independent-answer-self",
@@ -144,7 +144,7 @@
       "index": 4,
       "family": "order:tokensshort",
       "reason": "基础题型代表",
-      "id": "u34-final-v2-show-ticket",
+      "id": "u34-final-v2-known-owner",
       "type": "order"
     },
     {
@@ -168,7 +168,7 @@
     {
       "unit": "unit5-6",
       "activity": "exam",
-      "index": 9,
+      "index": 6,
       "family": "order:tokensshort",
       "reason": "该结构中可见文字最多的代表",
       "id": "u56-final-v2-correction",
@@ -177,7 +177,7 @@
     {
       "unit": "unit5-6",
       "activity": "introduce",
-      "index": 10,
+      "index": 9,
       "family": "cloze:blanks2",
       "reason": "该结构中可见文字最多的代表",
       "id": "u56-v154-wh-independent",
@@ -186,20 +186,11 @@
     {
       "unit": "unit7-8",
       "activity": "exam",
-      "index": 10,
+      "index": 7,
       "family": "cloze:reference:blanks1",
       "reason": "该结构中可见文字最多的代表",
       "id": "u78-tasks-v4-exam-confirm-you",
       "type": "cloze"
-    },
-    {
-      "unit": "unit9-10",
-      "activity": "exam",
-      "index": 2,
-      "family": "order:illustration:tokensshort",
-      "reason": "该结构中可见文字最多的代表",
-      "id": "u910-v1-exam-object",
-      "type": "order"
     },
     {
       "unit": "unit9-10",
@@ -211,12 +202,12 @@
       "type": "wordbank"
     },
     {
-      "unit": "unit9-10",
+      "unit": "unit55-56",
       "activity": "exam",
-      "index": 9,
+      "index": 0,
       "family": "match:pairs2",
-      "reason": "该结构中可见文字最多的代表",
-      "id": "u910-five-e-expand",
+      "reason": "同结构的现行题，覆盖原有手机布局检查",
+      "id": "u5556-v1-e-chores",
       "type": "match"
     },
     {
@@ -321,7 +312,7 @@
     {
       "unit": "unit31-32",
       "activity": "exam",
-      "index": 7,
+      "index": 4,
       "family": "choice:illustration",
       "reason": "该结构中可见文字最多的代表",
       "id": "u3132-v1-no-correction",
@@ -339,19 +330,19 @@
     {
       "unit": "unit35-36",
       "activity": "exam",
-      "index": 9,
+      "index": 5,
       "family": "cloze:illustration:blanks2",
       "reason": "该结构中可见文字最多的代表",
       "id": "u3536-v1-final-over-under",
       "type": "cloze"
     },
     {
-      "unit": "unit37-38",
+      "unit": "unit25-26",
       "activity": "exam",
-      "index": 0,
+      "index": 5,
       "family": "choice:illustration",
-      "reason": "当前页面与单图识词样例",
-      "id": "u3738-v1-final-bookcase",
+      "reason": "同结构的现行题，覆盖原有手机布局检查",
+      "id": "u2526-types-v1-c08",
       "type": "choice"
     },
     {
@@ -366,7 +357,7 @@
     {
       "unit": "unit37-38",
       "activity": "exam",
-      "index": 23,
+      "index": 9,
       "family": "match:pairs4",
       "reason": "该结构中可见文字最多的代表",
       "id": "u3738-five-e-for-mixed",
@@ -375,7 +366,7 @@
     {
       "unit": "unit39-40",
       "activity": "exam",
-      "index": 1,
+      "index": 0,
       "family": "scene-find:reference",
       "reason": "该结构中可见文字最多的代表",
       "id": "u3940-v1-final-place",
@@ -510,7 +501,7 @@
     {
       "unit": "unit61-62",
       "activity": "grammar",
-      "index": 7,
+      "index": 5,
       "family": "locate:model",
       "reason": "该结构中可见文字最多的代表",
       "id": "u6162-v1-g-reason-part",
@@ -535,12 +526,12 @@
       "type": "wordbank"
     },
     {
-      "unit": "unit65-66",
+      "unit": "unit95-96",
       "activity": "grammar",
-      "index": 8,
+      "index": 5,
       "family": "choice:illustration:model",
-      "reason": "该结构中可见文字最多的代表",
-      "id": "u6566-v1-g-oclock",
+      "reason": "同结构的现行题，覆盖原有手机布局检查",
+      "id": "u9596-v1-g-to",
       "type": "choice"
     },
     {
@@ -564,10 +555,10 @@
     {
       "unit": "unit71-72",
       "activity": "grammar",
-      "index": 1,
+      "index": 0,
       "family": "cloze:model:blanks1",
-      "reason": "该结构中可见文字最多的代表",
-      "id": "u7172-v1-g-past-habit",
+      "reason": "同结构的现行题，覆盖原有手机布局检查",
+      "id": "u7172-v1-g-finished",
       "type": "cloze"
     },
     {
@@ -591,7 +582,7 @@
     {
       "unit": "unit77-78",
       "activity": "grammar",
-      "index": 13,
+      "index": 8,
       "family": "match:model:pairs3",
       "reason": "该结构中可见文字最多的代表",
       "id": "u7778-v1-g-surprise",
@@ -663,7 +654,7 @@
     {
       "unit": "unit93-94",
       "activity": "grammar",
-      "index": 8,
+      "index": 4,
       "family": "choice:model",
       "reason": "该结构中可见文字最多的代表",
       "id": "u9394-v1-g-join",
@@ -879,10 +870,10 @@
     {
       "unit": "unit141-142",
       "activity": "grammar",
-      "index": 12,
+      "index": 0,
       "family": "choice:material:model",
-      "reason": "该结构中可见文字最多的代表",
-      "id": "u141142-v1-g-time",
+      "reason": "同结构的现行题，覆盖原有手机布局检查",
+      "id": "u141142-v1-g-focus",
       "type": "choice"
     },
     {
@@ -897,16 +888,16 @@
     {
       "unit": "unit143-144",
       "activity": "grammar",
-      "index": 10,
+      "index": 0,
       "family": "cloze:material:model:blanks2",
-      "reason": "该结构中可见文字最多的代表",
-      "id": "u143144-v1-g-reply",
+      "reason": "同结构的现行题，覆盖原有手机布局检查",
+      "id": "u143144-v1-g-perfect",
       "type": "cloze"
     },
     {
       "unit": "unit143-144",
       "activity": "grammar",
-      "index": 11,
+      "index": 7,
       "family": "wordbank:material:model:tokensshort",
       "reason": "该结构中可见文字最多的代表",
       "id": "u143144-v1-g-future",
@@ -915,7 +906,7 @@
     {
       "unit": "unit143-144",
       "activity": "grammar",
-      "index": 13,
+      "index": 8,
       "family": "cloze:material:model:blanks1",
       "reason": "该结构中可见文字最多的代表",
       "id": "u143144-v1-g-reported",
@@ -924,19 +915,19 @@
     {
       "unit": "unit143-144",
       "activity": "exam",
-      "index": 15,
+      "index": 3,
       "family": "cloze:material:blanks1",
-      "reason": "该结构中可见文字最多的代表",
-      "id": "u143144-v1-e-reported",
+      "reason": "同结构的现行题，覆盖原有手机布局检查",
+      "id": "u143144-v1-e-being",
       "type": "cloze"
     },
     {
       "unit": "unit143-144",
       "activity": "exam",
-      "index": 20,
+      "index": 5,
       "family": "choice:material",
-      "reason": "该结构中可见文字最多的代表",
-      "id": "u143144-v1-e-count",
+      "reason": "同结构的现行题，覆盖原有手机布局检查",
+      "id": "u143144-v1-e-ban",
       "type": "choice"
     }
   ]

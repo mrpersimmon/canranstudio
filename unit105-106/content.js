@@ -140,3 +140,33 @@ core.unit105106=unit;if(typeof document!=='undefined'&&document.documentElement.
   unit.copy.questions[id]={...existing,title:existing.title||question.display?.title||question.prompt,material:[prior,'Lesson 105',...lines].filter(Boolean).join('\n')};
  }
 })(globalThis.CanranCore);
+
+// 保留 want、tell 的动作执行者、宾语和否定范围，用不同语境区分 hope。
+(function (core) {
+  core.courseCatalog.limitRequiredQuestions(core.unit105106, {
+    grammar: [
+      'u105106-v1-g-want-to',
+      'u105106-v1-g-actor',
+      'u105106-v1-g-object',
+      'u105106-v1-g-tell',
+      'u105106-v1-g-what',
+      'u105106-v1-g-neg-scope',
+      'u105106-v1-g-reflexive',
+      'u105106-v1-g-two-to',
+      'u105106-v1-g-independent-actor',
+      'u105106-v1-g-independent-not'
+    ],
+    exam: [
+      'u105106-v1-e-spell',
+      'u105106-v1-e-result',
+      'u105106-v1-e-object',
+      'u105106-v1-e-third',
+      'u105106-v1-e-not-to',
+      'u105106-v1-e-scope',
+      'u105106-v1-e-possessive',
+      'u105106-v1-e-hope',
+      'u105106-v1-e-contrast',
+      'u105106-v1-e-meaning'
+    ]
+  });
+})(globalThis.CanranCore);

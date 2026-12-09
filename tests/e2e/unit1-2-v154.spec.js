@@ -18,9 +18,12 @@ test('实际显示的短示范写入本次提交，独立题不补记示范',asy
  await expect(page.locator('#learningRecord')).toContainText('看过示范');
  await page.getByRole('button',{name:'关闭',exact:true}).click();
  await room.getByRole('button',{name:'下一题',exact:true}).click();
- await flow.select(room,'这是不是你的铅笔。');await room.getByRole('button',{name:'检查答案',exact:true}).click();
+ for (let i=1; i<=8; i++) {
+  await flow.select(room,flow.ANSWERS['1-2'].trans[i]);await room.getByRole('button',{name:'检查答案',exact:true}).click();
+  if(i<8)await room.getByRole('button',{name:'下一题',exact:true}).click();
+ }
  const saved=await book(page);expect(saved.records['u12-grammar-v4-ask-or-tell'].revealed).toBe(true);
- expect(Boolean(saved.records['u12-grammar-v4-yes-no-purpose'].revealed)).toBe(false);
+ expect(Boolean(saved.records['u12-grammar-v4-independent-ask-ready'].revealed)).toBe(false);
  await page.reload();expect((await book(page)).records).toEqual(saved.records);
 });
 for(const width of [320,390,768,1280])test(`四宽 ${width}：首页、词卡、完整对白、人物与答前材料`,async({page},info)=>{
@@ -53,7 +56,7 @@ for(const width of [320,390,768,1280])test(`四宽 ${width}：首页、词卡、
  await page.goto('/unit1-2/#learn/certificate');await expect(page.getByRole('button',{name:'保存动图',exact:true})).toBeDisabled();
  await page.getByRole('article',{name:'我的纪念卡',exact:true}).screenshot({path:info.outputPath('card.png')});
 });
-test('37题未答材料逐题审查、五区与零英语声音、声音失败仍可完成',async({page},info)=>{
+test('35题未答材料逐题审查、五区与零英语声音、声音失败仍可完成',async({page},info)=>{
  test.setTimeout(90000);const voice=[],errors=[],materials=[];
  page.on('request',r=>{if(/\/unit1-2\/audio\//.test(r.url()))voice.push(r.url());});page.on('pageerror',e=>errors.push(e.message));
  await page.addInitScript(()=>{window.audioFailures=0;HTMLMediaElement.prototype.play=function(){window.audioFailures++;return Promise.reject(new Error('sound unavailable'));};});
@@ -65,11 +68,11 @@ test('37题未答材料逐题审查、五区与零英语声音、声音失败仍
   if(id==='roles'&&i===1)await expect(room.locator('.task-reading')).toContainText('Pardon?');
   if(id==='roles'&&i===4)await expect(room.locator('.task-reading')).toContainText('Is this your handbag?');
   if(id==='manners'&&i===3)await expect(room.locator('.quest-conversation')).toContainText('Yes, it is.');
-  if(id==='trans'&&i>=10)await expect(room.locator('.grammar-model')).toHaveCount(0);
+  if(id==='trans'&&i>=8)await expect(room.locator('.grammar-model')).toHaveCount(0);
   if(id==='exam')await expect(room.locator('.grammar-model')).toHaveCount(0);
  }});
  await require('fs/promises').writeFile(info.outputPath('unanswered-materials.json'),JSON.stringify(materials,null,2));
- expect(count).toBe(37);await expect(page.locator('#starCount')).toHaveText('5');expect(voice).toEqual([]);expect(errors).toEqual([]);expect(await page.evaluate(()=>window.audioFailures)).toBeGreaterThan(0);
+ expect(count).toBe(35);await expect(page.locator('#starCount')).toHaveText('5');expect(voice).toEqual([]);expect(errors).toEqual([]);expect(await page.evaluate(()=>window.audioFailures)).toBeGreaterThan(0);
 });
 test('真实前版中途错答和未提交选择升级后保留同一轮，已完成五星与精确日期不变',async({page})=>{
  test.setTimeout(90000);const restore=await installPrevious(page);
@@ -82,7 +85,9 @@ test('真实前版中途错答和未提交选择升级后保留同一轮，已�
  await room.getByRole('button',{name:'再试一次',exact:true}).click();await flow.select(room,'Is this your book?');const before=await book(page);
  expect(before.groups['unit12-trans-practice/five-zones-v1'].roundPolicy).toBe('grammar-five-zones-v1');
  await restore();await page.unroute(rulesUrl,previousRules);await page.reload();const after=await book(page);
- expect(after.groups['unit12-trans-practice/five-zones-v1']).toEqual(before.groups['unit12-trans-practice/five-zones-v1']);
+ const oldRound=before.groups['unit12-trans-practice/five-zones-v1'],newRound=after.groups['unit12-trans-practice/five-zones-v1'];
+ expect(newRound.runId).toBe(oldRound.runId);expect(newRound.roundPolicy).toBe(oldRound.roundPolicy);
+ expect(newRound.states[0]).toEqual(oldRound.states[0]);expect(newRound.index).toBe(0);expect(newRound.signature.split('|')).toHaveLength(10);
  expect(after.records).toEqual(before.records);expect(after.activity.unit12HistorySnapshot.groups).toEqual(before.groups);
  await expect(room.getByRole('button',{name:'Is this your book?',exact:true})).toHaveAttribute('aria-pressed','true');
  await flow.activity(page,'1-2','trans');await expect(page.locator('#starCount')).toHaveText('0');

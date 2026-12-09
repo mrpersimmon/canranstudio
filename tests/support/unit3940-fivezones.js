@@ -5,10 +5,11 @@ const {select:commonSelect}=require('./unit39-40-flow');
 const {ANSWERS:OLD,DIALOGUE}=require('./unit39-40-flow');
 // Independent manuscript: reviewed source pages and target map, never runtime answers.
 const SPEAKERS=['Sam','Penny','Sam','Sam','Penny','Sam','Penny','Penny','Penny','Penny','Sam','Sam','Penny'];
-const ANSWERS={listen:OLD.listen,roles:OLD.roles,
+const PUBLISHED_ANSWERS={listen:OLD.listen,roles:OLD.roles,
 grammar:[{cloze:['close']},{cloze:['Be','be']},'Don’t touch the vase.',{cloze:['in front of','in the front of']},{cloze:['to']},{cloze:['them off']},'温和地提醒小心。',...OLD.observe],
 apply:[...OLD.be,...OLD.trans,'从要求对方穿，改成自己说打算穿。'],
 exam:[...OLD.exam,{cloze:['be']},'Don’t open the box.',{cloze:['in the front of','in front of']},'不能，还需要语气和上下文。','Don’t open the window.']};
+const ANSWERS = require('./required-answers').requiredAnswers('unit39-40', PUBLISHED_ANSWERS);
 
 async function select(room,answer){await commonSelect(room,answer);}
 async function story(page,base=''){
@@ -34,4 +35,4 @@ async function activity(page,id,{base='',inspect,keepAward=false,expectPerfect=t
  }
  return room;
 }
-module.exports={ANSWERS,DIALOGUE,SPEAKERS,select,story,activity};
+module.exports={PUBLISHED_ANSWERS,ANSWERS,DIALOGUE,SPEAKERS,select,story,activity};

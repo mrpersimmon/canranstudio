@@ -1,3 +1,10 @@
+## 全册必做题上限
+
+按课序核对 72 个单元的 360 个答题环节。逐题还原发布版时，检查题目内容、答案、顺序和有效的课堂原文引用。具体选题见[逐单元记录](../docs/butcher-version/publish/2026-12-09-全册必做题精选记录.md)。
+
+- `node --test tests/unit/whole-book-question-limit.test.js tests/unit/shortened-required-rounds.test.js tests/unit/whole-book-word-model.test.js` 检查题量、旧轮完成凭据、订正历史、补星、教师分母和词卡引用。
+- `npx playwright test -c playwright.review.config.js first-three-question-limit required-question-boundaries --project=chromium` 在三档规定手机尺寸实际从各精简环节第 10 题提交至结算。验收台使用 `npm run preview:review`，可按单元直接查看每组末题。
+
 ## 2026-11-14姓名遮挡人物
 
 `story-name-clearance.spec.js`使用`story-name-clearance.js`在手机frame内测量姓名牌与人物图的交叠，不按外层验收台缩放像素判断。Lesson7–24九课逐句覆盖三手机和两引擎；根因涉及7–14四课的方形合成人物图，额外保留320压力、平板与电脑检查。新用例接入原`browser-story-labels`及WebKit影响任务。[修正与证据](../docs/designs/learning-flow/2026-11-14-story-name-clearance.md)。
@@ -969,11 +976,13 @@ Lesson 1–2、3–4、5–6 现行规则为每单元五个答题区、整轮首
 
 与 PR #15 衔接后的纪念卡、获星和旧版升级边界见[衔接 v1.6](../docs/butcher-version/2026-10-09-2305-v1.6-语法与纪念册合入衔接.md)。`unit1-2-award-grammar-upgrade.spec.js` 从已发布的旧五区页面真实完成后升级；账号和纪念册检查继续验证永久收藏、零错新星、离线补传、首次日期和不同学生隔离。旧证书元数据保留，但新版卡片姓名只来自账号，满星日期只来自新版获星记录。
 
-现行方案见[五区整合 v1.5](../docs/butcher-version/2026-10-09-1134-v1.5-Lesson1-2五区整合与验收.md)：5／5／12／5／10 共 37 题，五颗零错星与学习完成分开。以下六区、15 星等旧记录只说明对应历史版本。
+Lesson 1–6 现行的五区题量依次为 5／5／10／5／10、5／3／10／4／10、4／3／10／4／10。定向检查使用 `node --test tests/unit/first-three-question-limit.test.js`，对照发布版题稿验证移出的 8 题和其余题目的内容与顺序。
+
+此前方案见[五区整合 v1.5](../docs/butcher-version/2026-10-09-1134-v1.5-Lesson1-2五区整合与验收.md)：5／5／12／5／10 共 37 题，五颗零错星与学习完成分开。以下六区、15 星等旧记录只说明对应历史版本。
 
 - `unit1-2-five-zones.spec.js`：五区、旧入口、迁入题、工坊配对、零错星与重练、冻结六区页面升级；不注入学习状态。
 - `unit1-2-completion.spec.js`：五个新版结算页、三张 imagegen 图标、四种宽度、390×500 短屏与重练统计。
-- 工坊、布局、历史语法版本、综合挑战与 `unit-thirteen-types.spec.js`：37 题完整流程及 Lesson 25–26 共用题型回归。
+- 工坊、布局、历史语法版本、综合挑战与 `unit-thirteen-types.spec.js`：首课完整流程及 Lesson 25–26 共用题型回归。
 - 登录配置下的 `unit1-2-five-zones.spec.js`、`thirteen-types.spec.js`：临时账号实际学习、首页五颗星、错答后完成不发星、另一设备恢复、已获星与新一轮草稿独立保存。
 
 本轮实际运行结果见 v1.5 文档；不等于线上发布或真实手机验收。

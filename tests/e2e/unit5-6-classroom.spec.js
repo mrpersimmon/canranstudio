@@ -24,7 +24,7 @@ test('无配音小剧场可主动阅读，角色随句子变化且 Sophie 始终
   await expect(story.locator('[data-person="hans"]')).toHaveClass(/is-speaking/);
 });
 
-test('全部声音失败仍可完成36题与20句，旧重复问答不再必做', async ({ page }) => {
+test('全部声音失败仍可完成31题与20句，旧重复问答不再必做', async ({ page }) => {
   test.setTimeout(120000); const voices = [], errors = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.addInitScript(() => { window.speechCalls = 0; if('speechSynthesis' in window)window.speechSynthesis.speak = () => { window.speechCalls++; }; });
@@ -109,11 +109,11 @@ test('挑战暂停与刷新保留选择及提示记录，综合题不冒认听�
   await room.getByRole('button', { name: ANSWERS.exam[2], exact: true }).click(); await room.getByRole('button', { name: '检查答案', exact: true }).click();
   await room.getByRole('button', { name: '下一题', exact: true }).click();
   await finishExam(page, '5-6', 3);
-  await expectRoundCounts(room.locator('.completion-number'),['14','14','1']);
+  await expectRoundCounts(room.locator('.completion-number'),['10','10','1']);
   await openLearningRecord(page);
   const exam=page.locator('#learningRecord .learning-record-group[data-activity="exam"]');
   const entries=exam.locator('li details > summary');
-  await expect(entries).toHaveCount(14);
+  await expect(entries).toHaveCount(10);
   await expect(entries.nth(0)).toContainText('本轮订正完成');
   await expect(entries.nth(1)).toContainText('本轮首答正确');await expect(entries.nth(1)).toContainText('用过线索');
   await expect(entries.filter({hasText:'用过线索'})).toHaveCount(1);

@@ -147,3 +147,30 @@ core.unit6162=unit;if(root.document?.documentElement?.dataset.unit===unit.id)cor
 })(globalThis.CanranCore);
 // Clarify the original intended object without invalidating an existing draft.
 (function(core){const unit=core.unit6162;unit.copy.questions['u6162-v1-r-view']={title:'妈妈说“That’s good news for Jimmy.”，她认为这对谁是好消息？'};})(globalThis.CanranCore);
+
+globalThis.CanranCore.courseCatalog.limitRequiredQuestions(globalThis.CanranCore.unit6162, {
+  grammar: [
+    'u6162-v1-g-meaning',
+    'u6162-v1-g-article',
+    'u6162-v1-g-no-a',
+    'u6162-v1-g-does',
+    'u6162-v1-g-why',
+    'u6162-v1-g-reason-part',
+    'u6162-v1-g-join',
+    'u6162-v1-g-so',
+    'u6162-v1-g-must',
+    'u6162-v1-g-independent-does'
+  ],
+  exam: [
+    'u6162-v1-e-feel',
+    'u6162-v1-e-call',
+    'u6162-v1-e-ending',
+    'u6162-v1-e-variant',
+    'u6162-v1-e-does',
+    'u6162-v1-e-why',
+    'u6162-v1-e-so',
+    'u6162-v1-e-must',
+    'u6162-v1-e-temperature',
+    'u6162-v1-e-because'
+  ]
+});

@@ -132,3 +132,33 @@ unit.learning.WRITING=[
 ];
 core.unit129130=unit;if(typeof document!=='undefined'&&document.documentElement.dataset.unit===unit.id)core.learningContext=unit;
 })(globalThis);
+
+// 覆盖对过去动作和进行状态的推断，借证据区分已发生事件、命令和建议。
+(function (core) {
+  core.courseCatalog.limitRequiredQuestions(core.unit129130, {
+    grammar: [
+      'u129130-v1-g-polarity',
+      'u129130-v1-g-have',
+      'u129130-v1-g-participle',
+      'u129130-v1-g-ongoing',
+      'u129130-v1-g-now-then',
+      'u129130-v1-g-need-vs-guess',
+      'u129130-v1-g-evidence',
+      'u129130-v1-g-reply',
+      'u129130-v1-g-advice',
+      'u129130-v1-g-past-not-command'
+    ],
+    exam: [
+      'u129130-v1-e-speeds',
+      'u129130-v1-e-polarity',
+      'u129130-v1-e-pp',
+      'u129130-v1-e-ongoing',
+      'u129130-v1-e-now-then',
+      'u129130-v1-e-b',
+      'u129130-v1-e-advice-not',
+      'u129130-v1-e-had',
+      'u129130-v1-e-evidence',
+      'u129130-v1-e-cause'
+    ]
+  });
+})(globalThis.CanranCore);

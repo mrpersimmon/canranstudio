@@ -159,3 +159,30 @@ core.unit7778=unit;if(typeof document!=='undefined'&&document.documentElement.da
   unit.copy.questions[id]={...existing,title:existing.title||question.display?.title||question.prompt,material:[prior,'Lesson 77',...lines].filter(Boolean).join('\n')};
  }
 })(globalThis.CanranCore);
+
+globalThis.CanranCore.courseCatalog.limitRequiredQuestions(globalThis.CanranCore.unit7778, {
+  grammar: [
+    'u7778-v1-g-locate',
+    'u7778-v1-g-contractions',
+    'u7778-v1-g-full',
+    'u7778-v1-g-can',
+    'u7778-v1-g-does',
+    'u7778-v1-g-did',
+    'u7778-v1-g-yes-be',
+    'u7778-v1-g-no-be',
+    'u7778-v1-g-surprise',
+    'u7778-v1-g-independent-yes'
+  ],
+  exam: [
+    'u7778-v1-e-vocabulary',
+    'u7778-v1-e-appointment',
+    'u7778-v1-e-humour',
+    'u7778-v1-e-contracted',
+    'u7778-v1-e-did',
+    'u7778-v1-e-yes-be',
+    'u7778-v1-e-no-did',
+    'u7778-v1-e-invitation',
+    'u7778-v1-e-relative-clock',
+    'u7778-v1-e-reading'
+  ]
+});

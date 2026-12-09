@@ -139,3 +139,33 @@ unit.learning.WRITING=[
 ];
 core.unit143144=unit;if(typeof document!=='undefined'&&document.documentElement.dataset.unit===unit.id)core.learningContext=unit;
 })(globalThis);
+
+// 区分完成、进行、情态和将来被动，排除不及物动词，保留公告未说明与结尾反讽。
+(function (core) {
+  core.courseCatalog.limitRequiredQuestions(core.unit143144, {
+    grammar: [
+      'u143144-v1-g-perfect',
+      'u143144-v1-g-been',
+      'u143144-v1-g-already',
+      'u143144-v1-g-had',
+      'u143144-v1-g-being',
+      'u143144-v1-g-must',
+      'u143144-v1-g-ban',
+      'u143144-v1-g-future',
+      'u143144-v1-g-reported',
+      'u143144-v1-g-arrive'
+    ],
+    exam: [
+      'u143144-v1-e-hundreds',
+      'u143144-v1-e-perfect',
+      'u143144-v1-e-had',
+      'u143144-v1-e-being',
+      'u143144-v1-e-must',
+      'u143144-v1-e-ban',
+      'u143144-v1-e-future',
+      'u143144-v1-e-arrive',
+      'u143144-v1-e-unknown',
+      'u143144-v1-e-irony'
+    ]
+  });
+})(globalThis.CanranCore);

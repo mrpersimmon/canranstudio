@@ -134,3 +134,33 @@ unit.learning.WRITING=[
 ];
 core.unit131132=unit;if(typeof document!=='undefined'&&document.documentElement.dataset.unit===unit.id)core.learningContext=unit;
 })(globalThis);
+
+// 保留不确定性、允许、以往及当下的不同可能性，并以人物计划检查证据。
+(function (core) {
+  core.courseCatalog.limitRequiredQuestions(core.unit131132, {
+    grammar: [
+      'u131132-v1-g-uncertain',
+      'u131132-v1-g-form',
+      'u131132-v1-g-future',
+      'u131132-v1-g-not',
+      'u131132-v1-g-maybe',
+      'u131132-v1-g-ongoing',
+      'u131132-v1-g-past-state',
+      'u131132-v1-g-past-ongoing',
+      'u131132-v1-g-certainty',
+      'u131132-v1-g-permission'
+    ],
+    exam: [
+      'u131132-v1-e-plan',
+      'u131132-v1-e-not',
+      'u131132-v1-e-maybe',
+      'u131132-v1-e-past-state',
+      'u131132-v1-e-past-action',
+      'u131132-v1-e-past-ongoing',
+      'u131132-v1-e-past-not',
+      'u131132-v1-e-certainty',
+      'u131132-v1-e-reply',
+      'u131132-v1-e-ending'
+    ]
+  });
+})(globalThis.CanranCore);

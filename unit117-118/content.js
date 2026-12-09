@@ -153,3 +153,33 @@ unit.learning.WRITING=[
 ];
 core.unit117118=unit;if(typeof document!=='undefined'&&document.documentElement.dataset.unit===unit.id)core.learningContext=unit;
 })(globalThis);
+
+// 由进行时组成过渡到时间点、插入事件和并行动作，同时区分 both、all 与部分否定。
+(function (core) {
+  core.courseCatalog.limitRequiredQuestions(core.unit117118, {
+    grammar: [
+      'u117118-v1-g-be',
+      'u117118-v1-g-ing',
+      'u117118-v1-g-negative',
+      'u117118-v1-g-question',
+      'u117118-v1-g-point',
+      'u117118-v1-g-event',
+      'u117118-v1-g-parallel',
+      'u117118-v1-g-no-forced-stop',
+      'u117118-v1-g-both-all',
+      'u117118-v1-g-independent-be'
+    ],
+    exam: [
+      'u117118-v1-e-change',
+      'u117118-v1-e-question',
+      'u117118-v1-e-wh',
+      'u117118-v1-e-event',
+      'u117118-v1-e-when',
+      'u117118-v1-e-just-as',
+      'u117118-v1-e-both-all',
+      'u117118-v1-e-all-object',
+      'u117118-v1-e-partial',
+      'u117118-v1-e-ending'
+    ]
+  });
+})(globalThis.CanranCore);

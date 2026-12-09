@@ -4,11 +4,11 @@ const model=require('../../review-bench/state-model');
 const {loadCatalog,createReviewServer,instrumentSource}=require('../../scripts/review-bench');
 const root=path.resolve(__dirname,'../..');
 
-test('review catalog enumerates real Lessons1–6, all 106 questions, story lines and word groups',async()=>{
+test('review catalog enumerates real Lessons1–6, all 98 required questions, story lines and word groups',async()=>{
  const catalog=await loadCatalog(root);
  const samples=catalog.courses.slice(0,3);
  assert.deepEqual(samples.map(c=>c.id),['unit1-2','unit3-4','unit5-6']);
- assert.equal(samples.flatMap(c=>c.entries).filter(e=>e.kind==='question').length,106);
+ assert.equal(samples.flatMap(c=>c.entries).filter(e=>e.kind==='question').length,98);
  assert.deepEqual(samples.map(c=>c.entries.filter(e=>e.kind==='story-line').length),[7,12,20]);
  for(const c of samples){assert(c.entries.some(e=>e.kind==='record'));assert(c.entries.some(e=>e.kind==='reference'));assert.equal(new Set(c.entries.map(e=>e.id)).size,c.entries.length);assert.deepEqual(c.entries.find(e=>e.kind==='card').states,['card','pending']);assert.equal(model.normalize(catalog,{unit:c.id,page:'card',state:'tasks'}).state,'card');}
  assert(catalog.devices.some(d=>d.width===375&&d.height===667));assert(catalog.devices.some(d=>d.width===430&&d.height===932));assert(catalog.devices.some(d=>d.width===440&&d.height===956));

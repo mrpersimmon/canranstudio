@@ -153,3 +153,30 @@ core.unit8990=unit;if(typeof document!=='undefined'&&document.documentElement.da
   unit.copy.questions[id]={...existing,title:existing.title||question.display?.title||question.prompt,material:[prior,'Lesson 89',...lines].filter(Boolean).join('\n')};
  }
 })(globalThis.CanranCore);
+
+globalThis.CanranCore.courseCatalog.limitRequiredQuestions(globalThis.CanranCore.unit8990, {
+  grammar: [
+    'u8990-v1-g-duration',
+    'u8990-v1-g-start',
+    'u8990-v1-g-ago',
+    'u8990-v1-g-clause',
+    'u8990-v1-g-how-long',
+    'u8990-v1-g-subject',
+    'u8990-v1-g-evidence',
+    'u8990-v1-g-read',
+    'u8990-v1-g-past-negative',
+    'u8990-v1-g-independent-dialogue'
+  ],
+  exam: [
+    'u8990-v1-e-story',
+    'u8990-v1-e-reason',
+    'u8990-v1-e-permission',
+    'u8990-v1-e-timeline',
+    'u8990-v1-e-clause',
+    'u8990-v1-e-how-long',
+    'u8990-v1-e-evidence',
+    'u8990-v1-e-forms',
+    'u8990-v1-e-when',
+    'u8990-v1-e-whole'
+  ]
+});

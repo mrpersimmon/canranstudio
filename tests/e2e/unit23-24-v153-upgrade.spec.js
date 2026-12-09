@@ -6,7 +6,7 @@ const old=require('../support/unit2324-before-v153'),fresh=require('../support/u
 test.use({actionTimeout:7000,...(process.env.UNIT2324_BROWSER==='webkit'?{browserName:'webkit'}:{})});
 for(const selected of [false,true])test(`45题版综合${selected?'仅选未提交':'空白'}更新后，完整新轮仍可获星`,async({page})=>{
  test.setTimeout(120000);const upgrade=await legacy(page);await page.goto('/unit23-24/#learn/exam');const room=page.locator('.stage-exam');if(selected)await old.select(room,old.ANSWERS.exam[0]);
- await page.reload();await upgrade();await page.reload();await expect(room.locator('.progress-copy')).toHaveText('第 1 / 15 题');await expect(page.locator('#starCount')).toHaveText('0');await expect(room.getByRole('button',{name:'检查答案',exact:true}))[selected?'toBeEnabled':'toBeDisabled']();await fresh.activity(page,'exam');await expect(page.locator('#starCount')).toHaveText('1');
+ await page.reload();await upgrade();await page.reload();await expect(room.locator('.progress-copy')).toHaveText('第 1 / 10 题');await expect(page.locator('#starCount')).toHaveText('0');await expect(room.getByRole('button',{name:'检查答案',exact:true}))[selected?'toBeEnabled':'toBeDisabled']();await fresh.activity(page,'exam');await expect(page.locator('#starCount')).toHaveText('1');
 });
 test('45题版双空草稿、综合错答、词卡阅读与两种单图分页保留',async({page})=>{
  test.setTimeout(120000);const upgrade=await legacy(page);await page.goto('/unit23-24/#learn/grammar');const grammar=page.locator('.stage-grammar');

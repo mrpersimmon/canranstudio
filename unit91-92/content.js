@@ -149,3 +149,30 @@ core.unit9192=unit;if(typeof document!=='undefined'&&document.documentElement.da
   unit.copy.questions[id]={...existing,title:existing.title||question.display?.title||question.prompt,material:[prior,'Lesson 91',...lines].filter(Boolean).join('\n')};
  }
 })(globalThis.CanranCore);
+
+globalThis.CanranCore.courseCatalog.limitRequiredQuestions(globalThis.CanranCore.unit9192, {
+  grammar: [
+    'u9192-v1-g-base',
+    'u9192-v1-g-state',
+    'u9192-v1-g-negative',
+    'u9192-v1-g-question',
+    'u9192-v1-g-when',
+    'u9192-v1-g-plan',
+    'u9192-v1-g-prediction',
+    'u9192-v1-g-exist',
+    'u9192-v1-g-independent-plan',
+    'u9192-v1-g-independent-rewrite'
+  ],
+  exam: [
+    'u9192-v1-e-story',
+    'u9192-v1-e-speaker',
+    'u9192-v1-e-base',
+    'u9192-v1-e-question',
+    'u9192-v1-e-when',
+    'u9192-v1-e-going',
+    'u9192-v1-e-about',
+    'u9192-v1-e-there',
+    'u9192-v1-e-help',
+    'u9192-v1-e-whole'
+  ]
+});

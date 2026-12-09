@@ -147,3 +147,30 @@ core.unit6970=unit;if(typeof document!=='undefined'&&document.documentElement.da
   unit.copy.questions[id]={...existing,title:existing.title||question.display?.title||question.prompt,material:[prior,'Lesson 69',...lines].filter(Boolean).join('\n')};
  }
 })(globalThis.CanranCore);
+
+globalThis.CanranCore.courseCatalog.limitRequiredQuestions(globalThis.CanranCore.unit6970, {
+  grammar: [
+    'u6970-v1-g-clock',
+    'u6970-v1-g-meals',
+    'u6970-v1-g-day',
+    'u6970-v1-g-morning',
+    'u6970-v1-g-season',
+    'u6970-v1-g-ordinal',
+    'u6970-v1-g-date-bank',
+    'u6970-v1-g-zero',
+    'u6970-v1-g-festival',
+    'u6970-v1-g-schedule'
+  ],
+  exam: [
+    'u6970-v1-e-hundreds',
+    'u6970-v1-e-year',
+    'u6970-v1-e-numbers',
+    'u6970-v1-e-photo',
+    'u6970-v1-e-day',
+    'u6970-v1-e-morning',
+    'u6970-v1-e-reading',
+    'u6970-v1-e-zero',
+    'u6970-v1-e-holiday',
+    'u6970-v1-e-integrate'
+  ]
+});

@@ -72,7 +72,7 @@
   signatures.text = JSON.stringify([unit.version, content.DIALOGUE]);
   const saved = practice.activity('unitCompleted');
   const completed = saved && typeof saved === 'object' && !Array.isArray(saved) ? { ...saved } : {};
-  const passed = id => practice.sameContentSignature(completed[id], signatures[id]);
+  const passed = id => practice.completedActivity(id, completed[id], signatures[id]);
   let awardState = { stars: 0, zones: {}, firstFullStarAt: null };
   function updateProgress() {
     for (const stage of stages) {

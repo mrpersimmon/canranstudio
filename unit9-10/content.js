@@ -432,3 +432,28 @@ core.unit910=unit;if(globalThis.document?.documentElement.dataset.unit===unit.id
   unit.copy.questions[id]={...existing,title:existing.title||question.display?.title||question.prompt,material:[prior,'Lesson 9',...lines].filter(Boolean).join('\n')};
  }
 })(globalThis.CanranCore);
+
+// Keep the published question set available for resuming and syncing older rounds.
+globalThis.CanranCore.courseCatalog.limitRequiredQuestions(globalThis.CanranCore.unit910, {
+  listen: [
+    'u910-v1-vocab-woman', 'u910-v1-vocab-fat',
+    'u910-v1-vocab-thin', 'u910-v1-vocab-tall',
+    'u910-v1-vocab-short', 'u910-v1-vocab-dirty',
+    'u910-v1-vocab-clean', 'u910-v1-vocab-hot',
+    'u910-v1-vocab-cold', 'u910-v1-vocab-busy'
+  ],
+  grammar: [
+    'u910-five-g-how-be', 'u910-five-g-how-what',
+    'u910-five-g-formal', 'u910-five-g-appearance',
+    'u910-five-g-before-noun', 'u910-five-g-after-be',
+    'u910-five-g-order', 'u910-v1-describe-it',
+    'u910-five-g-well-fine', 'u910-v1-exam-evidence'
+  ],
+  exam: [
+    'u910-v1-exam-read', 'u910-five-e-evidence',
+    'u910-five-e-how', 'u910-final-v2-return-greeting',
+    'u910-final-v2-warm-goodbye', 'u910-final-v2-look-at-person',
+    'u910-five-e-formal', 'u910-five-e-order',
+    'u910-five-e-adjective', 'u910-five-e-alternatives'
+  ]
+});

@@ -7,7 +7,7 @@ const flow=require('../support/unit34-v154'),voiced=require('../fixtures/unit3-4
 test.use({timezoneId:'Asia/Shanghai',browserName:process.env.UNIT34_REVIEW_BROWSER||'chromium',reducedMotion:'reduce',actionTimeout:10000});
 for(const version of ['classroom25','voiced27'])test(`${version}真实旧页证书原文、姓名、精确日期、PNG与打印保留`,async({page,browserName},info)=>{
  test.setTimeout(180000);await page.clock.setFixedTime(new Date('2026-10-05T01:18:37.000Z'));const restore=await flow.installPrevious(page,version==='classroom25'?'unit3-4-before-awards':'unit3-4-voiced-before');
- if(version==='classroom25')await flow.complete(page,'',true);else await voiced.completeUnit34(page);
+ if(version==='classroom25')await flow.complete(page,'','classroom');else await voiced.completeUnit34(page);
  await page.getByRole('textbox',{name:'证书上的名字',exact:true}).fill('小伞');await page.getByRole('button',{name:'领取单元证书',exact:true}).click();
  const before=await flow.book(page),copy=await page.locator('.certificate-paper').innerText(),date=await page.locator('#certificateDate').innerText();
  const original=info.outputPath('before.png');let dl=page.waitForEvent('download');await page.getByRole('button',{name:'保存图片',exact:true}).click();await(await dl).saveAs(original);await page.keyboard.press('Escape');

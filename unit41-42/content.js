@@ -183,3 +183,21 @@ for(const id of ['roles','grammar','exam']){
 }
 core.unit4142=unit;if(globalThis.document?.documentElement.dataset.unit===unit.id)core.learningContext=unit;
 })(globalThis.CanranCore);
+
+// Keep the published question set available for resuming and syncing older rounds.
+globalThis.CanranCore.courseCatalog.limitRequiredQuestions(globalThis.CanranCore.unit4142, {
+  grammar: [
+    'u4142-v1-g-is', 'u4142-v1-g-bottles',
+    'u4142-v1-g-measures', 'u4142-v1-g-loaves',
+    'u4142-v1-g-fraction', 'u4142-v1-g-some-a',
+    'u4142-v1-g-ask-any-v153', 'u4142-v1-g-one-some',
+    'u4142-v1-g-independent', 'u4142-v153-g-expectation'
+  ],
+  exam: [
+    'u4142-v1-e-words', 'u4142-v1-e-reading',
+    'u4142-v1-e-weights-v153', 'u4142-v1-e-measures',
+    'u4142-v1-e-plural-v2', 'u4142-v1-e-negative-v2',
+    'u4142-v1-e-position', 'u4142-v1-e-evidence-v2',
+    'u4142-v153-e-plural-replies', 'u4142-v153-e-some-question'
+  ]
+});

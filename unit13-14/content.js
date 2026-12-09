@@ -333,3 +333,28 @@ const previous={listen:['listen'],roles:['roles'],grammar:['colours','exam'],app
 unit.taskPredecessors=Object.fromEntries(Object.entries(previous).map(([id,priorIds])=>[id,priorIds.flatMap(prior=>[{key:'unit1314-'+prior+'-practice/'+(old.taskSessions?.[prior]||(old.taskPredecessors?.[prior]?'v3':old.activityPredecessors?.[prior]?'v2':'v'+old.version)),questions:old.questions[prior]},...(old.taskPredecessors?.[prior]||[])])]));
 core.unit1314=unit;if(globalThis.document?.documentElement.dataset.unit===unit.id)core.learningContext=unit;
 })(globalThis.CanranCore);
+
+// Keep the published question set available for resuming and syncing older rounds.
+globalThis.CanranCore.courseCatalog.limitRequiredQuestions(globalThis.CanranCore.unit1314, {
+  listen: [
+    'u1314-v1-vocab-colour', 'u1314-v1-vocab-green',
+    'u1314-v1-vocab-come', 'u1314-v1-vocab-upstairs',
+    'u1314-v1-vocab-smart', 'u1314-v1-vocab-hat',
+    'u1314-v1-vocab-same', 'u1314-v1-vocab-case',
+    'u1314-tasks-v4-colours', 'u1314-v1-vocab-red'
+  ],
+  grammar: [
+    'u1314-five-g-single-be', 'u1314-five-g-plural-be',
+    'u1314-v1-read-two', 'u1314-five-g-same',
+    'u1314-tasks-v4-exam-too', 'u1314-five-g-base',
+    'u1314-five-g-negative', 'u1314-five-g-and',
+    'u1314-five-g-intention', 'u1314-five-g-owner'
+  ],
+  exam: [
+    'u1314-v1-exam-same', 'u1314-five-e-too',
+    'u1314-v1-ask-direct', 'u1314-v1-two-colours',
+    'u1314-v1-family-merge', 'u1314-v1-praise-hat',
+    'u1314-five-e-be', 'u1314-five-e-negative',
+    'u1314-five-e-purpose', 'u1314-five-e-reference'
+  ]
+});

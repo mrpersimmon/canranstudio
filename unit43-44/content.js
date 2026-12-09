@@ -154,3 +154,21 @@ unit.questions.exam.push(q('e-who','撤去示范，根据能力差异回答Who�
 unit.taskSessions={};unit.taskPredecessors={};for(const id of ['roles','grammar','exam']){unit.taskSessions[id]='v153';unit.taskPredecessors[id]=[{key:'unit4344-'+id+'-practice/v1',questions:old.questions[id]}];}
 core.unit4344=unit;if(globalThis.document?.documentElement.dataset.unit===unit.id)core.learningContext=unit;
 })(globalThis.CanranCore);
+
+// Keep the published question set available for resuming and syncing older rounds.
+globalThis.CanranCore.courseCatalog.limitRequiredQuestions(globalThis.CanranCore.unit4344, {
+  grammar: [
+    'u4344-v1-g-ability', 'u4344-v1-g-person',
+    'u4344-v1-g-verb', 'u4344-v1-g-negative',
+    'u4344-v1-g-question', 'u4344-v1-g-reply-v153',
+    'u4344-v1-g-some', 'u4344-v1-g-there',
+    'u4344-v1-g-there-reply-v153', 'u4344-v1-g-independent-v153'
+  ],
+  exam: [
+    'u4344-v1-e-kettle', 'u4344-v1-e-words',
+    'u4344-v1-e-place', 'u4344-v1-e-inference',
+    'u4344-v1-e-can', 'u4344-v1-e-question',
+    'u4344-v1-e-some-any', 'u4344-v1-e-plurals',
+    'u4344-v1-e-evidence', 'u4344-v153-e-who'
+  ]
+});

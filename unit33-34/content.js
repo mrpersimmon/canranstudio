@@ -157,3 +157,14 @@ core.unit3334=unit;if(globalThis.document?.documentElement.dataset.unit===unit.i
   unit.copy.questions[id]={...existing,title:existing.title||question.display?.title||question.prompt,material:[prior,'Lesson 33',...lines].filter(Boolean).join('\n')};
  }
 })(globalThis.CanranCore);
+
+// Keep the published question set available for resuming and syncing older rounds.
+globalThis.CanranCore.courseCatalog.limitRequiredQuestions(globalThis.CanranCore.unit3334, {
+  exam: [
+    'u3334-v1-final-weather', 'u3334-v1-final-them',
+    'u3334-v1-final-under-on', 'u3334-v1-final-over',
+    'u3334-v1-final-be', 'u3334-v1-final-actions',
+    'u3334-v1-final-jumping', 'u3334-five-e-across',
+    'u3334-five-e-feature', 'u3334-five-e-tool'
+  ]
+});

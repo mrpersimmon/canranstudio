@@ -22,13 +22,13 @@ test('E3在未答页保留三种读物的原句，独立整合位置',async({pag
  await expect(room.locator('.grammar-model')).toHaveCount(0);await expect(room.getByRole('button',{name:'检查答案',exact:true})).toBeDisabled();await page.reload();await expect(room.locator('.practice-context')).toBeVisible();expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
  await select(room,'television · stereo · table');await room.getByRole('button',{name:'检查答案',exact:true}).click();await expect(room.locator('.fb')).toHaveText(await incorrectFeedback(room));
 });
-test('G2和G11短示范记录实际支持，G10与G12保留撤支持练习',async({page},info)=>{
+test('复数存在句与有无问句记录示范，复数回指题独立作答',async({page},info)=>{
  test.setTimeout(120000);await activity(page,'grammar',{inspect:async(room,index,state)=>{
   if(state!=='before')return;
-  if([1,10].includes(index)){await room.screenshot({path:info.outputPath('grammar-'+(index+1)+'-model.png')});await expect(room.getByRole('region',{name:'短示范',exact:true})).toBeVisible();}
-  if([9,11].includes(index))await expect(room.locator('.grammar-model')).toHaveCount(0);
+  if([1,8].includes(index)){await room.screenshot({path:info.outputPath('grammar-'+(index+1)+'-model.png')});await expect(room.getByRole('region',{name:'短示范',exact:true})).toBeVisible();}
+  if(index===9)await expect(room.locator('.grammar-model')).toHaveCount(0);
  }});
  const records=await page.evaluate(()=>JSON.parse(localStorage.getItem('canran:unit27-28:learning:v1')).records);
  for(const id of ['u2728-v1-plural-existence','u2728-v1-ask-existence'])expect(records[id].revealed).toBe(true);
- for(const id of ['u2728-v1-irregular','u2728-v1-they-reference'])expect(Boolean(records[id].revealed)).toBe(false);
+ expect(Boolean(records['u2728-v1-they-reference'].revealed)).toBe(false);
 });

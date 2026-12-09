@@ -134,3 +134,30 @@ if(typeof document!=='undefined'&&document.documentElement.dataset.unit==='unit4
   unit.copy.questions[id]={...existing,title:existing.title||question.display?.title||question.prompt,material:[prior,'Lesson 49',...lines].filter(Boolean).join('\n')};
  }
 })(globalThis.CanranCore);
+
+globalThis.CanranCore.courseCatalog.limitRequiredQuestions(globalThis.CanranCore.unit4950, {
+  grammar: [
+    'u4950-v2-g-purpose',
+    'u4950-v2-g-or',
+    'u4950-v2-g-build',
+    'u4950-v2-g-which',
+    'u4950-v2-g-contrast',
+    'u4950-v2-g-both',
+    'u4950-v2-g-either',
+    'u4950-v2-g-neither',
+    'u4950-v2-g-independent',
+    'u4950-v2-g-transfer'
+  ],
+  exam: [
+    'u4950-v2-e-words',
+    'u4950-v2-e-story',
+    'u4950-v2-e-answer',
+    'u4950-v2-e-build',
+    'u4950-v2-e-either',
+    'u4950-v2-e-many',
+    'u4950-v2-e-third',
+    'u4950-v2-e-also',
+    'u4950-v2-e-shopping',
+    'u4950-v2-e-order'
+  ]
+});

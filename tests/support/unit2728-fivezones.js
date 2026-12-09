@@ -5,12 +5,13 @@ const {select:commonSelect}=require('./units1-30-tasks');
 const {ANSWERS:OLD,DIALOGUE}=require('./unit27-28-flow');
 // Independent manuscript: reviewed source pages and target map, never runtime answers.
 const SPEAKERS=Array.from({length:13},(_,i)=>String(i+1).padStart(2,'0'));
-const ANSWERS={
+const PUBLISHED_ANSWERS={
  listen:OLD.listen,roles:OLD.roles,
  grammar:['some',OLD.observe[0],{fills:['is','some']},{fills:['any','any']},'可以，表达预期有一些牛奶。',{pairs:[['near the table','靠近桌子'],['on the table','在桌子表面上'],['in the box','在盒子里面']]},'几乎要哭了。',{fills:['There','They']},{fills:['men','housewives']},OLD.observe[1],...OLD.be],
  apply:[...OLD.trans,{fills:['are','aren’t']},'They’re on the television.'],
  exam:[...OLD.exam,{fills:['is','some']},'合适，可以带着肯定预期核实。','甲说靠近桌子；乙说几乎要哭了。',{fills:['There','They']},'Yes, there are.',{fills:['men','housewives']}]
 };
+const ANSWERS = require('./required-answers').requiredAnswers('unit27-28', PUBLISHED_ANSWERS);
 
 async function select(room,answer){await commonSelect(room,answer);}
 async function story(page,base=''){
@@ -36,4 +37,4 @@ async function activity(page,id,{base='',inspect,keepAward=false,expectPerfect=t
  }
  return room;
 }
-module.exports={ANSWERS,DIALOGUE,SPEAKERS,select,story,activity};
+module.exports={PUBLISHED_ANSWERS,ANSWERS,DIALOGUE,SPEAKERS,select,story,activity};

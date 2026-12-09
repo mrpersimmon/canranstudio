@@ -124,3 +124,30 @@ core.unit6768=unit;if(typeof document!=='undefined'&&document.documentElement.da
   unit.copy.questions[id]={...existing,title:existing.title||question.display?.title||question.prompt,material:[prior,'Lesson 67',...lines].filter(Boolean).join('\n')};
  }
 })(globalThis.CanranCore);
+
+globalThis.CanranCore.courseCatalog.limitRequiredQuestions(globalThis.CanranCore.unit6768, {
+  grammar: [
+    'u6768-v1-g-past',
+    'u6768-v1-g-i-we',
+    'u6768-v1-g-you',
+    'u6768-v1-g-now',
+    'u6768-v1-g-negative',
+    'u6768-v1-g-question',
+    'u6768-v1-g-short-no',
+    'u6768-v1-g-where',
+    'u6768-v1-g-independent',
+    'u6768-v1-g-repair'
+  ],
+  exam: [
+    'u6768-v1-e-places',
+    'u6768-v1-e-jimmy',
+    'u6768-v1-e-three',
+    'u6768-v1-e-past',
+    'u6768-v1-e-number',
+    'u6768-v1-e-negative',
+    'u6768-v1-e-yes',
+    'u6768-v1-e-where',
+    'u6768-v1-e-clock-past',
+    'u6768-v1-e-diary'
+  ]
+});

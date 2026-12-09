@@ -159,3 +159,33 @@ unit.learning.WRITING=[
 ];
 core.unit123124=unit;if(typeof document!=='undefined'&&document.documentElement.dataset.unit===unit.id)core.learningContext=unit;
 })(globalThis);
+
+// 从定语从句缩减到介词和观察视角，复核 What、How 感叹句覆盖不同名词类型。
+(function (core) {
+  core.courseCatalog.limitRequiredQuestions(core.unit123124, {
+    grammar: [
+      'u123124-v1-g-object',
+      'u123124-v1-g-subject',
+      'u123124-v1-g-reduce-one',
+      'u123124-v1-g-place',
+      'u123124-v1-g-front',
+      'u123124-v1-g-perspective',
+      'u123124-v1-g-article',
+      'u123124-v1-g-how-adjective',
+      'u123124-v1-g-what-how',
+      'u123124-v1-g-transfer-reduce'
+    ],
+    exam: [
+      'u123124-v1-e-identity',
+      'u123124-v1-e-object',
+      'u123124-v1-e-reduce',
+      'u123124-v1-e-time',
+      'u123124-v1-e-front',
+      'u123124-v1-e-finite',
+      'u123124-v1-e-plural',
+      'u123124-v1-e-mass',
+      'u123124-v1-e-how-adverb',
+      'u123124-v1-e-reason'
+    ]
+  });
+})(globalThis.CanranCore);

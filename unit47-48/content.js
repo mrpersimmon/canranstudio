@@ -123,3 +123,21 @@ if(root.document?.documentElement.dataset.unit===unit.id)core.learningContext=un
   unit.copy.questions[id]={...existing,title:existing.title||question.display?.title||question.prompt,material:[prior,'Lesson 47',...lines].filter(Boolean).join('\n')};
  }
 })(globalThis.CanranCore);
+
+// Keep the published question set available for resuming and syncing older rounds.
+globalThis.CanranCore.courseCatalog.limitRequiredQuestions(globalThis.CanranCore.unit4748, {
+  grammar: [
+    'u4748-v1-g-meaning', 'u4748-v1-g-time',
+    'u4748-v1-g-be', 'u4748-v1-g-be-negative',
+    'u4748-v1-g-be-question', 'u4748-v1-g-base',
+    'u4748-v1-g-third', 'u4748-v1-g-doesnt',
+    'u4748-v1-g-replies', 'u4748-v1-g-transfer'
+  ],
+  exam: [
+    'u4748-v1-e-words', 'u4748-v1-e-intent',
+    'u4748-v1-e-reference', 'u4748-v1-e-amount',
+    'u4748-v1-e-habit', 'u4748-v1-e-be-question',
+    'u4748-v1-e-negative', 'u4748-v1-e-does',
+    'u4748-v1-e-replies', 'u4748-v1-e-polite'
+  ]
+});

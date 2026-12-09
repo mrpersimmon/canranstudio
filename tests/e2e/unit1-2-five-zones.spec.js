@@ -5,11 +5,11 @@ const flow = require('../support/thirteen-types-flow');
 const previous = require('../support/unit12-six-zones-predecessor');
 test.use({ actionTimeout: 5000, reducedMotion: 'reduce' });
 
-test('五个答题环节按 5／5／12／5／10 呈现，旧找物入口转到词汇环节', async ({ page }) => {
+test('五个答题环节按 5／5／10／5／10 呈现，旧找物入口转到词汇环节', async ({ page }) => {
   await flow.story(page, '1-2');
   await expect(page.locator('.practice-runner')).toHaveCount(5);
   await expect(page.getByRole('heading', { name: '找对物品', exact: true })).toHaveCount(0);
-  for (const [id, count] of [['listen', 5], ['roles', 5], ['trans', 12], ['manners', 5], ['exam', 10]]) {
+  for (const [id, count] of [['listen', 5], ['roles', 5], ['trans', 10], ['manners', 5], ['exam', 10]]) {
     await page.goto('/unit1-2/#learn/' + id);
     await expect(page.locator('.stage-' + id + ' .progress-copy')).toHaveText(`第 1 / ${count} 题`);
   }
@@ -70,7 +70,7 @@ test('六区旧记录迁入：未改题保留，改写题未答，历史结果�
   await expect(page.locator('#starCount')).toHaveText('0');
   await expect(page.locator('#certificateName')).toHaveText('登录后显示姓名');
   await expect(page.locator('#certificateDate')).toBeHidden();
-  for (const [id, progress] of [['roles', '第 5 / 5 题'], ['trans', '第 9 / 12 题']]) {
+  for (const [id, progress] of [['roles', '第 5 / 5 题'], ['trans', '第 7 / 10 题']]) {
     await page.goto('/unit1-2/#learn/' + id); const room = page.locator('.stage-' + id);
     await expect(room.locator('.progress-copy')).toHaveText(progress);
     await expect(room.getByRole('button', { name: '检查答案', exact: true })).toBeDisabled();
@@ -136,7 +136,7 @@ test('迁入题各归其位，故事用原文手提包，工坊以问答配对�
     }
   } });
   await flow.activity(page, '1-2', 'trans', { capture: async (room, index, state) => {
-    if (index === 8 && state === 'blank') {
+    if (index === 6 && state === 'blank') {
       await expect(room.getByRole('group', { name: '问句', exact: true })).toBeVisible();
       await expect(room.getByRole('group', { name: '肯定回答', exact: true })).toBeVisible();
     }

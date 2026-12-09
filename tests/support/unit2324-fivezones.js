@@ -4,12 +4,13 @@ const {expect}=require('@playwright/test');
 const {select:commonSelect}=require('./units1-30-tasks');
 const {ANSWERS:OLD,DIALOGUE,SPEAKERS}=require('./unit23-24-flow');
 // Independent manuscript: reviewed source pages and target map, never runtime answers.
-const ANSWERS={
+const PUBLISHED_ANSWERS={
 listen:OLD.listen,roles:OLD.roles,
 grammar:['on',{fills:['on']},['The','ones','on','the shelf.'],{fills:['some','some']},{fills:['one','ones']},{fills:['books','are']},{fills:['him','them']},...OLD.be],
 apply:[...OLD.observe,...OLD.trans,['不，','不是那些。','架子上的那些。']],
 exam:[...OLD.exam.slice(0,5),{fills:['on']},...OLD.exam.slice(6),{fills:['boxes','are']},{fills:['one','ones']},'请给我们一些水。','继续确认架子上的哪一组。','还不能，要继续询问。']
 };
+const ANSWERS = require('./required-answers').requiredAnswers('unit23-24', PUBLISHED_ANSWERS);
 
 async function select(room,answer){await commonSelect(room,answer);}
 async function story(page,base=''){
@@ -35,4 +36,4 @@ async function activity(page,id,{base='',inspect,keepAward=false,expectPerfect=t
  }
  return room;
 }
-module.exports={ANSWERS,DIALOGUE,SPEAKERS,select,story,activity};
+module.exports={PUBLISHED_ANSWERS,ANSWERS,DIALOGUE,SPEAKERS,select,story,activity};

@@ -149,3 +149,30 @@ if(root.document?.documentElement?.dataset.unit===unit.id)core.learningContext=u
   unit.copy.questions[id]={...existing,title:existing.title||question.display?.title||question.prompt,material:[prior,'Lesson 57',...lines].filter(Boolean).join('\n')};
  }
 })(globalThis.CanranCore);
+
+globalThis.CanranCore.courseCatalog.limitRequiredQuestions(globalThis.CanranCore.unit5758, {
+  grammar: [
+    'u5758-v1-g-meaning',
+    'u5758-v1-g-be',
+    'u5758-v1-g-contrast',
+    'u5758-v1-g-negative',
+    'u5758-v1-g-two-questions',
+    'u5758-v1-g-stable',
+    'u5758-v1-g-like',
+    'u5758-v1-g-independent-contrast',
+    'u5758-v1-g-independent-context',
+    'u5758-v1-g-independent-temporary'
+  ],
+  exam: [
+    'u5758-v1-e-clock',
+    'u5758-v1-e-morning',
+    'u5758-v1-e-order',
+    'u5758-v1-e-be',
+    'u5758-v1-e-negative',
+    'u5758-v1-e-two-questions',
+    'u5758-v1-e-temporary',
+    'u5758-v1-e-want',
+    'u5758-v1-e-ing',
+    'u5758-v1-e-transfer'
+  ]
+});

@@ -1,13 +1,13 @@
 'use strict';
 const {courseButton,courseReference,courseToolbar,expectRecordExample,expectResultIcons,expectRoundCounts,expectVocabulary,incorrectFeedback,openCourseReference,openLearningRecord}=require('../support/course-controls');
 const {test,expect}=require('@playwright/test');
-const {ANSWERS,select,story,activity}=require('../support/unit9192');
+const {publishedIndex,ANSWERS,select,story,activity}=require('../support/unit9192');
 test.use({actionTimeout:7000,...(process.env.UNIT91_BROWSER==='webkit'?{browserName:'webkit'}:{})});
-test('66题完整通关：五区、三卡、独立题与零英语录音',async({page},info)=>{
+test('44题完整通关：五区、三卡、独立题与零英语录音',async({page},info)=>{
  test.setTimeout(240000);const errors=[],voices=[];page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(/\/audio\/|\/tts(?:\/|\?)/.test(r.url()))voices.push(r.url());});
  await story(page);await expect(page.locator('.bubble-row')).toHaveCount(14);let stars=0;
  for(const id of Object.keys(ANSWERS)){
-  const room=await activity(page,id,{inspect:async(room,i,phase)=>{
+  const room=await activity(page,id,{inspect:async(room,currentIndex,phase)=>{const i=publishedIndex(id,currentIndex);
    if(phase==='before'&&(id==='exam'||id==='grammar'&&i>=14))await expect(room.getByRole('region',{name:'短示范'})).toHaveCount(0);
    if(phase==='before'&&id==='grammar'&&i===16)await expect(room.locator('.practice-context')).toContainText('She is going to pack her bags tomorrow.');
    if(phase==='before'&&id==='apply')await expect(room.locator('.future-application')).toHaveAttribute('data-recorded','false');
@@ -17,7 +17,7 @@ test('66题完整通关：五区、三卡、独立题与零英语录音',async({
   await expectResultIcons(room);
   await room.screenshot({path:info.outputPath(id+'-complete.png')});
  }
- await openLearningRecord(page);await expectRecordExample(page,'will后接动词原形',true);await expectRecordExample(page,'独立表达将来状态',false);await page.getByRole('button',{name:'关闭',exact:true}).click();
+ await openLearningRecord(page);await expectRecordExample(page,'will后接动词原形',true);await expectRecordExample(page,'独立区分完成与打算',false);await page.getByRole('button',{name:'关闭',exact:true}).click();
  await page.reload();await page.goto('/unit91-92/#learn/certificate');await expect(page.locator('.stage-certificate .story-award-paper')).toHaveAttribute('data-stars','5');expect(errors).toEqual([]);expect(voices).toEqual([]);
 });
 test('30张音标词卡、完整时间表、16动作与书写A4／B8',async({page},info)=>{
@@ -31,18 +31,19 @@ test('30张音标词卡、完整时间表、16动作与书写A4／B8',async({pag
 test('错两次、刷新、撤销、线索与重练：错误不会被洗掉',async({page})=>{
  test.setTimeout(180000);await page.goto('/unit91-92/#learn/grammar');const room=page.locator('.stage-grammar'),check=room.getByRole('button',{name:'检查答案',exact:true});
  for(let k=0;k<2;k++){if(k===0)await select(room,{fills:['telephones']});await check.click();await expect(room.locator('.fb')).toHaveText(await incorrectFeedback(room));await expect(room.locator('.grammar-rule')).toBeHidden();await expect(room.locator('.is-correct')).toHaveCount(0);await page.reload();await room.getByRole('button',{name:'再试一次',exact:true}).click();}
- for(const[i,a]of ANSWERS.grammar.entries()){
+ for(const[currentIndex,a]of ANSWERS.grammar.entries()){
+  const i=publishedIndex('grammar',currentIndex);
   if(i===1){await select(room,{fills:['be']});await expect(check).toBeDisabled();await page.reload();await expect(check).toBeDisabled();await room.getByRole('group',{name:'第1处填空',exact:true}).getByRole('button',{name:'be',exact:true}).click();}
   if(i===4){
-   await expect(room.locator('.progress-copy')).toHaveText(`第 ${i+1} / ${ANSWERS.grammar.length} 题`);
+   await expect(room.locator('.progress-copy')).toHaveText(`第 ${currentIndex+1} / ${ANSWERS.grammar.length} 题`);
    await expect(room.locator('.grammar-intro .practice-progress')).toBeFocused();
    await room.getByRole('group',{name:'待选词块'}).getByRole('button',{name:'Will',exact:true}).press('Enter');
    await expect(room.getByRole('group',{name:'已选词块',exact:true}).getByRole('button',{name:'撤回 Will',exact:true})).toBeVisible();
    await page.reload();await room.getByRole('button',{name:'撤回 Will',exact:true}).click();await expect(check).toBeDisabled();}
   if(i===6){await room.getByRole('button',{name:'给点线索',exact:true}).click();await page.reload();await expect(room.locator('.practice-hint')).toBeVisible();}
-  await select(room,a);await check.click();await expect(room.locator('.fb')).toHaveText('答对了！');await courseButton(room, i===17?"finishPractice":'下一题').click();
+  await select(room,a);await check.click();await expect(room.locator('.fb')).toHaveText('答对了！');await courseButton(room, currentIndex===ANSWERS.grammar.length-1?"finishPractice":'下一题').click();
  }
- await expectRoundCounts(room.locator('.completion-number'), ['18','18','2']);await expect(page.locator('#starCount')).toHaveText('1');await page.reload();await expectRoundCounts(room.locator('.completion-number'), ['18','18','2']);await room.getByRole('button',{name:'再练一轮',exact:true}).click();await activity(page,'grammar');await expect(page.locator('#starCount')).toHaveText('1');
+ await expectRoundCounts(room.locator('.completion-number'), ['10','10','2']);await expect(page.locator('#starCount')).toHaveText('1');await page.reload();await expectRoundCounts(room.locator('.completion-number'), ['10','10','2']);await room.getByRole('button',{name:'再练一轮',exact:true}).click();await activity(page,'grammar');await expect(page.locator('#starCount')).toHaveText('1');
 });
 test('应用第二题错两次：未检查不登记、刷新保持、结算7／8／2',async({page})=>{
  test.setTimeout(120000);await page.goto('/unit91-92/#learn/apply');const room=page.locator('.stage-apply'),check=room.getByRole('button',{name:'检查答案',exact:true}),world=room.locator('.future-application');
@@ -63,7 +64,7 @@ test('打印练习纸保留12题且可见，结束打印恢复学习页面',asyn
 for(const width of [320,390,768,1280])test(`${width}宽／短屏：所有题型、材料、三卡、字体与按钮`,async({page},info)=>{
  test.setTimeout(240000);await page.setViewportSize({width,height:width===320?568:width===390?500:900});
  for(const id of ['grammar','apply','exam']){
-  const room=await activity(page,id,{inspect:async(room,i,phase)=>{if(phase!=='before')return;expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);for(const btn of await room.locator('button:visible').all())expect((await btn.boundingBox()).height).toBeGreaterThanOrEqual(43);if((id==='grammar'&&[1,8,10,11,14].includes(i))||(id==='apply'&&[0,1,6].includes(i)))await room.screenshot({path:info.outputPath(`${id}-${i+1}.png`)});}});
+  const room=await activity(page,id,{inspect:async(room,currentIndex,phase)=>{const i=publishedIndex(id,currentIndex);if(phase!=='before')return;expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);for(const btn of await room.locator('button:visible').all())expect((await btn.boundingBox()).height).toBeGreaterThanOrEqual(43);if((id==='grammar'&&[1,8,10,11,14].includes(i))||(id==='apply'&&[0,1,6].includes(i)))await room.screenshot({path:info.outputPath(`${id}-${i+1}.png`)});}});
   await room.locator('.completion-stats').scrollIntoViewIfNeeded();await expect(room.locator('.completion-card')).toHaveAttribute('data-result-motion','finished');await room.screenshot({path:info.outputPath(id+'-completed.png')});const ys=await room.locator('.completion-stat').evaluateAll(els=>els.map(e=>e.getBoundingClientRect().y));expect(Math.max(...ys)-Math.min(...ys)).toBeLessThan(2);
   for(const btn of await room.getByRole('group',{name:'完成后的操作'}).getByRole('button').all())await btn.scrollIntoViewIfNeeded();expect(await room.locator('.completion-stat,.practice-finish-actions button').evaluateAll(els=>els.every(e=>{const b=e.getBoundingClientRect();return b.top>=0&&b.bottom<=innerHeight;}))).toBe(true);
  }

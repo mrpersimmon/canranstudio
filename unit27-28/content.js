@@ -285,3 +285,21 @@ for(const area of ['roles','exam']){
  unit.questions[area]=old.questions[area].map(q=>materials[q.id]?{...q,id:q.id+'-v153',display:{title:q.prompt,material:materials[q.id]},decision:'未答页直接提供所需原句；独立辨别参照物或整合位置，不用记忆上一页代替阅读依据。旧题及作答独立保留。'}:q);
 }
 })(globalThis.CanranCore);
+
+// Keep the published question set available for resuming and syncing older rounds.
+globalThis.CanranCore.courseCatalog.limitRequiredQuestions(globalThis.CanranCore.unit2728, {
+  grammar: [
+    'u2728-five-g-some', 'u2728-v1-plural-existence',
+    'u2728-five-g-mass', 'u2728-five-g-any',
+    'u2728-five-g-expected', 'u2728-five-g-near',
+    'u2728-five-g-there-they', 'u2728-five-g-plurals',
+    'u2728-v1-ask-existence', 'u2728-v1-they-reference'
+  ],
+  exam: [
+    'u2728-v1-exam-picture', 'u2728-v1-exam-boundary',
+    'u2728-v1-final-v2-room-v153', 'u2728-v1-final-v2-plural',
+    'u2728-five-e-any', 'u2728-v1-final-v2-where',
+    'u2728-five-e-mass', 'u2728-five-e-expected',
+    'u2728-five-e-there-they', 'u2728-five-e-plurals'
+  ]
+});

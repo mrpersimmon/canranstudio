@@ -4,7 +4,7 @@ const {expect}=require('@playwright/test');
 const {select:commonSelect}=require('./units1-30-tasks');
 const {ANSWERS:OLD,DIALOGUE,SPEAKERS}=require('./unit17-18-flow');
 // Independent manuscript: reviewed source pages and target map, never runtime answers.
-const ANSWERS={
+const PUBLISHED_ANSWERS={
 listen:OLD.listen,
 roles:[...OLD.roles,'Jackson评价Michael和Jeremy'],
 grammar:[
@@ -20,6 +20,7 @@ exam:[...OLD.exam,
  {fills:['are','are']},{fills:['person','people']},{fills:['are']},{fills:['is','is']},{fills:['is','are']},
  'These clothes are new.','水域',['Who','are','those','women?']
 ]};
+const ANSWERS = require('./required-answers').requiredAnswers('unit17-18', PUBLISHED_ANSWERS);
 
 async function select(room,answer){await commonSelect(room,answer);}
 async function story(page,base=''){
@@ -45,4 +46,4 @@ async function activity(page,id,{base='',inspect,keepAward=false,expectPerfect=t
  }
  return room;
 }
-module.exports={ANSWERS,DIALOGUE,SPEAKERS,select,story,activity};
+module.exports={PUBLISHED_ANSWERS,ANSWERS,DIALOGUE,SPEAKERS,select,story,activity};

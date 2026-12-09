@@ -145,3 +145,30 @@ core.unit7576=unit;if(typeof document!=='undefined'&&document.documentElement.da
   unit.copy.questions[id]={...existing,title:existing.title||question.display?.title||question.prompt,material:[prior,'Lesson 75',...lines].filter(Boolean).join('\n')};
  }
 })(globalThis.CanranCore);
+
+globalThis.CanranCore.courseCatalog.limitRequiredQuestions(globalThis.CanranCore.unit7576, {
+  grammar: [
+    'u7576-v1-g-locate',
+    'u7576-v1-g-last',
+    'u7576-v1-g-ago-order',
+    'u7576-v1-g-duration',
+    'u7576-v1-g-clock',
+    'u7576-v1-g-before-year',
+    'u7576-v1-g-completed-week',
+    'u7576-v1-g-when-question',
+    'u7576-v1-g-independent-time',
+    'u7576-v1-g-independent-when'
+  ],
+  exam: [
+    'u7576-v1-e-wear',
+    'u7576-v1-e-timeline',
+    'u7576-v1-e-boundary',
+    'u7576-v1-e-evening',
+    'u7576-v1-e-ago',
+    'u7576-v1-e-hours',
+    'u7576-v1-e-future-week',
+    'u7576-v1-e-when',
+    'u7576-v1-e-record',
+    'u7576-v1-e-summary'
+  ]
+});

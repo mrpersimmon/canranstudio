@@ -12,21 +12,24 @@ const scenarios=[
 ];
 for(const scenario of scenarios)test(`长词块连续出现时仍完整可选，分列不重排词块或学习记录：${scenario.name}`,async({page,browser},info)=>{
  test.setTimeout(150000);await adminLogin(page,base);const a=await createStudent(page,'合法词块排列-'+scenario.name,'小禾',[/Lesson 5–6 /]),s=await studentLogin(browser,a,base,scenario.options),p=s.page;
+ const targetId='u56-final-v2-correction';
+ const targetIndex=require('../support/unit56-answers').CURRENT.exam.findIndex(q=>q.id===targetId);
+ expect(targetIndex).toBeGreaterThan(0);
  const order=['a French student.','a Swedish student.',"She's","isn't",'She'];
  try{
   await p.goto(base+'unit5-6/#learn/exam');await courseReadyForAssertions(p);
   await flow.activity(p,'exam',{base:base.slice(0,-1),navigate:false,capture:async(room,index,phase)=>{
-   if(index===8&&phase==='correct'){
+   if(index===targetIndex-1&&phase==='correct'){
     // Control only the next legal Fisher-Yates shuffle. No answer, grade,
     // question or persisted progress is injected into the exercise.
-    await p.evaluate(wanted=>{
-     const tokens=CanranCore.learningContext.questions.exam[9].tokens,values=tokens.map((_,i)=>i),target=wanted.map(t=>tokens.indexOf(t));
+    await p.evaluate(({wanted,id})=>{
+     const tokens=CanranCore.learningContext.questions.exam.find(q=>q.id===id).tokens,values=tokens.map((_,i)=>i),target=wanted.map(t=>tokens.indexOf(t));
      if(target.some(i=>i<0))throw Error('The expected teaching tokens changed');
      const draws=[];for(let i=values.length-1;i>0;i--){const j=values.indexOf(target[i]);draws.push((j+.5)/(i+1));[values[i],values[j]]=[values[j],values[i]];}
      const original=Math.random;let n=0;Math.random=()=>{const value=draws[n++];if(n===draws.length)Math.random=original;return value;};
-    },order);
+    },{wanted:order,id:targetId});
    }
-   if(index!==9||phase!=='blank')return;
+   if(index!==targetIndex||phase!=='blank')return;
    const bank=room.locator('.wordbank');await expect(bank.locator('button')).toHaveCount(5);
    expect(await bank.locator('button').evaluateAll(items=>items.map(b=>b.getAttribute('aria-label')))).toEqual(order);
    for(const viewport of scenario.sizes){

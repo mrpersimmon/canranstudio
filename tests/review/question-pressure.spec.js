@@ -1,7 +1,8 @@
 'use strict';
 const {test,expect}=require('@playwright/test');
-for(const [unit,id]of [['unit37-38','u3738-v1-final-bookcase'],['unit59-60','u5960-v1-a-they'],['unit127-128','u127128-v1-a-reply']])test(id+' 320px pressure keeps controls and materials reachable',async({page})=>{
+for(const [unit,id]of [['unit25-26','u2526-types-v1-c08'],['unit59-60','u5960-v1-a-they'],['unit127-128','u127128-v1-a-reply']])test(id+' 320px pressure keeps controls and materials reachable',async({page})=>{
  await page.goto('/?'+new URLSearchParams({unit,page:'q:'+id,state:'review',device:'small-phone'}));await expect(page.locator('#loading')).toBeHidden({timeout:45000});
+ await expect(page.locator('#entries [aria-current="page"]')).toHaveAttribute('data-page','q:'+id);
  const frame=page.frames().find(f=>f.parentFrame()===page.mainFrame());
  await frame.page().locator('#device').selectOption({label:'320 小屏压力 · 320×568'});
  await frame.waitForFunction(()=>innerWidth===320&&innerHeight===568);

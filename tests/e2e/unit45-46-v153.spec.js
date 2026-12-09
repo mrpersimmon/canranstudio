@@ -4,7 +4,7 @@ const {test,expect}=require('@playwright/test');
 const {activity,story,ANSWERS}=require('../support/unit4546-v153');
 const {select}=require('../support/units1-30-tasks');
 test.use({actionTimeout:7000,...(process.env.UNIT4546_BROWSER==='webkit'?{browserName:'webkit'}:{})});
-test('54题完整流程、三卡五区五星及无配音',async({page},info)=>{
+test('37题完整流程、三卡五区五星及无配音',async({page},info)=>{
  test.setTimeout(120000);const errors=[],voices=[];page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(/\/audio\/|\/tts(?:\/|\?)/.test(r.url()))voices.push(r.url());});
  await story(page);await expect(page.locator('.bubble-row')).toHaveCount(14);await expect(page.locator('#starCount')).toHaveText('0');
  let count=0;
@@ -59,19 +59,19 @@ test('语法反复错答、部分填空、撤回、提示与刷新；订正后�
   if(i===1){await room.getByRole('group',{name:'第1处填空',exact:true}).getByRole('button',{name:'can’t',exact:true}).click();await expect(check).toBeDisabled();await page.reload();await expect(check).toBeDisabled();await room.getByRole('group',{name:'第1处填空',exact:true}).getByRole('button',{name:'can’t',exact:true}).click();}
    if(i===2){
     // The scene retains the shared grammar progress row as its focus target.
-    await expect(room.locator('.progress-copy')).toHaveText('第 3 / 16 题');
+    await expect(room.locator('.progress-copy')).toHaveText('第 3 / 10 题');
     await expect(room.locator('.grammar-intro .practice-progress')).toBeFocused();
     const undo=room.getByRole('group',{name:'已选词块',exact:true}).getByRole('button',{name:'撤回 Can',exact:true});
     await room.getByRole('group',{name:'待选词块'}).getByRole('button',{name:'Can',exact:true}).press('Enter');await expect(undo).toBeVisible();
     await page.reload();await expect(room.getByRole('group',{name:'已选词块'})).toContainText('Can');await expect(undo).toBeVisible();await undo.click();await expect(undo).toHaveCount(0);await expect(check).toBeDisabled();
    }
-  if(i===8){await room.getByRole('button',{name:'给点线索',exact:true}).click();await page.reload();await expect(room.locator('.practice-hint')).toBeVisible();}
-  if(i===15)await expect(room.getByRole('region',{name:'短示范'})).toHaveCount(0);
+  if(i===7){await room.getByRole('button',{name:'给点线索',exact:true}).click();await page.reload();await expect(room.locator('.practice-hint')).toBeVisible();}
+  if(i===9)await expect(room.getByRole('region',{name:'短示范'})).toHaveCount(0);
   // Static-page DOM swaps load images asynchronously; broken assets still fail this bounded wait.
   await expect.poll(()=>room.locator('img').evaluateAll(imgs=>imgs.every(i=>i.complete&&i.naturalWidth>0))).toBe(true);
-  await select(room,answer);await check.click();await expect(room.locator('.fb')).toHaveText('答对了！');await courseButton(room, i===15?"finishPractice":'下一题').click();
+  await select(room,answer);await check.click();await expect(room.locator('.fb')).toHaveText('答对了！');await courseButton(room, i===ANSWERS.grammar.length-1?"finishPractice":'下一题').click();
  }
- await expectRoundCounts(room.locator('.completion-number'), ['16','16','2']);await expect(page.locator('#starCount')).toHaveText('1');await page.reload();await expectRoundCounts(room.locator('.completion-number'), ['16','16','2']);
+ await expectRoundCounts(room.locator('.completion-number'), ['10','10','2']);await expect(page.locator('#starCount')).toHaveText('1');await page.reload();await expectRoundCounts(room.locator('.completion-number'), ['10','10','2']);
  await room.getByRole('button',{name:'再练一轮',exact:true}).click();await activity(page,'grammar');await expect(page.locator('#starCount')).toHaveText('1');
 });
 
@@ -124,7 +124,7 @@ for(const width of [320,390,768,1280])test(`${width}宽及短屏：场景、题�
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
     await expect.poll(()=>surface.locator('img').evaluateAll(imgs=>imgs.every(img=>img.complete&&img.naturalWidth>0))).toBe(true);
     for(const button of await surface.locator('button:visible').all()){const box=await button.boundingBox();expect(box.height).toBeGreaterThanOrEqual(43);}
-    if((id==='grammar'&&[0,1,4,7,11].includes(i))||(id==='apply'&&[1,3,4].includes(i))||(id==='exam'&&[9,14].includes(i)))await surface.screenshot({path:info.outputPath(`${id}-${i+1}.png`)});
+    if((id==='grammar'&&[0,1,4].includes(i))||(id==='apply'&&[1,3,4].includes(i))||(id==='exam'&&[].includes(i)))await surface.screenshot({path:info.outputPath(`${id}-${i+1}.png`)});
    }
   }});
   await room.locator('.completion-stats').scrollIntoViewIfNeeded();await expect(room.locator('.completion-card')).toHaveAttribute('data-result-motion','finished');

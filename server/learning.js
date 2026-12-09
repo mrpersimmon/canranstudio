@@ -2,6 +2,7 @@
 // Read models for student learning progress. Observations never restore drafts or award stars.
 const crypto = require('node:crypto');
 const progress = require('./progress');
+const {retainedQuestionIndices} = require('../core/award-rules');
 const statuses = Object.freeze(['not-started','in-progress','completed']);
 const sorts = Object.freeze(['stars-asc','stars-desc']);
 function selectedStatuses(value='') {
@@ -21,8 +22,11 @@ function activities(unit, course) {
     const subjects = course === 'unit49-50' && key === 'subjects';
     const questions = subjects ? unit.learning.SUBJECTS.questions : unit.questions[key] || [];
     const content = subjects ? unit.learning.SUBJECTS : key === 'text' ? unit.learning.DIALOGUE : questions;
+    const previous = unit.priorRequiredQuestions?.[key];
     return { id:key, title:stage.activities.find(a=>a[0]===key)?.[1] || key, stage:stage.title,
       questions, revision:digest([unit.version ?? null, content]), contentSignature:canonical([unit.version ?? null, questions]),
+      ...(previous ? {prior:{questions:previous,revision:digest([unit.version ?? null,previous]),
+        contentSignature:canonical([unit.version ?? null,previous])}} : {}),
       subjects, dialogue:key === 'text' };
   });
 }
@@ -55,7 +59,9 @@ function validSelection(q, selection) {
 }
 function submissions(payload, unit, course, known={}) {
   if (!object(payload) || payload.version!==1 || !Array.isArray(payload.groups)) return [];
-  const specs=activities(unit,course), results=[];
+  // Preserve the revision the original student actually answered. A later
+  // projection in courseSummary counts only retained IDs toward today's total.
+  const specs=activities(unit,course).flatMap(spec=>spec.prior?[spec,{...spec,...spec.prior}]:[spec]), results=[];
   for (const group of payload.groups) {
     if (!object(group) || !id(group.runId) || !Array.isArray(group.states) || group.states.length>1000) continue;
     const spec=specs.find(a=>a.subjects ? group.subjectVersion===unit.learning.SUBJECTS.version : group.signature===a.questions.map(q=>q.id).join('|') && a.questions.length && (()=>{try{return canonical(JSON.parse(group.contentSignature))===a.contentSignature;}catch{return false;}})());
@@ -79,7 +85,10 @@ function courseSummary({unit,course,value={},observations=[],meta={},award=null}
   const reward=progress.summary(normalized,unit,course,award);
   const specs=activities(unit,course);
   const parts=specs.map(spec=>{
-    const records=observations.filter(row=>row.activity===spec.id && row.revision===spec.revision);
+    const retained=spec.prior && new Set(retainedQuestionIndices(spec.questions,spec.prior.questions)
+      .filter(index=>index>=0).map(index=>spec.prior.questions[index].id));
+    const records=observations.filter(row=>row.activity===spec.id && (row.revision===spec.revision ||
+      (spec.prior && row.revision===spec.prior.revision && retained.has(row.question))));
     const answered=new Set(records.map(row=>row.question)), correct=new Set(records.filter(row=>row.correct).map(row=>row.question));
     const done=Boolean(completed[spec.id]);
     return {id:spec.id,title:spec.title,stage:spec.stage,completed:done,questionTotal:spec.questions.length,

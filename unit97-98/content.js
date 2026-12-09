@@ -158,3 +158,33 @@ core.unit9798=unit;if(typeof document!=='undefined'&&document.documentElement.da
   unit.copy.questions[id]={...existing,title:existing.title||question.display?.title||question.prompt,material:[prior,'Lesson 97',...lines].filter(Boolean).join('\n')};
  }
 })(globalThis.CanranCore);
+
+// 区分共同与分别所有、双重所有格和物主代词，最后用线索不足的箱子核对归属。
+(function (core) {
+  core.courseCatalog.limitRequiredQuestions(core.unit9798, {
+    grammar: [
+      'u9798-v1-g-single',
+      'u9798-v1-g-boss',
+      'u9798-v1-g-shared',
+      'u9798-v1-g-duration',
+      'u9798-v1-g-of-part',
+      'u9798-v1-g-my-mine',
+      'u9798-v1-g-belong',
+      'u9798-v1-g-independent-plural',
+      'u9798-v1-g-independent-double',
+      'u9798-v1-g-independent-perspective'
+    ],
+    exam: [
+      'u9798-v1-e-ending',
+      'u9798-v1-e-single',
+      'u9798-v1-e-boss',
+      'u9798-v1-e-separate',
+      'u9798-v1-e-omission',
+      'u9798-v1-e-photo',
+      'u9798-v1-e-double-pronoun',
+      'u9798-v1-e-belong',
+      'u9798-v1-e-whose',
+      'u9798-v1-e-unknown'
+    ]
+  });
+})(globalThis.CanranCore);

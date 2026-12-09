@@ -312,3 +312,21 @@ unit.questions.exam=old.questions.exam.map(q=>q.id==='u2324-tasks-v4-exam-our-us
 unit.taskSessions={...old.taskSessions,roles:'v153',exam:'v153'};
 unit.taskPredecessors={...old.taskPredecessors};for(const id of ['roles','exam'])unit.taskPredecessors[id]=[{key:'unit2324-'+id+'-practice/five-zones-v1',questions:old.questions[id]},...(old.taskPredecessors[id]||[])];
 })(globalThis.CanranCore);
+
+// Keep the published question set available for resuming and syncing older rounds.
+globalThis.CanranCore.courseCatalog.limitRequiredQuestions(globalThis.CanranCore.unit2324, {
+  listen: [
+    'u2324-v1-vocab-on', 'u2324-v1-vocab-shelf',
+    'u2324-v1-vocab-desk', 'u2324-v1-vocab-table',
+    'u2324-tasks-v4-objects', 'u2324-v1-vocab-cupboard',
+    'u2324-v1-vocab-television', 'u2324-v1-vocab-floor',
+    'u2324-v1-vocab-dressing table', 'u2324-v1-vocab-some'
+  ],
+  exam: [
+    'u2324-v1-exam-request', 'u2324-v1-exam-changed',
+    'u2324-v1-final-v2-ones', 'u2324-v1-final-v2-perspective',
+    'u2324-five-e-blackboard', 'u2324-v1-final-v2-recipient',
+    'u2324-v1-final-v2-build', 'u2324-tasks-v4-exam-which-number',
+    'u2324-five-e-water', 'u2324-five-e-clarify'
+  ]
+});

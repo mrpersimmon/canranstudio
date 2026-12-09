@@ -142,3 +142,33 @@ unit.learning.WRITING=[
 ];
 core.unit127128=unit;if(typeof document!=='undefined'&&document.documentElement.dataset.unit===unit.id)core.learningContext=unit;
 })(globalThis);
+
+// 区分义务、能力与推断，涵盖状态、动作和正在进行的肯否推断以及证据限度。
+(function (core) {
+  core.courseCatalog.limitRequiredQuestions(core.unit127128, {
+    grammar: [
+      'u127128-v1-g-polarity',
+      'u127128-v1-g-be',
+      'u127128-v1-g-verb',
+      'u127128-v1-g-cant-verb',
+      'u127128-v1-g-ongoing',
+      'u127128-v1-g-two-uses',
+      'u127128-v1-g-ability',
+      'u127128-v1-g-reply',
+      'u127128-v1-g-limits',
+      'u127128-v1-g-evidence'
+    ],
+    exam: [
+      'u127128-v1-e-story',
+      'u127128-v1-e-polarity',
+      'u127128-v1-e-progress',
+      'u127128-v1-e-negative-meaning',
+      'u127128-v1-e-ability',
+      'u127128-v1-e-a-obligation',
+      'u127128-v1-e-a-deduction',
+      'u127128-v1-e-lower',
+      'u127128-v1-e-evidence',
+      'u127128-v1-e-stance'
+    ]
+  });
+})(globalThis.CanranCore);

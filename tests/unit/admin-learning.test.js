@@ -3,6 +3,7 @@ const {test}=require('node:test'),assert=require('node:assert/strict'),fs=requir
 const {openStore}=require('../../server/store'),progress=require('../../server/progress'),learning=require('../../server/learning');
 const observer=require('../../server/public/learning-observer');
 const {UNITS}=require('../../server/catalog');
+const {questionState}=require('../../review-bench/state-model');
 const root=path.resolve(__dirname,'../..');
 const currentDefinitions=Object.fromEntries(UNITS.map(id=>[id,progress.definition(root,id)]));
 // All published courses now use independent five-star ledgers. Keep the real
@@ -19,6 +20,13 @@ function book(course='unit39-40',ids=['observe'],runId='round-1',source=definiti
 }
 function completeBook(course='unit39-40',source=definitions){
  const unit=source[course],parts=learning.activities(unit,course),value=book(course,parts.filter(a=>a.questions.length&&!a.subjects).map(a=>a.id),'round-1',source);
+ // Shortened rounds restore the same signed session and input controls the browser wrote.
+ for(const zone of Object.keys(unit.priorRequiredQuestions||{})){
+  const group=value.groups[zone];
+  group.states=unit.questions[zone].map(q=>questionState(q,group.runId,'correct'));
+  value.groups[course.replace('-','')+'-'+zone+'-practice/'+(unit.taskSessions?.[zone] || 'v1')]=group;
+  delete value.groups[zone];
+ }
  value.activity.unitDialogue={done:true,viewed:unit.learning.DIALOGUE.map(()=>true)};
  value.activity.unitCompleted.text=course==='unit49-50'&&!unit.reward?'v1:'+unit.learning.DIALOGUE.map(line=>line.text).join('|'):JSON.stringify([unit.version,unit.learning.DIALOGUE]);
  if(parts.some(a=>a.subjects)){

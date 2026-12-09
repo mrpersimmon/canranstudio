@@ -24,7 +24,7 @@ test('已发布纪念卡升级语法版：旧五星日期保留，旧问句入�
   await page.goto('/unit1-2/#learn/workshop');
   await expect(page).toHaveURL(/#learn\/trans$/);
   const grammar = page.locator('.stage-trans');
-  await expect(grammar.locator('.progress-copy')).toHaveText('第 1 / 12 题');
+  await expect(grammar.locator('.progress-copy')).toHaveText('第 1 / 10 题');
   await expect(grammar.getByRole('button', { name: '检查答案', exact: true })).toBeDisabled();
   await page.goto('/unit1-2/#learn/listen');
   const words = page.locator('.stage-listen');
