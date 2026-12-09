@@ -8,9 +8,7 @@ const { execFileSync } = require('node:child_process');
 // APT tries lower priorities first, and falls back when fetching a file fails:
 // https://manpages.debian.org/bookworm/apt/apt-transport-mirror.1.en.html
 // Our cancelled jobs received Azure packages at about 50 kB/s without a fetch
-// error. Prefer the existing HTTPS archives; keep Azure as a fallback. This
-// edits no source suites, components, signature settings, dependencies or test
-// time budgets. Actual hosted-runner download speed still needs a CI result.
+// error. For this mirror table, change only its priorities and retain Azure.
 const priorities = new Map([
   ['https://archive.ubuntu.com/ubuntu/', 1],
   ['https://security.ubuntu.com/ubuntu/', 2],
@@ -18,13 +16,19 @@ const priorities = new Map([
 ]);
 
 function prepare({ aptDirectory = '/etc/apt', env = process.env, platform = process.platform,
-  readFile = fs.readFileSync, writeFile = writeHostedFile, log = console.log } = {}) {
+  readFile = fs.readFileSync, writeFile = writeHostedFile, aptUpdateUris = () =>
+    execFileSync('apt-get', ['--print-uris', 'update'], { encoding:'utf8' }), log = console.log } = {}) {
   function unchanged(reason) {
     log('[apt mirrors] not applied: ' + reason + '; normal dependency installation remains enabled.');
     return { changed: false, reason };
   }
   if (env.GITHUB_ACTIONS !== 'true' || env.RUNNER_OS !== 'Linux' || platform !== 'linux') {
     return unchanged('not a GitHub Actions Linux runner');
+  }
+  if (env.RUNNER_ENVIRONMENT === 'github-hosted' && env.RUNNER_ARCH === 'X64' &&
+      restoreResoluteSources({aptDirectory, readFile, writeFile, aptUpdateUris})) {
+    log('[apt mirrors] restored official signed Ubuntu 26.04 main and universe indexes alongside Microsoft packages.');
+    return { changed: true };
   }
   const sourcesFile = path.join(aptDirectory, 'sources.list.d/ubuntu.sources');
   const mirrorsFile = path.join(aptDirectory, 'apt-mirrors.txt');
@@ -59,6 +63,37 @@ function prepare({ aptDirectory = '/etc/apt', env = process.env, platform = proc
   if (readFile(mirrorsFile, 'utf8') !== next) throw new Error('Ubuntu mirror priority write could not be verified');
   log('[apt mirrors] applied: archive HTTPS first, security HTTPS second, Azure retained as fallback.');
   return { changed: true };
+}
+
+// Some hosted 26.04 images offer only Microsoft's feed. Let APT resolve all
+// enabled .list, deb822 and mirror+file sources before considering an addition.
+function restoreResoluteSources({aptDirectory, readFile, writeFile, aptUpdateUris}) {
+  const release = readFile('/etc/os-release', 'utf8');
+  if (!/^ID=(?:ubuntu|"ubuntu")$/m.test(release) || !/^VERSION_ID=(?:26\.04|"26\.04")$/m.test(release) ||
+      !/^VERSION_CODENAME=(?:resolute|"resolute")$/m.test(release)) return false;
+  const targets = aptUpdateUris().trim().split(/\r?\n/);
+  const microsoft = "'https://packages.microsoft.com/ubuntu/26.04/prod/dists/resolute/";
+  if (!targets.every(line => line.startsWith(microsoft)) ||
+      !targets.some(line => line.startsWith(microsoft + "InRelease' "))) return false;
+  const file = path.join(aptDirectory, 'sources.list.d/canran-ubuntu.sources');
+  if (fs.lstatSync(file, {throwIfNoEntry:false})) return false;
+  const keyring = '/usr/share/keyrings/ubuntu-archive-keyring.gpg';
+  if (!readFile(keyring).length) throw new Error('Ubuntu archive keyring is empty');
+  const stanza = (host, suites) => [
+    'Types: deb', 'URIs: https://' + host + '/ubuntu', 'Suites: ' + suites,
+    'Components: main universe', 'Architectures: amd64', 'Signed-By: ' + keyring, ''
+  ].join('\n');
+  const contents = stanza('archive.ubuntu.com', 'resolute resolute-updates') + '\n' +
+    stanza('security.ubuntu.com', 'resolute-security');
+  writeFile(file, contents);
+  if (readFile(file, 'utf8') !== contents) throw new Error('Ubuntu source addition could not be verified');
+  const active = aptUpdateUris();
+  for (const [host,suite] of [['archive.ubuntu.com','resolute'], ['archive.ubuntu.com','resolute-updates'],
+    ['security.ubuntu.com','resolute-security']]) {
+    if (!active.includes("'https://" + host + '/ubuntu/dists/' + suite + "/InRelease' "))
+      throw new Error('APT did not activate the signed source for ' + suite);
+  }
+  return true;
 }
 
 function writeHostedFile(file, contents) {
