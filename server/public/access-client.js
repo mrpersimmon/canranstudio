@@ -160,7 +160,7 @@ function mergeRemote(local,remote){
       typeof draft.contentSignature!=='string' || draft.runId===saved.runId ||
       !Number.isInteger(draft.index) || draft.index<0 || draft.index>=draft.signature.split('|').length)continue;
   if(draft.contentSignature===saved.contentSignature && draft.signature===saved.signature)groups[id]=draft;
-  else if(saved.priorRequiredSignature===draft.signature){
+  else if(access.progress.priorRequiredSignatures?.[id]===draft.signature || saved.priorRequiredSignature===draft.signature){
    // The question definitions have not loaded yet. Preserve the candidate
    // alongside the server proof, then let the runner verify the whole old
    // signature and answer ownership before resuming the local round.

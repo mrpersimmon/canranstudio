@@ -30,6 +30,9 @@ for (const [course,zone,oldSize] of affected) {
     const round=makeRound(unit,zone,old,'old-round'), fresh=makeRound(unit,zone,now,'new-round');
     Object.assign(round.states[old.indexOf(removed)], {attempts:2,firstCorrect:false});
     const key=course.replace('-','')+'-'+zone+'-practice/'+(unit.taskSessions?.[zone] || 'v1');
+    const freshBook={groups:{[key]:fresh},records:{},activity:{unitCompleted:{[zone]:JSON.stringify([unit.version,now])}}};
+    assert.deepEqual(normalize(freshBook,unit,course,true).groups[key],fresh,
+      'a round started in the current version must survive sync and reload unchanged');
     const book={groups:{[key]:round},records:Object.fromEntries(round.states.map(s=>[s.questionId,s])),
       activity:{unitCompleted:{[zone]:JSON.stringify([unit.version,old])},unitAwardClaims:{[zone]:round}}};
     assert.ok(validClaim(unit,zone,round));

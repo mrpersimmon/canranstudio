@@ -171,12 +171,13 @@ function normalizeShortened(result, value, unit, zone, proof, currentSignature) 
     (result.activity.priorRequiredCompletions ||= {})[zone] = archive;
   }
   const states = longRound ? indices.map(index => group.states[index]) : group.states;
-  const priorCorrectedCount = longRound ?
-    group.states.filter(state => !currentIds.includes(state.questionId) && !state.firstCorrect).length :
-    group.priorCorrectedCount || 0;
   result.groups[key] = {...group, signature:currentIds.join('|'), index:current.length, states,
-    contentSignature:JSON.stringify([unit.version ?? null,current], (field,v) => field === 'hint' ? undefined : v),
-    priorRequiredSignature:previousSignature, priorCorrectedCount};
+    contentSignature:JSON.stringify([unit.version ?? null,current], (field,v) => field === 'hint' ? undefined : v)};
+  if (longRound) {
+    result.groups[key].priorRequiredSignature = previousSignature;
+    result.groups[key].priorCorrectedCount = group.states.filter(state =>
+      !currentIds.includes(state.questionId) && !state.firstCorrect).length;
+  }
   for (const q of hasArchive ? previous : current) {
     if (record(value.records?.[q.id])) result.records[q.id] = value.records[q.id];
   }

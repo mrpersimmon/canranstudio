@@ -8,7 +8,7 @@ const {questionState} = require('../../review-bench/state-model');
 const base = process.env.AWARD_TEST_BASE || '/lesson/';
 const course = 'unit1-2', zone = 'trans', key = 'unit12-trans-practice/five-zones-v1';
 
-test('另一轮已在服务器完成，本机长轮的有效草稿优先续做，修改过的旧题组不会覆盖服务器成绩',async({page,browser})=>{
+for (const version of ['原版','精简版']) test(version+'另一轮已在服务器完成，本机长轮的有效草稿优先续做，修改过的旧题组不会覆盖服务器成绩',async({page,browser})=>{
   test.setTimeout(75000);
   await adminLogin(page,base);
   const student=await createStudent(page,'题量升级','还包同学',[/^Lesson 1–2 /]);
@@ -20,20 +20,23 @@ test('另一轮已在服务器完成，本机长轮的有效草稿优先续做�
     const origin=new URL(p.url()).origin,headers={Origin:origin};
     const enter=() => p.request.post(base+'api/courses/'+course+'/enter',{headers,data:{}}).then(r=>r.json());
     const access=await enter(), runId='already-completed-elsewhere';
-    const states=old.map(q=>questionState(q,runId,'correct'));
-    const saved={draftVersion:2,runId,index:old.length,signature:old.map(q=>q.id).join('|'),
-      contentSignature,states,roundPolicy:u.reward.edition+':completed-round-v1'};
+    const peer=version==='原版'?old:u.questions[zone], states=peer.map(q=>questionState(q,runId,'correct'));
+    const saved={draftVersion:2,runId,index:peer.length,signature:peer.map(q=>q.id).join('|'),
+      contentSignature:JSON.stringify([u.version,peer],(k,v)=>k==='hint'?undefined:v),states,roundPolicy:u.reward.edition+':completed-round-v1'};
     const response=await p.request.post(base+'api/progress',{headers,data:{
       studentId:access.student.id,course,grant:access.grant,generation:access.progress.generation,epoch:access.systemUpgrade?.epoch,
-      value:{groups:{[key]:saved},records:{},activity:{unitCompleted:{[zone]:JSON.stringify([u.version,old])},
+      value:{groups:{[key]:saved},records:{},activity:{unitCompleted:{[zone]:JSON.stringify([u.version,peer])},
         unitAwardClaims:{[zone]:{edition:u.reward.edition,...saved}}}}
     }});
     expect(response.ok()).toBe(true);
     const canonical=await enter();
     expect(canonical.progress.value.groups[key].index).toBe(10);
-    expect(canonical.progress.value.groups[key].priorRequiredSignature).toBe(saved.signature);
+    expect(canonical.progress.priorRequiredSignatures[key]).toBe(old.map(q=>q.id).join('|'));
+    if(version==='原版')expect(canonical.progress.value.groups[key].priorRequiredSignature).toBe(saved.signature);
+    else expect(canonical.progress.value.groups[key]).toEqual(saved);
     const partialId='unfinished-on-this-device';
-    const half={...saved,runId:partialId,index:2,states:old.slice(0,2).map(q=>questionState(q,partialId,'correct'))};
+    const half={...saved,runId:partialId,index:2,signature:old.map(q=>q.id).join('|'),contentSignature,
+      states:old.slice(0,2).map(q=>questionState(q,partialId,'correct'))};
     half.states.push({...questionState(old[2],partialId,'before'),tokens:[old[2].tokens.indexOf('Is')]});
     const loadDraft=async(draft)=>{
       await p.evaluate(({key,draft})=>{
