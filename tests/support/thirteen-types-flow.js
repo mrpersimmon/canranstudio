@@ -40,9 +40,9 @@ async function story(page,pair,base=''){
  const end=legacyFirst?room.locator('.stage-ctrl').getByRole('button',{name:/^(读完了|完成课文)$/}):courseButton(room,'finishStory');
  await end.click();
 }
-async function activity(page,pair,id,{base='',capture,keepAward=false,navigate=true}={}){
+async function activity(page,pair,id,{base='',capture,keepAward=false,navigate=true,answers=ANSWERS[pair][id]}={}){
  await require('./reward-dialog').handleRewardDialog(page,keepAward);
- if(navigate)await page.goto(`${base}/unit${pair}/#learn/${id}`);const room=page.locator('.stage-'+id),items=ANSWERS[pair][id];
+ if(navigate)await page.goto(`${base}/unit${pair}/#learn/${id}`);const room=page.locator('.stage-'+id),items=answers;
  await expect(page.locator('html')).not.toHaveAttribute('data-course-preparing','',{timeout:30000});await expect(room).toBeVisible();
  const first=await restoredPracticeIndex(room,room.locator('.practice-finish:visible'));
  if(first===null)return;
