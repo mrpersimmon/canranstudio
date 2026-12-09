@@ -38,13 +38,15 @@ for(const pair of Object.keys(CASES).filter(x=>CASES[x].changes.length&&!['23-24
    await expect(current.locator('#certificateDate')).toBeHidden();
    const flow=pair==='1-2'?require('../support/thirteen-types-flow'):{story,activity};
    const ids=pair==='1-2'?Object.keys(flow.ANSWERS[pair]):[...new Set(Object.keys(CASES[pair].old).map(id=>currentGroup(pair,id)))];
+   // This destination is the frozen pre-cap task revision on all three devices.
+   const practice=id=>flow.activity(current,pair,id,pair==='1-2'&&id==='trans'?{answers:flow.publishedGrammar}:{});
    await flow.story(current,pair);
-   for(const id of ids)await flow.activity(current,pair,id);
+   for(const id of ids)await practice(id);
    // Start a new complete round after carrying forward compatible historical work.
    for(const id of ids){
     await current.goto('/'+unit+'/#learn/'+id);
     await current.locator('.stage-'+id).getByRole('button',{name:'再练一轮',exact:true}).click();
-    await flow.activity(current,pair,id);
+    await practice(id);
    }
    await current.goto('/'+unit+'/#learn/certificate');
    await expect(current.locator('#starCount')).toHaveText('5');
