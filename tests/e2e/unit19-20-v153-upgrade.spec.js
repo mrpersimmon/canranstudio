@@ -1,4 +1,5 @@
 'use strict';
+const {expectPreservedRounds}=require('../support/v153-required-rounds');
 const {expectLessonAfterPreviousRecord,courseButton,courseReference,incorrectFeedback,openCourseReference}=require('../support/course-controls');
 const {test,expect}=require('@playwright/test');
 const {legacy,readLearning}=require('../support/unit1920-v153-legacy');
@@ -22,10 +23,11 @@ test('65题版双空草稿、综合错答、词卡阅读与双图参考分页完
  await page.goto('/unit19-20/#learn/apply');await openCourseReference(page,'课本小参考 · 第20课');await expect(courseReference(page).locator(".gallery-current + .reference-pager span")).toHaveText('4 / 10');await expect(courseReference(page).locator(".gallery-current small")).toHaveText(['433','434']);await expect(courseReference(page).locator(".model-current + .reference-pager span")).toHaveText('3 / 10');
  expect((await readLearning(page)).activity.unit1920V153Snapshot.records).toEqual(before.records);
 });
-test('原65题五星与四个未改轮次保留，综合四道调整题未答，完成后旧历史仍在',async({page})=>{
+test('原65题五星和保留题进度承接，仅一道人称题需重新作答',async({page})=>{
  test.setTimeout(180000);const upgrade=await legacy(page);await old.story(page);for(const id of Object.keys(old.ANSWERS))await old.activity(page,id);const before=await readLearning(page);await expect(page.locator('#starCount')).toHaveText('5');
- await upgrade();await page.reload();await expect(page.locator('#starCount')).toHaveText('5');for(const id of ['listen','roles','grammar','apply']){await page.goto('/unit19-20/#learn/'+id);await expect(page.locator('.stage-'+id+' .completion-number')).toHaveText([String(old.ANSWERS[id].length),String(old.ANSWERS[id].length),'0']);const key='unit1920-'+id+'-practice/five-zones-v1';expect((await readLearning(page)).groups[key]).toEqual(before.groups[key]);}
- const visited=[];await fresh.activity(page,'exam',{expectPerfect:false,inspect:async(room,i,state)=>{if(state==='before'&&await room.locator('.fb').innerText()!=='答对了！'){visited.push(i+1);await expect(room.getByRole('button',{name:'检查答案',exact:true})).toBeDisabled();}}});expect(visited).toEqual([4,5,8,14]);
+ await upgrade();await page.reload();await expect(page.locator('#starCount')).toHaveText('5');
+ await expectPreservedRounds(page,'unit19-20',['listen','roles','grammar','apply'],before,readLearning);
+ const visited=[];await fresh.activity(page,'exam',{expectPerfect:false,inspect:async(room,i,state)=>{if(state==='before'&&await room.locator('.fb').innerText()!=='答对了！'){visited.push(i+1);await expect(room.getByRole('button',{name:'检查答案',exact:true})).toBeDisabled();}}});expect(visited).toEqual([3]);
  const after=await readLearning(page);expect(after.activity.unit1920V153Snapshot.records).toEqual(before.records);expect(Boolean(after.activity.unit1920V153Snapshot.records['u1920-tasks-v4-be-subject'].revealed)).toBe(false);await expect(page.locator('#starCount')).toHaveText('5');
  await page.goto('/unit19-20/#learn/certificate');await page.getByText('之前的五星学习记录',{exact:true}).click();await expect(page.locator('.historical-learning li')).toHaveCount(65);
 });

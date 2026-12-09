@@ -25,7 +25,7 @@ test('真实旧版15星、姓名和领证日期保留为历史；五个新区均
  const date=await page.locator('#certificateDate').innerText();await page.keyboard.press('Escape');
  await upgrade();await page.reload();await expect(page.locator('#starCount')).toHaveText('0');
  const history=page.locator('.legacy-learning');await history.locator('summary').click();await expect(history).toContainText('15 / 15');expect((await history.locator('.legacy-issued-date').innerText()).match(/\d+/g)).toEqual(date.match(/\d+/g));await expect(history.locator('.legacy-name')).toContainText('小禾');
- for(const[id,count]of [['listen',8],['roles',6],['grammar',14],['apply',8],['exam',24]]){await page.goto('/unit49-50/#learn/'+id);const room=page.locator('.stage-'+id);await expect(room.locator('.progress-copy')).toHaveText(`第 1 / ${count} 题`);await expect(room.getByRole('button',{name:'检查答案',exact:true})).toBeDisabled();}
+ for(const[id,count]of [['listen',8],['roles',6],['grammar',10],['apply',8],['exam',10]]){await page.goto('/unit49-50/#learn/'+id);const room=page.locator('.stage-'+id);await expect(room.locator('.progress-copy')).toHaveText(`第 1 / ${count} 题`);await expect(room.getByRole('button',{name:'检查答案',exact:true})).toBeDisabled();}
  await activity(page,'listen');await expect(page.locator('#starCount')).toHaveText('1');await page.goto('/unit49-50/#learn/certificate');await history.locator('summary').click();await expect(history).toContainText('15 / 15');
 });
 test('旧路线进入对应新区，返回首页与继续冒险均可恢复新位置',async({page})=>{

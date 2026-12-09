@@ -1,7 +1,7 @@
 'use strict';
 const {test, expect} = require('@playwright/test');
 const {devices, contextOptions} = require('../support/required-phone-devices');
-const {ANSWERS} = require('../support/unit4950');
+const {ANSWERS, publishedIndex} = require('../support/unit4950');
 const {select} = require('../support/units1-30-tasks');
 const {courseButton} = require('../support/course-controls');
 const {dismissRewardDialog} = require('../support/reward-dialog');
@@ -9,7 +9,7 @@ const {dismissRewardDialog} = require('../support/reward-dialog');
 for (const device of devices) {
   test.describe(device.name, () => {
     test.use(contextOptions(device));
-    test('Lesson 49–50 完整 24 题，订正仍能得星，刷新和重练不多发', async ({page}, info) => {
+    test('Lesson 49–50 完整 10 题，订正仍能得星，刷新和重练不多发', async ({page}, info) => {
       test.setTimeout(180000);
       const initial = '/unit49-50/#learn/exam';
       await page.goto(initial);
@@ -19,12 +19,12 @@ for (const device of devices) {
       const dialog = page.getByRole('dialog', {name: /纪念卡结算/});
       const stars = page.locator('#starCount');
       const answers = ANSWERS.exam;
-      expect(answers).toHaveLength(24);
+      expect(answers).toHaveLength(10);
 
       for (const corrected of [true, false]) {
         if (!corrected) await room.getByRole('button', {name: '再练一轮', exact: true}).click();
         for (const [index, answer] of answers.entries()) {
-          if (corrected && index === 5) {
+          if (corrected && publishedIndex('exam', index) === 5) {
             await select(room, 'Yes, please.');
             await check.click();
             await expect(room.locator('.practice-star-reminder')).toBeVisible();
