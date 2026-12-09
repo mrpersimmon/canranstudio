@@ -135,3 +135,33 @@ unit.learning.WRITING=[
 ];
 core.unit135136=unit;if(typeof document!=='undefined'&&document.documentElement.dataset.unit===unit.id)core.learningContext=unit;
 })(globalThis);
+
+// 检验情态动词转述、let 的结构与用途，保留逆向还原和人物意图判断。
+(function (core) {
+  core.courseCatalog.limitRequiredQuestions(core.unit135136, {
+    grammar: [
+      'u135136-v1-g-will',
+      'u135136-v1-g-may',
+      'u135136-v1-g-negative',
+      'u135136-v1-g-have-to',
+      'u135136-v1-g-let-form',
+      'u135136-v1-g-let-object',
+      'u135136-v1-g-let-meaning',
+      'u135136-v1-g-time',
+      'u135136-v1-g-perfect',
+      'u135136-v1-g-inverse'
+    ],
+    exam: [
+      'u135136-v1-e-will',
+      'u135136-v1-e-can',
+      'u135136-v1-e-negative',
+      'u135136-v1-e-going',
+      'u135136-v1-e-let-tense',
+      'u135136-v1-e-direction',
+      'u135136-v1-e-time',
+      'u135136-v1-e-inverse',
+      'u135136-v1-e-permission',
+      'u135136-v1-e-ending'
+    ]
+  });
+})(globalThis.CanranCore);

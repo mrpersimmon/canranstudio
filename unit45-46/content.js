@@ -157,3 +157,21 @@ unit.questions.exam.push(
 unit.taskSessions={};unit.taskPredecessors={};for(const id of ['roles','grammar','apply','exam']){unit.taskSessions[id]='v153';unit.taskPredecessors[id]=[{key:'unit4546-'+id+'-practice/v1',questions:old.questions[id]}];}
 core.unit4546=unit;if(globalThis.document?.documentElement.dataset.unit===unit.id)core.learningContext=unit;
 })(globalThis.CanranCore);
+
+// Keep the published question set available for resuming and syncing older rounds.
+globalThis.CanranCore.courseCatalog.limitRequiredQuestions(globalThis.CanranCore.unit4546, {
+  grammar: [
+    'u4546-v1-g-negative', 'u4546-v1-g-form',
+    'u4546-v1-g-question', 'u4546-v1-g-reply-v153',
+    'u4546-v1-g-pronoun-v153', 'u4546-v1-g-who',
+    'u4546-v1-g-what', 'u4546-v1-g-how',
+    'u4546-v153-g-request', 'u4546-v1-g-independent'
+  ],
+  exam: [
+    'u4546-v1-e-words', 'u4546-v1-e-story',
+    'u4546-v1-e-negative', 'u4546-v1-e-pronoun',
+    'u4546-v1-e-who', 'u4546-v1-e-details',
+    'u4546-v1-e-many-v153', 'u4546-v1-e-much',
+    'u4546-v1-e-request', 'u4546-v153-e-request-minute'
+  ]
+});

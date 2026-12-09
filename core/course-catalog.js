@@ -15,6 +15,27 @@
     return Object.freeze(value);
   }
 
+  // A published question ID identifies both the task and the student's work.
+  // Keep the original group for old drafts and receipts. Never silently pick a
+  // different question if a future edit invalidates the reviewed selection.
+  function limitRequiredQuestions(unit, selections) {
+    for (const [zone, ids] of Object.entries(selections)) {
+      const original = unit.questions[zone];
+      if (!Array.isArray(original) || original.length <= 10 || !Array.isArray(ids) || ids.length !== 10) {
+        throw new Error(unit.id + '/' + zone + ': expected an over-limit group and ten retained IDs');
+      }
+      const selected = new Set(ids);
+      const required = original.filter(question => selected.has(question.id));
+      if (selected.size !== 10 || required.length !== 10 || required.some((q, i) => q.id !== ids[i])) {
+        throw new Error(unit.id + '/' + zone + ': retained IDs must occur once in their published order');
+      }
+      const names = unit.copy?.recordNames?.[zone];
+      if (names) unit.copy.recordNames[zone] = original.flatMap((q, i) => selected.has(q.id) ? [names[i]] : []);
+      (unit.priorRequiredQuestions ||= {})[zone] = original;
+      unit.questions[zone] = required;
+    }
+  }
+
   function isRelativePublicPath(value) {
     return typeof value === 'string' &&
       value.length > 0 &&
@@ -2387,6 +2408,7 @@
     LAUNCH_DISTRICT,
     COURSES,
     PUBLISHED_COURSES,
+    limitRequiredQuestions,
     requireCourseDefinition,
     HOME_COURSES,
     MAP_COURSES,

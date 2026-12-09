@@ -248,3 +248,21 @@ for(const area of ['roles','exam']){
  unit.questions[area]=old.questions[area].map(q=>materials[q.id]?{...q,id:q.id+'-v153',display:{title:q.prompt,material:materials[q.id]},decision:'在未答页提供连续原文，按课文判断指令先后；不把家务常识或记忆上一页当作材料。旧题与原作答独立保留。'}:q);
 }
 })(globalThis.CanranCore);
+
+// Keep the published question set available for resuming and syncing older rounds.
+globalThis.CanranCore.courseCatalog.limitRequiredQuestions(globalThis.CanranCore.unit2930, {
+  grammar: [
+    'u2930-five-g-base', 'u2930-five-g-person',
+    'u2930-five-g-not-needed', 'u2930-five-g-question',
+    'u2930-five-g-yes', 'u2930-five-g-no',
+    'u2930-five-g-negative-form', 'u2930-five-g-pronouns',
+    'u2930-v1-base-verb', 'u2930-v1-bedroom-is'
+  ],
+  exam: [
+    'u2930-v1-exam-picture', 'u2930-v1-exam-repair',
+    'u2930-v1-final-v2-sequence-v153', 'u2930-v1-final-v2-window',
+    'u2930-v1-final-v2-clothes', 'u2930-v1-final-v2-dust',
+    'u2930-five-e-form', 'u2930-five-e-prohibition',
+    'u2930-five-e-unnecessary', 'u2930-five-e-question'
+  ]
+});

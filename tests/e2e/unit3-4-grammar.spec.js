@@ -1,10 +1,10 @@
 'use strict';
 const {courseButton,expectNoVerdict,expectRoundCounts,expectResultIcons,incorrectFeedback}=require('../support/course-controls');
 const { test, expect } = require('@playwright/test');
-const { select } = require('../support/units1-30-tasks');
+const { CASES, select } = require('../support/units1-30-tasks');
 const { GRAMMAR, TRANSFER, predecessor } = require('../support/unit34-grammar');
 const { completeActivity, completeUnit34 } = require('../support/unit3-4-flow');
-const { EXAMS, choose } = require('../support/units1-6-exam');
+const { choose } = require('../support/units1-6-exam');
 const { dismissRewardDialog, finishRewardPresentation } = require('../support/reward-dialog');
 test.use({ actionTimeout: 5000 });
 
@@ -103,7 +103,7 @@ test('旧综合挑战全对升级：保留九题学习记录，新两题不代�
   await page.goto('/unit3-4/#learn/exam'); const room = page.locator('.stage-exam');
   // The frozen predecessor contains nine questions; the current manuscript
   // also includes two transfer questions that must only be answered after upgrade.
-  for (const [i, q] of EXAMS['3-4'].slice(0, 9).entries()) {
+  for (const [i, q] of CASES['3-4'].old.exam.entries()) {
     await expect(room.locator('.progress-copy')).toHaveText(`第 ${i + 1} / 9 题`);
     await choose(room, q); await room.getByRole('button', { name: '检查答案', exact: true }).click();
     await courseButton(room, i === 8 ? "finishExam" : '下一题').click();
@@ -112,7 +112,7 @@ test('旧综合挑战全对升级：保留九题学习记录，新两题不代�
   await dismissRewardDialog(page); await upgrade(); await page.reload();
   await expect(page.locator('#starCount')).toHaveText('0');
   for (const [i, answer] of TRANSFER.entries()) {
-    await expect(room.locator('.progress-copy')).toHaveText(`第 ${i + 10} / 11 题`);
+    await expect(room.locator('.progress-copy')).toHaveText(`第 ${i + 9} / 10 题`);
     await expect(room.getByRole('button', { name: '检查答案', exact: true })).toBeDisabled();
     await expect(room.getByRole('region', { name: '短示范' })).toHaveCount(0);
     await select(room, answer); await room.getByRole('button', { name: '检查答案', exact: true }).click();

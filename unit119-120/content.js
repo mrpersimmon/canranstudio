@@ -143,3 +143,33 @@ unit.learning.WRITING=[
 ];
 core.unit119120=unit;if(typeof document!=='undefined'&&document.documentElement.dataset.unit===unit.id)core.learningContext=unit;
 })(globalThis);
+
+// 从过去完成时的形式过渡到先后次序、截止点和不必使用该时态的情境。
+(function (core) {
+  core.courseCatalog.limitRequiredQuestions(core.unit119120, {
+    grammar: [
+      'u119120-v1-g-had',
+      'u119120-v1-g-participle',
+      'u119120-v1-g-negative',
+      'u119120-v1-g-question',
+      'u119120-v1-g-earlier',
+      'u119120-v1-g-after',
+      'u119120-v1-g-by',
+      'u119120-v1-g-not-required',
+      'u119120-v1-g-transfer-negative',
+      'u119120-v1-g-transfer-wh'
+    ],
+    exam: [
+      'u119120-v1-e-thieves',
+      'u119120-v1-e-had',
+      'u119120-v1-e-order',
+      'u119120-v1-e-before',
+      'u119120-v1-e-by',
+      'u119120-v1-e-first',
+      'u119120-v1-e-had-had',
+      'u119120-v1-e-legal',
+      'u119120-v1-e-contrast',
+      'u119120-v1-e-boundary'
+    ]
+  });
+})(globalThis.CanranCore);

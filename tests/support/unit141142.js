@@ -103,38 +103,14 @@ const ANSWERS={
       "sent",
       "tomorrow"
     ],
-    "两句语法都成立，第二句还说明了修理者",
-    {
-      "fills": [
-        "I am"
-      ]
-    },
     [
       "The lights",
       "were",
       "turned on",
       "yesterday"
     ],
-    {
-      "fills": [
-        "was not"
-      ]
-    },
     "Was the letter sent yesterday?",
     "A说明感受，B说明收到邀请的动作",
-    "The room is cleaned every day.",
-    {
-      "fills": [
-        "Yes",
-        "No"
-      ]
-    },
-    {
-      "fills": [
-        "four-year-old",
-        "four years old"
-      ]
-    },
     {
       "fills": [
         "him"
@@ -168,31 +144,9 @@ const ANSWERS={
   ],
   "exam": [
     {
-      "pairs": [
-        [
-          "worried",
-          "担心的"
-        ],
-        [
-          "regularly",
-          "定期地；经常地"
-        ],
-        [
-          "compact",
-          "带镜的化妆盒"
-        ]
-      ]
-    },
-    {
       "fills": [
         "is",
         "are"
-      ]
-    },
-    {
-      "fills": [
-        "were",
-        "was"
       ]
     },
     {
@@ -207,43 +161,20 @@ const ANSWERS={
       "sent",
       "tomorrow"
     ],
-    "两句都可用，B还给出具体行动者",
     {
       "fills": [
         "We were"
       ]
     },
-    [
-      "The taps",
-      "were",
-      "turned on",
-      "this morning"
-    ],
-    {
-      "fills": [
-        "were not"
-      ]
-    },
-    "Was the car repaired yesterday?",
     "A描述感受，B说明接受了帮助",
-    "The windows are checked every day.",
     {
       "fills": [
         "Yes",
         "No"
       ]
     },
-    {
-      "fills": [
-        "five-year-old",
-        "five years old"
-      ]
-    },
     "火车离站在先，女士拿出粉盒在后",
-    "Sally作出了这个评价，不能推出所有人都这样认为",
-    "不能，这里说明女士的目的",
     "妈妈决定坐火车；选择火车的具体原因未明说",
-    "Mia was helped by Sam.",
     {
       "fills": [
         "them"

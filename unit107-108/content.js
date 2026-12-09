@@ -146,3 +146,33 @@ core.unit107108=unit;if(typeof document!=='undefined'&&document.documentElement.
   unit.copy.questions[id]={...existing,title:existing.title||question.display?.title||question.prompt,material:[prior,'Lesson 107',...lines].filter(Boolean).join('\n')};
  }
 })(globalThis.CanranCore);
+
+// 保留比较级拼写、长词和不规则形式，再独立判断比较对象、范围及证据。
+(function (core) {
+  core.courseCatalog.limitRequiredQuestions(core.unit107108, {
+    grammar: [
+      'u107108-v1-g-regular',
+      'u107108-v1-g-final-y',
+      'u107108-v1-g-double',
+      'u107108-v1-g-more-most',
+      'u107108-v1-g-good',
+      'u107108-v1-g-than',
+      'u107108-v1-g-scope',
+      'u107108-v1-g-ever-seen',
+      'u107108-v1-g-independent-spelling',
+      'u107108-v1-g-independent-degree'
+    ],
+    exam: [
+      'u107108-v1-e-fit',
+      'u107108-v1-e-final-e',
+      'u107108-v1-e-less-least',
+      'u107108-v1-e-bad',
+      'u107108-v1-e-than',
+      'u107108-v1-e-scope',
+      'u107108-v1-e-time',
+      'u107108-v1-e-one',
+      'u107108-v1-e-evidence',
+      'u107108-v1-e-reverse'
+    ]
+  });
+})(globalThis.CanranCore);

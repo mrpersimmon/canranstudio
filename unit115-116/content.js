@@ -165,3 +165,33 @@ unit.learning.WRITING=[
 ];
 core.unit115116=unit;if(typeof document!=='undefined'&&document.documentElement.dataset.unit===unit.id)core.learningContext=unit;
 })(globalThis);
+
+// 保留人、物、地点三类复合词与主谓一致，检查否定范围、后置修饰和主动提议。
+(function (core) {
+  core.courseCatalog.limitRequiredQuestions(core.unit115116, {
+    grammar: [
+      'u115116-v1-g-people-things',
+      'u115116-v1-g-whole-group',
+      'u115116-v1-g-be',
+      'u115116-v1-g-negative-object',
+      'u115116-v1-g-negative-subject',
+      'u115116-v1-g-nowhere',
+      'u115116-v1-g-adjective',
+      'u115116-v1-g-offer',
+      'u115116-v1-g-independent-category',
+      'u115116-v1-g-independent-modifier'
+    ],
+    exam: [
+      'u115116-v1-e-drink',
+      'u115116-v1-e-category',
+      'u115116-v1-e-verb',
+      'u115116-v1-e-past-person',
+      'u115116-v1-e-search',
+      'u115116-v1-e-infinitive',
+      'u115116-v1-e-any',
+      'u115116-v1-e-no',
+      'u115116-v1-e-left',
+      'u115116-v1-e-scope'
+    ]
+  });
+})(globalThis.CanranCore);

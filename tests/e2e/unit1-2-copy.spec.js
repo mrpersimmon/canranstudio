@@ -55,12 +55,12 @@ test('短题干、阅读摘录和语法示范保留必要条件，所有题仍�
     if (state !== 'blank') return;
     await expect(page.getByRole('heading', { name: '语法小工坊', exact: true })).toHaveCount(1);
     await expect(room.locator('.grammar-phase')).toHaveCount(0);
-    if (i === 4) await expect(room.getByRole('heading', { name: '用词块问：我是学生吗？', exact: true })).toBeVisible();
-    if (i === 5) {
+    if (i === 3) await expect(room.getByRole('heading', { name: '用词块问：我是学生吗？', exact: true })).toBeVisible();
+    if (i === 4) {
       await expect(room.getByText('I 指说话人；you 指听话人。', { exact: true })).toBeVisible();
       await expect(room.getByText('I am a student.', { exact: true })).toBeVisible();
     }
-    if (i === 11) await expect(room.getByText('同学问你是否准备好开始游戏。', { exact: true })).toHaveCount(0);
+    if (i === 9) await expect(room.getByText('同学问你是否准备好开始游戏。', { exact: true })).toHaveCount(0);
   } });
   await flow.activity(page, '1-2', 'exam', { capture: async (room, i, state) => {
     if (state !== 'blank') return;

@@ -4,7 +4,7 @@ const {expect}=require('@playwright/test');
 const {select:commonSelect}=require('./units1-30-tasks');
 const {ANSWERS:OLD,DIALOGUE,SPEAKERS}=require('./unit21-22-flow');
 // Independent manuscript: reviewed source pages and target map, never runtime answers.
-const ANSWERS={
+const PUBLISHED_ANSWERS={
 listen:OLD.listen,roles:OLD.roles,
 grammar:['me',{fills:['him','her']},{fills:['us','them']},{fills:['you','it']},['Give','her','the book,','please.'],['Which','book','do','you','want?'],{fills:['one','ones']},{fills:['him','his']},...OLD.be],
 apply:[...OLD.observe,...OLD.trans,['Which','cups','do','you','want?']],
@@ -19,6 +19,9 @@ async function story(page,base=''){
  while(await room.getByRole('button',{name:'下一句',exact:true}).isVisible())await room.getByRole('button',{name:'下一句',exact:true}).click();
  await expect(room.locator('.btext span')).toHaveText(DIALOGUE);await expect(room.locator('.bname')).toHaveText(SPEAKERS);await room.getByRole('button',{name:'完成课文',exact:true}).click();
 }
+// This fixture restores the teaching presentation and shares the current
+// assessments with the account site. Select its independent manuscript by ID.
+const ANSWERS=require('./required-answers').requiredAnswers('unit21-22',PUBLISHED_ANSWERS);
 async function activity(page,id,{base='',inspect,keepAward=false,expectPerfect=true}={}){
  await require('./reward-dialog').handleRewardDialog(page,keepAward);
  await page.goto(base+'/unit21-22/#learn/'+id);const room=page.locator('.stage-'+id),answers=ANSWERS[id];await expect(room).toBeVisible({timeout:30000});

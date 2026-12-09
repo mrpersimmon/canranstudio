@@ -143,3 +143,30 @@ core.unit8586=unit;if(typeof document!=='undefined'&&document.documentElement.da
   unit.copy.questions[id]={...existing,title:existing.title||question.display?.title||question.prompt,material:[prior,'Lesson 85',...lines].filter(Boolean).join('\n')};
  }
 })(globalThis.CanranCore);
+
+globalThis.CanranCore.courseCatalog.limitRequiredQuestions(globalThis.CanranCore.unit8586, {
+  grammar: [
+    'u8586-v1-g-returned',
+    'u8586-v1-g-away',
+    'u8586-v1-g-stay',
+    'u8586-v1-g-preposition',
+    'u8586-v1-g-duration',
+    'u8586-v1-g-ever',
+    'u8586-v1-g-how-long',
+    'u8586-v1-g-when',
+    'u8586-v1-g-independent-away',
+    'u8586-v1-g-independent-meanings'
+  ],
+  exam: [
+    'u8586-v1-e-story',
+    'u8586-v1-e-actions',
+    'u8586-v1-e-return',
+    'u8586-v1-e-gone',
+    'u8586-v1-e-stay',
+    'u8586-v1-e-duration',
+    'u8586-v1-e-how-long',
+    'u8586-v1-e-when',
+    'u8586-v1-e-homework',
+    'u8586-v1-e-meanings'
+  ]
+});

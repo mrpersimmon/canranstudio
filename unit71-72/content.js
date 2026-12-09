@@ -150,3 +150,30 @@ core.unit7172=unit;if(typeof document!=='undefined'&&document.documentElement.da
   unit.copy.questions[id]={...existing,title:existing.title||question.display?.title||question.prompt,material:[prior,'Lesson 71',...lines].filter(Boolean).join('\n')};
  }
 })(globalThis.CanranCore);
+
+globalThis.CanranCore.courseCatalog.limitRequiredQuestions(globalThis.CanranCore.unit7172, {
+  grammar: [
+    'u7172-v1-g-finished',
+    'u7172-v1-g-ed',
+    'u7172-v1-g-consonant-y',
+    'u7172-v1-g-double',
+    'u7172-v1-g-said',
+    'u7172-v1-g-negative',
+    'u7172-v1-g-question',
+    'u7172-v1-g-when',
+    'u7172-v1-g-habit-transfer',
+    'u7172-v1-g-record-transfer'
+  ],
+  exam: [
+    'u7172-v1-e-words',
+    'u7172-v1-e-days',
+    'u7172-v1-e-identity',
+    'u7172-v1-e-completed',
+    'u7172-v1-e-y',
+    'u7172-v1-e-doubling',
+    'u7172-v1-e-said',
+    'u7172-v1-e-question',
+    'u7172-v1-e-when',
+    'u7172-v1-e-record'
+  ]
+});

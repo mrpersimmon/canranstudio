@@ -3,6 +3,7 @@ const {test,expect}=require('@playwright/test'),{devices}=require('../support/re
 test.describe.configure({mode:'parallel'});
 for(const[unit,id]of require('../support/whole-book-short-tasks.json'))test(id+' fits without shrinking text or moving feedback',async({page},info)=>{
  await page.goto('/?'+new URLSearchParams({unit,page:id,state:'before',device:devices[0].id}));await expect(page.locator('#loading')).toBeHidden({timeout:60000});
+ await expect(page.locator('#entries [aria-current="page"]')).toHaveAttribute('data-page',id);
  const frame=page.frames().find(f=>f.parentFrame()===page.mainFrame());
  for(const device of devices){await page.locator('#device').selectOption(device.id);let actionTop;
   for(const state of ['before','correct']){await page.locator('#state-buttons [data-state="'+state+'"]').click();await expect(page.locator('#frame-shell')).not.toHaveAttribute('aria-busy','true');await expect(page.locator('#error')).toBeHidden();

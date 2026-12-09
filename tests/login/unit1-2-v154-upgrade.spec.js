@@ -1,5 +1,6 @@
 'use strict';
 const {courseButton,readyCourse}=require('../support/course-controls');
+const {expectPreservedRounds}=require('../support/v153-required-rounds');
 // Frozen paper certificates used the learner's local date. Generate the
 // historical original in Shanghai; compare its current copy on a UTC device.
 const {test,expect,devices}=require('@playwright/test');
@@ -30,7 +31,7 @@ for(const kind of ['card','certificate'])test(`同库更新与跨设备：原${k
   for(const name of await fs.readdir(path.join(root,'tests/fixtures',fixture)))if(/\.(js|css|html)$/.test(name)&&name!=='flow.js')await fs.copyFile(path.join(root,'tests/fixtures',fixture,name),path.join(oldRoot,'unit1-2',name));
   const store=openStore(dataDir);store.setAdmin('teacher','Test-only-classroom-2026!');store.close();
   await start(true);first=await browser.newContext({baseURL:origin,timezoneId:kind==='certificate'?'Asia/Shanghai':'UTC',...(webkit?mobile:{})});const p=await first.newPage();await adminLogin(p,base);const account=await createStudent(p,'历史成果保留验收','小禾',[/Lesson 1–2/]);await signIn(p,account,base);
-  if(kind==='card')await flow.complete(p,'1-2',prefix);else{
+  if(kind==='card')await flow.complete(p,'1-2',prefix,{...flow.ANSWERS['1-2'],trans:flow.publishedGrammar});else{
    // The frozen 2026-10-06 helper assumed a 5-second load. Keep its independent
    // answers; explicitly wait for the historical page's real ready boundary.
    await p.goto(base+'unit1-2/#learn/text');await ready(p);const text=p.locator('.stage-text');await courseButton(text, "startStory").click();while(await text.getByRole('button',{name:'下一句',exact:true}).isVisible())await text.getByRole('button',{name:'下一句',exact:true}).click();await courseButton(text, "finishStory").click();
@@ -52,7 +53,14 @@ for(const kind of ['card','certificate'])test(`同库更新与跨设备：原${k
   await q.getByText('之前的学习记录与证书',{exact:true}).click();const archive=(await read(q)).activity.unit12HistoryProgress;expect(archive.records).toEqual(before.records);
   if(kind==='certificate'){await expect(q.locator('.legacy-issued-date')).toHaveAttribute('data-issued-at',before.activity.unitCertificateIssuedAt);await q.getByRole('button',{name:'查看旧证书',exact:true}).click();await expect(q.locator('#legacyCertificateName')).toHaveText('原证姓名');await expect(q.locator('#legacyCertificateDate')).toHaveText(date);await q.keyboard.press('Escape');}
   else{
-   await expect(q.locator('#certificateDate')).toHaveText(date);const fresh=await read(q);for(const [key,g]of Object.entries(before.groups))if(g.index===g.states.length){expect(fresh.groups[key].runId).toBe(g.runId);expect(fresh.groups[key].states).toEqual(g.states);}
+   await expect(q.locator('#certificateDate')).toHaveText(date);
+   const fresh=await read(q);
+   for(const [key,g]of Object.entries(before.groups)){
+    if(key==='unit12-trans-practice/five-zones-v1'||g.index!==g.states.length)continue;
+    expect(fresh.groups[key].runId).toBe(g.runId);
+    expect(fresh.groups[key].states).toEqual(g.states);
+   }
+   await expectPreservedRounds(q,'unit1-2',['trans'],before,read,{base,secondDevice:true});
   }
   await flow.activity(q,'1-2','trans',{base:prefix});
   await expect(q.locator('#studentSyncStatus')).toHaveText('已同步');await q.goto(base+'unit1-2/#learn/certificate');await q.reload();await ready(q);

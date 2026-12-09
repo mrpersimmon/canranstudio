@@ -77,7 +77,7 @@
   if (completed.text === priorPronunciationSignature && completed.text !== signatures.text) {
     completed.text = signatures.text; practice.activity('unitCompleted', completed);
   }
-  const passed = id => practice.sameContentSignature(completed[id], signatures[id]);
+  const passed = id => practice.completedActivity(id, completed[id], signatures[id]);
   let awardState = { stars: 0, zones: {}, firstFullStarAt: null };
   function updateProgress() {
     for (const stage of stages) {

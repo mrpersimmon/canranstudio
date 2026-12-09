@@ -3,6 +3,7 @@ const {courseButton,readyCourse,restoredPracticeIndex}=require('./course-control
 const fs=require('fs/promises'),{expect}=require('@playwright/test');
 const original=require('./unit3-4-flow'),tasks=require('./units1-30-tasks');
 const ANSWERS=original.ANSWERS;
+const BEFORE = {...ANSWERS, exam:[...tasks.CASES['3-4'].old.exam.map(q=>q.answer), ...require('./unit34-grammar').TRANSFER]};
 const OLD25={...ANSWERS,reply:tasks.CASES['3-4'].changes.find(x=>x.group==='reply').answers.map(q=>q.answer),exam:tasks.CASES['3-4'].old.exam.map(q=>q.answer)};
 const ready=p=>expect(p.locator('#wordPageProgress:visible,.practice-screen-stage .practice-content:visible,.learning-surface:visible').first()).toBeVisible({timeout:30000});
 async function installPrevious(page,folder='unit3-4-before-v154'){
@@ -25,10 +26,10 @@ async function story(p,base=''){
  }
  throw Error('完整的原文读完后应当可以进入练习');
 }
-async function activity(p,id,{base='',old25=false,capture,navigate=true,keepAward=false}={}){
+async function activity(p,id,{base='',edition='current',capture,navigate=true,keepAward=false}={}){
  await require('./reward-dialog').handleRewardDialog(p,keepAward);
  if(navigate)await p.goto(base+'/unit3-4/#learn/'+id);await ready(p);
- const room=p.locator('.stage-'+id),answers=(old25?OLD25:ANSWERS)[id];await expect(room).toBeVisible({timeout:30000});
+ const room=p.locator('.stage-'+id),answers=({current:ANSWERS,before:BEFORE,classroom:OLD25})[edition][id];await expect(room).toBeVisible({timeout:30000});
  const first=await restoredPracticeIndex(room);
  if(first===null){if(!keepAward)await require('./reward-dialog').finishRewardPresentation(p,room);return room;}
  for(let i=first;i<answers.length;i++){
@@ -39,6 +40,6 @@ async function activity(p,id,{base='',old25=false,capture,navigate=true,keepAwar
  }
  if(!keepAward)await require('./reward-dialog').finishRewardPresentation(p,room);return room;
 }
-async function complete(p,base='',old25=false){await story(p,base);for(const id of ['listen','roles','reply','manners','exam'])await activity(p,id,{base,old25});await p.goto(base+'/unit3-4/#learn/certificate');await ready(p);}
+async function complete(p,base='',edition='current'){await story(p,base);for(const id of ['listen','roles','reply','manners','exam'])await activity(p,id,{base,edition});await p.goto(base+'/unit3-4/#learn/certificate');await ready(p);}
 const book=p=>p.evaluate(()=>JSON.parse(localStorage.getItem('canran:unit3-4:learning:v1')));
 module.exports={ANSWERS,OLD25,ready,story,activity,complete,book,installPrevious,select:tasks.select,DIALOGUE:original.DIALOGUE};

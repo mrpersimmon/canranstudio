@@ -12,7 +12,7 @@ test('Our与a/an复习题先有短示范，示范与当前完整答案错开并�
  await expect(model).toContainText('a full bottle');await expect(model).toContainText('an old bottle');await expect(model).not.toContainText('an empty glass');await room.screenshot({path:info.outputPath('grammar-10-unanswered-320.png')});await answerNext(room,ANSWERS.grammar[9],true);
  const book=await readLearning(page);for(const id of ['u2122-v1-owner-our','u2122-v1-article-empty'])expect(book.records[id].revealed).toBe(true);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
 });
-test('当前45题版交接错答和语法草稿、阅读词卡及两个分页原样续做',async({page})=>{
+test('同一题组在旧界面的交接错答和语法草稿、阅读词卡及两个分页原样续做',async({page})=>{
  const upgrade=await beforeReview(page);await page.goto('/unit21-22/#learn/grammar');const grammar=page.locator('.stage-grammar');await answerNext(grammar,ANSWERS.grammar[0]);await select(grammar,{fills:['he']});
  await page.goto('/unit21-22/#learn/exam');const room=page.locator('.stage-exam');await room.getByRole('group',{name:'待选物品',exact:true}).getByRole('button',{name:'小瓶子',exact:true}).click();await room.getByRole('group',{name:'接收者',exact:true}).getByRole('button',{name:'男士',exact:true}).click();await room.getByRole('button',{name:'检查答案',exact:true}).click();await expect(room.locator('.fb')).toHaveText(await incorrectFeedback(room));
  await page.goto('/unit21-22/#learn/words');for(let i=0;i<2;i++)await courseButton(page, "nextWords").click();await page.goto('/unit21-22/#learn/text');await courseButton(page, "startStory").click();for(let i=0;i<3;i++)await page.getByRole('button',{name:'下一句',exact:true}).click();

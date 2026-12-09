@@ -371,3 +371,28 @@ if(globalThis.document?.documentElement.dataset.unit===unit.id)core.learningCont
   unit.copy.questions[id]={...existing,title:existing.title||question.display?.title||question.prompt,material:[prior,'Lesson 7',...lines].filter(Boolean).join('\n')};
  }
 })(globalThis.CanranCore);
+
+// Keep the published question set available for resuming and syncing older rounds.
+globalThis.CanranCore.courseCatalog.limitRequiredQuestions(globalThis.CanranCore.unit78, {
+  listen: [
+    'u78-v1-vocab-Italian', 'u78-v1-vocab-keyboard-operator',
+    'u78-tasks-v4-jobs', 'u78-v1-vocab-policeman',
+    'u78-v1-vocab-policewoman', 'u78-v1-vocab-taxi-driver',
+    'u78-v1-vocab-air-hostess', 'u78-v1-vocab-postman',
+    'u78-v1-vocab-nurse', 'u78-v1-vocab-housewife'
+  ],
+  grammar: [
+    'u78-tasks-v4-be-name', 'u78-five-g-subject',
+    'u78-five-g-object', 'u78-five-g-forms',
+    'u78-five-g-same-form', 'u78-five-g-it',
+    'u78-five-g-what', 'u78-five-g-negative',
+    'u78-five-g-ownership', 'u78-five-g-article'
+  ],
+  exam: [
+    'u78-v1-exam-read', 'u78-v1-exam-address',
+    'u78-v2-exam-nationality', 'u78-v2-exam-negative',
+    'u78-five-e-owner', 'u78-five-e-article',
+    'u78-five-e-short', 'u78-tasks-v4-exam-confirm-you',
+    'u78-five-e-pronouns', 'u78-five-e-me'
+  ]
+});

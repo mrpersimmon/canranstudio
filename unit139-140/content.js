@@ -146,3 +146,33 @@ unit.learning.WRITING=[
 ];
 core.unit139140=unit;if(typeof document!=='undefined'&&document.documentElement.dataset.unit===unit.id)core.learningContext=unit;
 })(globalThis);
+
+// 覆盖间接疑问词、时态、人称、主语疑问和外层问句，保留未知信息辨别。
+(function (core) {
+  core.courseCatalog.limitRequiredQuestions(core.unit139140, {
+    grammar: [
+      'u139140-v1-g-yesno',
+      'u139140-v1-g-wh',
+      'u139140-v1-g-past',
+      'u139140-v1-g-progressive',
+      'u139140-v1-g-modal',
+      'u139140-v1-g-whether-to',
+      'u139140-v1-g-connector',
+      'u139140-v1-g-pronouns',
+      'u139140-v1-g-subject',
+      'u139140-v1-g-unknown'
+    ],
+    exam: [
+      'u139140-v1-e-be',
+      'u139140-v1-e-does',
+      'u139140-v1-e-progressive',
+      'u139140-v1-e-whether',
+      'u139140-v1-e-or-not',
+      'u139140-v1-e-subject',
+      'u139140-v1-e-unknown',
+      'u139140-v1-e-outer',
+      'u139140-v1-e-connector',
+      'u139140-v1-e-result'
+    ]
+  });
+})(globalThis.CanranCore);

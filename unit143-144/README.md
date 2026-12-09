@@ -6,7 +6,7 @@
 
 - [设计与验收](../docs/butcher-version/2026-10-16-1052-v1.0-Lesson143-144设计与验收.md)记录三份原页、目标与实际边界。
 - 10完整原句分13步；24词卡；144课题两句与1–8全部原例。
-- 五区8／9／17／8／23，共65题，每区最多一星；奖励woods-notice-v1。
+- 五区8／9／10／8／10，共45题，每区最多一星；奖励woods-notice-v1。
 - 28书写题、50条32px线、4原例8回答，实际4页保留跨页编号。
 - [独立作答单](../tests/support/unit143144.js)、[素材与提示词](../assets/unit143-144/README.md)、[证据画廊](../docs/butcher-version/evidence/2026-10-16-1052-unit143-144/index.html)。
 

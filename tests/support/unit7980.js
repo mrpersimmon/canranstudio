@@ -3,13 +3,14 @@ const {courseButton,restoredPracticeIndex}=require('./course-controls');
 const {expect}=require('@playwright/test');const {select:commonSelect}=require('./units1-30-tasks');
 // Independent exercise answer sheet: textbook162–165 / guide142. Operate only
 // rendered inputs; never read the production answers or inject award state.
-const ANSWERS={
+const PUBLISHED_ANSWERS={
 listen:['list',{pairs:[['shopping','购物'],['need','需要'],['hope','希望']]},'cabbages',{pairs:[['groceries','食品杂货'],['fruit','水果'],['stationery','文具']]},'需要买的东西','钱',{pairs:[['newsagent','报刊零售商'],['chemist','药剂师'],['the baker’s','面包店']]}],
 roles:['写购物清单','茶、咖啡不多；糖、果酱没有','番茄不多，土豆很多','一点儿肉也没有','家里没有，她也不打算买','钱','他们在商量购物，钱都不多'],
 grammar:[{locate:'must'},['She','must','go','to the baker’s'],{fills:['mustn’t']},{fills:['needn’t']},['Must','I','finish','today'],'No, you needn’t.',{pairs:[['You must go.','必须去'],['You needn’t go.','不必去'],['You mustn’t go.','不准去']]},['Need','I','wait'],'No, you needn’t.',{fills:['needs']},['We','need','to buy','some bread'],{fills:['need']},{fills:['doesn’t','to']},{fills:['buy']},'Yes, you must.',{locate:'buy'}],
 apply:['jam',{fills:['many','much']},'We haven’t got any sugar.',{fills:['hasn’t']},'the baker’s','She needs an envelope.','We needn’t buy potatoes.',['I','must go','to the greengrocer’s','to get','some bananas']],
 exam:[{pairs:[['shopping','购物'],['list','清单'],['money','钱']]},'希望对方还有钱',{pairs:[['stationery','文具'],['newsagent','报刊零售商'],['chemist','药剂师']]},'tomatoes: not many; potatoes: a lot','They haven’t got any meat at all.','Carol不打算买酒；两人的钱都不多',['He','must','write','a list'],{fills:['mustn’t']},{fills:['needn’t']},'No, you needn’t.',['Must','we','leave','now'],'Yes, you must.',{fills:['come']},'No, you needn’t.',['She','needs','to buy','some envelopes'],{fills:['need']},{fills:['don’t','to']},{fills:['many','much']},'We haven’t got any butter.',{pairs:[['bread and cakes','the baker’s'],['pears and cabbages','the greengrocer’s'],['beef and chicken','the butcher’s']]},'We’ve got some glue, but we haven’t got any envelopes.','We’ve got a lot of eggs and a lot of milk.','the newsagent’s and the grocer’s',['I','must go','to the newsagent’s','to buy','some magazines']]
 };
+const {answers:ANSWERS, publishedIndex} = require('./required-answers').requiredAnswerSheet('unit79-80', PUBLISHED_ANSWERS);
 async function select(room,answer){if(answer?.locate)await room.locator('.locate-sentence').getByRole('button',{name:answer.locate,exact:true}).click();else await commonSelect(room,answer);}
 async function story(page,base=''){
  await page.goto(base+'/unit79-80/#learn/text');const room=page.locator('.stage-text');await expect(room).toBeVisible({timeout:30000});
@@ -30,4 +31,4 @@ async function activity(page,id,{base='',inspect,keepAward=false}={}){
  await expect(room.locator('.completion-number')).toHaveText([String(answers.length),String(answers.length),'0']);
  if(!keepAward)await require('./reward-dialog').finishRewardPresentation(page,room);return room;
 }
-module.exports={ANSWERS,select,story,activity};
+module.exports={publishedIndex,ANSWERS,select,story,activity};

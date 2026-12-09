@@ -4,12 +4,13 @@ const {expect}=require('@playwright/test');
 const {select:commonSelect}=require('./units1-30-tasks');
 const {ANSWERS:OLD,DIALOGUE,SPEAKERS}=require('./unit19-20-flow');
 // Independent manuscript: reviewed source pages and target map, never runtime answers.
-const ANSWERS={
+const PUBLISHED_ANSWERS={
 listen:OLD.listen,roles:OLD.roles,
 grammar:['长椅旁有两个孩子。',{fills:['is','are']},{fills:['is']},"There's",{fills:['is not']},"There aren't any shoes in the box.",{fills:['no','no']},['Is','there','an','ice cream man?'],{fills:['Are','Is']},{fills:['is',"aren't"]},{fills:['anything','anything']},{fills:['Who','What']},'Where are the two children?',{fills:['many','much']},...OLD.be],
 apply:[...OLD.observe,...OLD.trans,{fills:['an','a']},['How many','children','are','there','in the park?'],['How much','water','is','there','in the bottle?']],
 exam:[...OLD.exam.slice(0,3),{fills:['am','are']},{fills:['is','is']},...OLD.exam.slice(4),'花园里有三位女士。',{fills:['is','are']},'There is',{fills:['is not','are not']},'There is no water in the glass.',{fills:['Are','Is']},{fills:['are',"isn't"]},{fills:['anything']},{fills:['Who','What']},'Where is the case?',{fills:['many','much']},['There','are','two','benches','here.']]
 };
+const ANSWERS = require('./required-answers').requiredAnswers('unit19-20', PUBLISHED_ANSWERS);
 
 async function select(room,answer){await commonSelect(room,answer);}
 async function story(page,base=''){
@@ -35,4 +36,4 @@ async function activity(page,id,{base='',inspect,keepAward=false,expectPerfect=t
  }
  return room;
 }
-module.exports={ANSWERS,DIALOGUE,SPEAKERS,select,story,activity};
+module.exports={PUBLISHED_ANSWERS,ANSWERS,DIALOGUE,SPEAKERS,select,story,activity};

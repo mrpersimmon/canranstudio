@@ -388,3 +388,21 @@ core.unit1516=unit;if(globalThis.document?.documentElement.dataset.unit===unit.i
   unit.copy.questions[id]={...existing,title:existing.title||question.display?.title||question.prompt,material:[prior,'Lesson 15',...lines].filter(Boolean).join('\n')};
  }
 })(globalThis.CanranCore);
+
+// Keep the published question set available for resuming and syncing older rounds.
+globalThis.CanranCore.courseCatalog.limitRequiredQuestions(globalThis.CanranCore.unit1516, {
+  grammar: [
+    'u1516-five-g-regular', 'u1516-five-g-final-e',
+    'u1516-five-g-es', 'u1516-five-g-y',
+    'u1516-five-g-o', 'u1516-five-g-f',
+    'u1516-five-g-be', 'u1516-five-g-these',
+    'u1516-five-g-we-our', 'u1516-five-g-sentence-plural'
+  ],
+  exam: [
+    'u1516-v1-exam-card', 'u1516-five-e-deny-we',
+    'u1516-five-e-these', 'u1516-final-v2-our-hats',
+    'u1516-five-e-labels', 'u1516-five-e-y',
+    'u1516-five-e-f', 'u1516-five-e-variants',
+    'u1516-five-e-your', 'u1516-five-e-plural-sentence'
+  ]
+});

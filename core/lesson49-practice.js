@@ -250,6 +250,26 @@
       return withoutHints(saved) === withoutHints(current);
     } catch { return false; }
   }
+  const reductions = new Map();
+  function requiredReduction(id) {
+    const prior = context.priorRequiredQuestions?.[id];
+    if (!prior) return null;
+    if (!reductions.has(id)) {
+      const current = context.questions[id];
+      const positions = root.CanranCore.awardRules.retainedQuestionIndices(current, prior);
+      const ordered = positions.length < prior.length &&
+        positions.every((pos,i) => pos >= 0 && (i === 0 || pos > positions[i-1]));
+      reductions.set(id,ordered ? {prior, positions, ids:prior.map(q => q.id).join('|'),
+        signature:JSON.stringify([context.version ?? null, prior])} : null);
+    }
+    return reductions.get(id);
+  }
+  function completedActivity(id, saved, current) {
+    if (sameContentSignature(saved, current)) return true;
+    if (typeof saved !== 'string') return false;
+    const reduced = requiredReduction(id);
+    return Boolean(reduced && sameContentSignature(saved,reduced.signature));
+  }
   // Only a deliberate transition may reposition the page. Selecting, checking,
   // replaying and opening hints must leave the child's controls in place.
   function revealQuestion(element, heading) {
@@ -304,6 +324,40 @@
     const contentSignature = JSON.stringify([context.version ?? null, questions], (field, value) => field === 'hint' ? undefined : value);
     /* @bench:seed */
     let group = notebook.groups[key];
+    const reduced = requiredReduction(zone?.id);
+    if (reduced) {
+      const {prior, positions} = reduced;
+      // A newer server may have already projected another completed run to ten
+      // questions. Prefer this device's active run only after checking its full
+      // published question set in the learner's current storage namespace.
+      const recovery = notebook.recoveredDrafts?.[key];
+      const concurrent = recovery?.reason === 'before-required-reduction' &&
+        group?.contentSignature === contentSignature && group.index === questions.length &&
+        group.runId !== recovery.draft?.runId;
+      const candidate = concurrent ? recovery.draft : group;
+      if (isRecord(candidate) && candidate.draftVersion === DRAFT_VERSION &&
+          typeof candidate.runId === 'string' && candidate.runId && !candidate.runId.startsWith('merged:') &&
+          candidate.signature === reduced.ids && sameContentSignature(candidate.contentSignature, reduced.signature) &&
+          Array.isArray(candidate.states) && Number.isInteger(candidate.index) &&
+          candidate.index >= 0 && candidate.index <= prior.length) {
+        let cursor = 0;
+        while (cursor < candidate.index && passed(candidate.states[cursor], prior[cursor], candidate.runId)) cursor++;
+        const states = positions.map(pos => pos <= cursor && usableState(candidate.states[pos], prior[pos], candidate.runId) ? candidate.states[pos] : null);
+        const removed = prior.flatMap((q,i) => {
+          const state = candidate.states[i];
+          return i <= cursor && !positions.includes(i) && usableState(state, q, candidate.runId) && state.attempts > 0 ? [state] : [];
+        });
+        const index = positions.filter(pos => pos < cursor).length;
+        if (!isRecord(notebook.recoveredDrafts)) notebook.recoveredDrafts = {};
+        notebook.recoveredDrafts[key] = {reason:'reduced-required-questions', draft:JSON.parse(JSON.stringify(candidate))};
+        group = {...candidate, states, signature:questions.map(q => q.id).join('|'), contentSignature,
+          index:cursor === prior.length ? index : Math.min(index,questions.length - 1)};
+        delete group.carriedStates;
+        group.priorAttemptedCount = removed.length;
+        group.priorCorrectedCount = removed.filter(state => state.firstCorrect === false).length;
+        notebook.groups[key] = group;
+      }
+    }
     // Explicit activity consolidation only. An existing destination (including
     // a restarted round) always owns its draft. Never import notebook scores.
     if (!group && previousGroups.length) {
@@ -411,8 +465,8 @@
     function emptyState(q){
       return {selection:null,attempts:0,hintUsed:false,checked:false,runId:group.runId,questionId:q.id};
     }
-    function usableState(state,q){
-      if(!isRecord(state)||state.runId!==group.runId||state.questionId!==q.id||
+    function usableState(state,q,runId=group.runId){
+      if(!isRecord(state)||state.runId!==runId||state.questionId!==q.id||
         !Number.isInteger(state.attempts)||state.attempts<0||typeof state.checked!=='boolean')return false;
       if(inputViews?.supports(q)){
         if(!inputViews.valid(q,state))return false;
@@ -425,7 +479,7 @@
       return !state.checked||(state.selection!==null&&state.attempts>0&&typeof state.firstCorrect==='boolean'&&
         typeof state.correct==='boolean'&&state.correct===(state.selection===q.answer));
     }
-    function passed(state,q){return usableState(state,q)&&state.checked&&state.correct;}
+    function passed(state,q,runId=group.runId){return usableState(state,q,runId)&&state.checked&&state.correct;}
     function normalizeDraft(){
       // Resume old manual and between-round pauses at the validated question.
       // Selection and checked state still pass the same ownership checks.
@@ -442,7 +496,7 @@
     normalizeDraft();
     // Merely opening an older page or choosing without submitting is not an
     // older scored round. Its first real attempt may use today's star policy.
-    if (roundPolicy && [...group.states, ...Object.values(group.carriedStates || {})]
+    if (roundPolicy && !group.priorAttemptedCount && [...group.states, ...Object.values(group.carriedStates || {})]
       .every(state => !state || state.attempts === 0)) group.roundPolicy = roundPolicy;
     // Older drafts still pass the ownership/answer validation above; from this
     // revision onward a changed prompt cannot silently re-award completion.
@@ -475,6 +529,8 @@
       reviewIndex = null; cachedResult = null;
       group.index = 0; group.states = []; delete group.carriedStates;
       delete group.statisticsIncomplete;
+      delete group.priorCorrectedCount;
+      delete group.priorAttemptedCount;
       group.runId = newRunId(); group.roundPolicy = roundPolicy;
       save(); render(); revealQuestion(element, sceneView?.heading());
     }
@@ -504,7 +560,8 @@
         finishActions.setAttribute('role','group');finishActions.setAttribute('aria-label','完成后的操作');
         finishActions.append(again);finish.append(finishActions);
         element.append(finish);
-        onComplete(group.states, { runId: group.runId, roundPolicy: group.roundPolicy, index: group.index, contentSignature, userCompleted }); notifyNavigation(); return;
+        onComplete(group.states, { runId: group.runId, roundPolicy: group.roundPolicy, index: group.index, contentSignature, userCompleted,
+          ...(group.priorCorrectedCount ? {priorCorrectedCount: group.priorCorrectedCount} : {}) }); notifyNavigation(); return;
       }
       const q = questions[displayIndex];
       const activeScene = sceneView && (!sceneView.supports || sceneView.supports(q)) ? sceneView : null;
@@ -811,5 +868,5 @@
     refreshSaveStatus();
   }
   root.CanranCore = root.CanranCore || {};
-  root.CanranCore.lesson49Practice = { mount, activity, record, initializeNotebook, revealQuestion, progressLabel, sameContentSignature, renderStatistics, controllerFor: element => controllers.get(element) };
+  root.CanranCore.lesson49Practice = { mount, activity, record, initializeNotebook, revealQuestion, progressLabel, sameContentSignature, completedActivity, renderStatistics, controllerFor: element => controllers.get(element) };
 })(globalThis);

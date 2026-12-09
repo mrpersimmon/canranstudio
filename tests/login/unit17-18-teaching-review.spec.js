@@ -13,7 +13,7 @@ const {defaultBrowserType,...mobileProfile}=require('@playwright/test').devices[
 test.use({actionTimeout:10000,...(process.env.UNIT1718_BROWSER==='webkit'?{...mobileProfile,browserName:'webkit'}:{})});
 async function linkOrCopy(a,b){if((await fs.stat(a)).isDirectory())await fs.symlink(a,b,process.platform==='win32'?'junction':'dir');else await fs.copyFile(a,b);}
 
-test('现有62题五星同库更新：有效轮次、原卡全部GIF帧、姓名日期与跨设备回读不变',async({browser},info)=>{
+test('现有五星账号同库更新：有效轮次、原卡全部GIF帧、姓名日期与跨设备回读不变',async({browser},info)=>{
  test.setTimeout(240000);
  const root=path.resolve(__dirname,'../..'),temporary=await fs.mkdtemp(path.join(os.tmpdir(),'canran-u1718-teaching-review-')),oldRoot=path.join(temporary,'old-site'),dataDir=path.join(temporary,'accounts');
  const base=process.env.AWARD_TEST_BASE||'/lesson/',prefix=base.slice(0,-1),ports=require('../support/login-test-ports'),origin=ports.origin(4271);
@@ -37,7 +37,7 @@ test('现有62题五星同库更新：有效轮次、原卡全部GIF帧、姓名
   await start(true);first=await browser.newContext({baseURL:origin,...(process.env.UNIT1718_BROWSER==='webkit'?mobileProfile:{})});const p=await first.newPage();
   await adminLogin(p,base);const account=await createStudent(p,'现有五星复核班','小禾',[/Lesson 17–18/]);await signIn(p,account,base);await story(p,prefix);
   for(const id of Object.keys(ANSWERS))await activity(p,id,{base:prefix});await expect(p.locator('#starCount')).toHaveText('5');await expect(p.locator('#studentSyncStatus')).toHaveText('学习成果已同步');
-  await p.goto(base+'unit17-18/#learn/certificate');await ready(p);const date=await p.locator('#certificateDate').innerText(),before=await readLearning(p),awards=ledger();expect(awards).toHaveLength(1);expect(awards[0].edition).toBe('office-five-zones-v1');expect(Object.keys(before.records)).toHaveLength(62);expect(Boolean(before.records['u1718-tasks-v4-plural-labels'].revealed)).toBe(false);
+  await p.goto(base+'unit17-18/#learn/certificate');await ready(p);const date=await p.locator('#certificateDate').innerText(),before=await readLearning(p),awards=ledger();expect(awards).toHaveLength(1);expect(awards[0].edition).toBe('office-five-zones-v1');expect(Object.keys(before.records)).toHaveLength(38);expect(Boolean(before.records['u1718-tasks-v4-plural-labels'].revealed)).toBe(false);
   const original=info.outputPath('original-five-star.gif');let download=p.waitForEvent('download');await p.getByRole('button',{name:'保存动图',exact:true}).click();await(await download).saveAs(original);
   await stop();await start(false);await p.goto(base+'unit17-18/?course-retry=1#learn/certificate');await ready(p);await expect(p.locator('#starCount')).toHaveText('5');await expect(p.locator('#certificateDate')).toHaveText(date);await expect(p.locator('#certificateName')).toHaveText('小禾');
   const retained=info.outputPath('retained-five-star.gif');download=p.waitForEvent('download');await p.getByRole('button',{name:'保存动图',exact:true}).click();await(await download).saveAs(retained);const sharp=require('sharp');expect((await sharp(original,{animated:true}).raw().toBuffer()).equals(await sharp(retained,{animated:true}).raw().toBuffer())).toBe(true);expect(ledger()).toEqual(awards);

@@ -126,3 +126,33 @@ unit.learning.WRITING=[
 ];
 core.unit133134=unit;if(typeof document!=='undefined'&&document.documentElement.dataset.unit===unit.id)core.learningContext=unit;
 })(globalThis);
+
+// 覆盖直接与间接转述中的动词、人称、时间和句序，辨明原话来源及意图。
+(function (core) {
+  core.courseCatalog.limitRequiredQuestions(core.unit133134, {
+    grammar: [
+      'u133134-v1-g-state',
+      'u133134-v1-g-simple',
+      'u133134-v1-g-progress',
+      'u133134-v1-g-future',
+      'u133134-v1-g-perfect',
+      'u133134-v1-g-say-tell',
+      'u133134-v1-g-person',
+      'u133134-v1-g-time',
+      'u133134-v1-g-valid',
+      'u133134-v1-g-question'
+    ],
+    exam: [
+      'u133134-v1-e-state',
+      'u133134-v1-e-progress',
+      'u133134-v1-e-perfect',
+      'u133134-v1-e-past',
+      'u133134-v1-e-say-tell',
+      'u133134-v1-e-plural',
+      'u133134-v1-e-time',
+      'u133134-v1-e-reverse',
+      'u133134-v1-e-source',
+      'u133134-v1-e-wonder'
+    ]
+  });
+})(globalThis.CanranCore);

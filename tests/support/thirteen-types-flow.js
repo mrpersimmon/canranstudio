@@ -20,6 +20,9 @@ const ANSWERS={
   exam:['甲图','桌上有杯子。','左边 · 右边 · 中间','bottle · cup','It',{fills:['an','The']},['Where','is','the','bottle?'],'There is a bottle in the refrigerator.',"There's a clean cup on the table."]
  }
 };
+// Preserve the published answer sheet for the historical course fixtures.
+const publishedGrammar = ANSWERS['1-2'].trans;
+ANSWERS['1-2'].trans = publishedGrammar.filter((_, index) => index !== 1 && index !== 6);
 async function select(room,answer){
  if(Array.isArray(answer)&&await room.locator('.translation-input').count()){
   const placed=room.getByRole('group',{name:'已选词块',exact:true});while(await placed.getByRole('button').count())await placed.getByRole('button').first().click();
@@ -37,9 +40,9 @@ async function story(page,pair,base=''){
  const end=legacyFirst?room.locator('.stage-ctrl').getByRole('button',{name:/^(读完了|完成课文)$/}):courseButton(room,'finishStory');
  await end.click();
 }
-async function activity(page,pair,id,{base='',capture,keepAward=false,navigate=true}={}){
+async function activity(page,pair,id,{base='',capture,keepAward=false,navigate=true,answers=ANSWERS[pair][id]}={}){
  await require('./reward-dialog').handleRewardDialog(page,keepAward);
- if(navigate)await page.goto(`${base}/unit${pair}/#learn/${id}`);const room=page.locator('.stage-'+id),items=ANSWERS[pair][id];
+ if(navigate)await page.goto(`${base}/unit${pair}/#learn/${id}`);const room=page.locator('.stage-'+id),items=answers;
  await expect(page.locator('html')).not.toHaveAttribute('data-course-preparing','',{timeout:30000});await expect(room).toBeVisible();
  const first=await restoredPracticeIndex(room,room.locator('.practice-finish:visible'));
  if(first===null)return;
@@ -72,12 +75,12 @@ async function activity(page,pair,id,{base='',capture,keepAward=false,navigate=t
   await expect(room.locator('.completion-stats')).toBeVisible();
  }
 }
-async function complete(page,pair,base=''){
- await story(page,pair,base);for(const id of Object.keys(ANSWERS[pair]))await activity(page,pair,id,{base});
+async function complete(page,pair,base='',answers=ANSWERS[pair]){
+ await story(page,pair,base);for(const [id,items] of Object.entries(answers))await activity(page,pair,id,{base,answers:items});
  await page.goto(`${base}/unit${pair}/#learn/certificate`);
  if(pair==='1-2')await expect(page.getByRole('article',{name:'我的纪念卡'})).toBeVisible();
  else await expect(page.getByRole('button',{name:'领取单元证书',exact:true})).toBeEnabled();
  // Completion and zero-error stars are separate in the five-zone edition.
  if(pair!=='1-2')await expect(page.locator('#starCount')).toHaveText('15');
 }
-module.exports={ANSWERS,select,story,activity,complete};
+module.exports={ANSWERS,publishedGrammar,select,story,activity,complete};

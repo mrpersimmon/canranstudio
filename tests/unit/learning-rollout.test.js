@@ -6,12 +6,14 @@ const contract=require('../fixtures/learning-shell-content-contract.json');
 const references=require('../../review-bench/references.json');
 const hash=value=>crypto.createHash('sha256').update(value).digest('hex');
 
-test('whole-book review catalog includes all 72 units and their original questions',async()=>{
+test('whole-book review catalog includes the selected question IDs in teaching order for all 72 units',async()=>{
   const catalog=await loadCatalog(process.cwd());
   assert.deepEqual(catalog.courses.map(c=>c.id),UNITS);
   for(const course of catalog.courses){
     const unit=definition(process.cwd(),course.id,'/lesson/');
-    assert.equal(course.entries.filter(e=>e.kind==='question').length,Object.values(unit.questions).flat().length,course.id);
+    const expected = unit.stages.flatMap(stage => stage.activities.flatMap(([zone]) =>
+      Array.from(unit.questions[zone] || [], question => question.id)));
+    assert.deepEqual(Array.from(course.entries.filter(e=>e.kind==='question'), e=>e.questionId), Array.from(expected), course.id);
     assert.equal(new Set(course.entries.map(e=>e.id)).size,course.entries.length,course.id+' unique review entries');
     assert.equal(course.entries.filter(e=>e.kind==='reference').length,references[course.id].length,course.id+' authored reference panels');
   }
@@ -40,15 +42,23 @@ test('word-card derivatives preserve teaching geometry and leave original assets
  }
 });
 
-test('presentation rollout preserves all teaching definitions and existing reward artwork',()=>{
+// Source bytes also contain the current lesson copy and required-question selection.
+// Pin the published teaching model so a changed line of dialogue, database key,
+// stage or predecessor definition fails even when only ten questions are shown.
+function teachingStructure(unit) {
+  const {copy, questions, priorRequiredQuestions, typeCoverage, ...structure} = unit;
+  if (typeCoverage) structure.adoptedTypes = typeCoverage.adopted;
+  return structure;
+}
+
+test('required selections preserve published teaching definitions and existing reward artwork',()=>{
   assert.deepEqual(contract.units.map(u=>u.id),UNITS);
   for(const expected of contract.units){
     const u=definition(process.cwd(),expected.id,'/lesson/');
     assert.equal(u.version,expected.version,expected.id+' version');
-    // The original Windows byte fingerprint remains in the fixture for provenance.
-    // Git checks out LF on Linux; normalize only CRLF, preserving every other byte.
-    assert.equal(hash(fs.readFileSync(expected.id+'/content.js','utf8').replace(/\r\n/g,'\n')),expected.contentLf,expected.id+' content source');
-    assert.equal(hash(JSON.stringify(u.questions)),expected.questions,expected.id+' questions');
+    const published = {...u.questions, ...u.priorRequiredQuestions};
+    assert.equal(hash(JSON.stringify(published)), expected.questions, expected.id+' published question text, order and answers');
+    assert.equal(hash(JSON.stringify(teachingStructure(u))), expected.teaching, expected.id+' teaching, stages and progress');
     assert.equal(hash(JSON.stringify(u.learning.WORDS)),expected.words,expected.id+' word data');
     assert.equal(hash(JSON.stringify(u.reward)),expected.reward,expected.id+' reward rules');
     assert.equal(hash(fs.readFileSync(expected.rewardPath)),expected.rewardImage,expected.id+' original keepsake art');

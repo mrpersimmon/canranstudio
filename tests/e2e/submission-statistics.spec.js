@@ -10,14 +10,18 @@ test.use({ actionTimeout: 5000 });
 
 // Counts and language come from the reviewed teaching flows, never page state.
 for (const [pair, count] of [
-  ['3-4', 5], ['5-6', 4], ['7-8', 11], ['9-10', 13], ['11-12', 10],
-  ['13-14', 15], ['15-16', 8], ['17-18', 8], ['19-20', 15], ['21-22', 10],
-  ['23-24', 13], ['25-26', 7], ['27-28', 8], ['29-30', 10],
+  ['3-4', 5], ['5-6', 4], ['7-8', 10], ['9-10', 10], ['11-12', 10],
+  ['13-14', 10], ['15-16', 8], ['17-18', 8], ['19-20', 10], ['21-22', 10],
+  ['23-24', 10], ['25-26', 7], ['27-28', 8], ['29-30', 10],
   ['31-32', 8], ['33-34', 7], ['35-36', 5], ['37-38', 4], ['39-40', 4], ['41-42', 7]
 ]) test(`${pair} 共用结算按提交计次，手机三卡完整，刷新保留`, async ({ page }) => {
   test.setTimeout(60000);
   await page.setViewportSize({ width: 320, height: 568 });
-  if (pair === '41-42') await require('../support/unit4142-v153').activity(page, 'listen', {base:'/lesson'});
+  if (['7-8','9-10','13-14','19-20','23-24'].includes(pair)) {
+    const current = require('../support/unit' + pair.replace('-','') + '-fivezones');
+    await current.activity(page, 'listen', {base:'/lesson'});
+  }
+  else if (pair === '41-42') await require('../support/unit4142-v153').activity(page, 'listen', {base:'/lesson'});
   else if (pair === '39-40') await require('../support/unit3940-fivezones').activity(page, 'listen', {base:'/lesson'});
   else if (pair === '37-38') await require('../support/unit3738-fivezones').activity(page, 'listen', {base:'/lesson'});
   else if (pair === '35-36') await require('../support/unit3536-fivezones').activity(page, 'listen', {base:'/lesson'});

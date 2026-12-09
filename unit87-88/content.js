@@ -151,3 +151,30 @@ core.unit8788=unit;if(typeof document!=='undefined'&&document.documentElement.da
   unit.copy.questions[id]={...existing,title:existing.title||question.display?.title||question.prompt,material:[prior,'Lesson 87',...lines].filter(Boolean).join('\n')};
  }
 })(globalThis.CanranCore);
+
+globalThis.CanranCore.courseCatalog.limitRequiredQuestions(globalThis.CanranCore.unit8788, {
+  grammar: [
+    'u8788-v1-g-result',
+    'u8788-v1-g-form',
+    'u8788-v1-g-subject',
+    'u8788-v1-g-not-yet',
+    'u8788-v1-g-when',
+    'u8788-v1-g-did',
+    'u8788-v1-g-irregular',
+    'u8788-v1-g-closed-duration',
+    'u8788-v1-g-since',
+    'u8788-v1-g-independent-duration'
+  ],
+  exam: [
+    'u8788-v1-e-plate',
+    'u8788-v1-e-ending',
+    'u8788-v1-e-forms',
+    'u8788-v1-e-status',
+    'u8788-v1-e-still',
+    'u8788-v1-e-question',
+    'u8788-v1-e-duration',
+    'u8788-v1-e-since',
+    'u8788-v1-e-meet',
+    'u8788-v1-e-now-past'
+  ]
+});

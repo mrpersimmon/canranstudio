@@ -339,3 +339,21 @@ core.unit1718=unit;if(globalThis.document?.documentElement.dataset.unit===unit.i
   unit.copy.questions[id]={...existing,title:existing.title||question.display?.title||question.prompt,material:[prior,'Lesson 17',...lines].filter(Boolean).join('\n')};
  }
 })(globalThis.CanranCore);
+
+// Keep the published question set available for resuming and syncing older rounds.
+globalThis.CanranCore.courseCatalog.limitRequiredQuestions(globalThis.CanranCore.unit1718, {
+  grammar: [
+    'u1718-five-g-who-answer', 'u1718-five-g-job-answer',
+    'u1718-five-g-who-be', 'u1718-tasks-v4-plural-labels',
+    'u1718-five-g-irregular', 'u1718-five-g-compound',
+    'u1718-five-g-groups', 'u1718-five-g-singular-s',
+    'u1718-five-g-pair', 'u1718-five-g-whole-plural'
+  ],
+  exam: [
+    'u1718-v1-exam-introduce', 'u1718-v1-final-v2-identity',
+    'u1718-v1-final-v2-pronouns', 'u1718-v1-final-v2-job-choice',
+    'u1718-v1-final-v2-ask-jobs', 'u1718-five-e-body-one',
+    'u1718-five-e-fish', 'u1718-five-e-person',
+    'u1718-five-e-singular', 'u1718-five-e-who-plural'
+  ]
+});

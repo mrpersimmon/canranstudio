@@ -136,3 +136,33 @@ unit.learning.WRITING=[
 ];
 core.unit141142=unit;if(typeof document!=='undefined'&&document.documentElement.dataset.unit===unit.id)core.learningContext=unit;
 })(globalThis);
+
+// 覆盖不同时态的被动语态、动词短语与状态区别，保留 by 后代词宾格两处核查。
+(function (core) {
+  core.courseCatalog.limitRequiredQuestions(core.unit141142, {
+    grammar: [
+      'u141142-v1-g-focus',
+      'u141142-v1-g-present',
+      'u141142-v1-g-past',
+      'u141142-v1-g-participle',
+      'u141142-v1-g-progressive',
+      'u141142-v1-g-future',
+      'u141142-v1-g-particle',
+      'u141142-v1-g-question',
+      'u141142-v1-g-state',
+      'u141142-v1-g-by-case'
+    ],
+    exam: [
+      'u141142-v1-e-present',
+      'u141142-v1-e-participle',
+      'u141142-v1-e-progressive',
+      'u141142-v1-e-future',
+      'u141142-v1-e-pronouns',
+      'u141142-v1-e-state',
+      'u141142-v1-e-factreply',
+      'u141142-v1-e-sequence',
+      'u141142-v1-e-evidence',
+      'u141142-v1-e-by-case'
+    ]
+  });
+})(globalThis.CanranCore);

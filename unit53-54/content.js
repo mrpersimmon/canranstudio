@@ -141,3 +141,30 @@ if(root.document?.documentElement.dataset.unit===unit.id)core.learningContext=un
   unit.copy.questions[id]={...existing,title:existing.title||question.display?.title||question.prompt,material:[prior,'Lesson 53',...lines].filter(Boolean).join('\n')};
  }
 })(globalThis.CanranCore);
+
+globalThis.CanranCore.courseCatalog.limitRequiredQuestions(globalThis.CanranCore.unit5354, {
+  grammar: [
+    'u5354-v1-g-meaning',
+    'u5354-v1-g-object',
+    'u5354-v1-g-forms',
+    'u5354-v1-g-order',
+    'u5354-v1-g-invite',
+    'u5354-v1-g-want-person',
+    'u5354-v1-g-appearance',
+    'u5354-v1-g-opinion',
+    'u5354-v1-g-independent-forms',
+    'u5354-v1-g-independent-about'
+  ],
+  exam: [
+    'u5354-v1-e-directions',
+    'u5354-v1-e-origin',
+    'u5354-v1-e-regions',
+    'u5354-v1-e-like',
+    'u5354-v1-e-person',
+    'u5354-v1-e-invite',
+    'u5354-v1-e-feel',
+    'u5354-v1-e-question',
+    'u5354-v1-e-adverb',
+    'u5354-v1-e-transfer'
+  ]
+});

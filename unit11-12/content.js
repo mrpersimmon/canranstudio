@@ -458,3 +458,21 @@ core.unit1112=unit;if(globalThis.document?.documentElement.dataset.unit===unit.i
   unit.copy.questions[id]={...existing,title:existing.title||question.display?.title||question.prompt,material:[prior,'Lesson 11',...lines].filter(Boolean).join('\n')};
  }
 })(globalThis.CanranCore);
+
+// Keep the published question set available for resuming and syncing older rounds.
+globalThis.CanranCore.courseCatalog.limitRequiredQuestions(globalThis.CanranCore.unit1112, {
+  grammar: [
+    'u1112-five-g-whose-who', 'u1112-v1-owner-your',
+    'u1112-five-g-our-their', 'u1112-five-g-its',
+    'u1112-five-g-my-mine', 'u1112-tasks-v4-owner-apostrophe',
+    'u1112-five-g-single', 'u1112-five-g-plural',
+    'u1112-five-g-joint', 'u1112-five-g-not-mine'
+  ],
+  exam: [
+    'u1112-v1-exam-read', 'u1112-v1-exam-perhaps',
+    'u1112-five-e-viewpoint', 'u1112-final-v2-expand-is',
+    'u1112-final-v2-build-question', 'u1112-final-v2-return-thanks',
+    'u1112-five-e-its', 'u1112-five-e-noun-number',
+    'u1112-five-e-joint-separate', 'u1112-five-e-not-yours'
+  ]
+});

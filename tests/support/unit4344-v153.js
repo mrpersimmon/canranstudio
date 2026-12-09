@@ -6,7 +6,8 @@ const {ANSWERS:OLD}=require('./unit4344');
 const SPEAKERS=['Penny','Sam','Sam','Penny','Sam','Penny','Penny','Sam','Penny','Sam','Sam','Penny','Penny','Sam','Penny'];
 const DIALOGUE=['Can you make the tea, Sam?','Yes, of course I can, Penny.','Is there any water in this kettle?','Yes, there is.','Where’s the tea?','It’s over there, behind the teapot.','Can you see it?','I can see the teapot, but I can’t see the tea.','There it is! It’s in front of you!','Ah yes, I can see it now.','Where are the cups?','There are some in the cupboard.','Can you find them?','Yes. Here they are.','Hurry up, Sam! The kettle’s boiling!'];
 // Reviewed manuscript: textbook 86–89, guide 79, workbook 119–125.
-const ANSWERS={listen:OLD.listen,roles:OLD.roles,grammar:[...OLD.grammar.slice(0,10),{fills:['are','aren’t']},['but','I','can’t','see the tea'],'Sam can make the tea.'],apply:OLD.apply,exam:[...OLD.exam,'Penny can make the tea.']};
+const PUBLISHED_ANSWERS={listen:OLD.listen,roles:OLD.roles,grammar:[...OLD.grammar.slice(0,10),{fills:['are','aren’t']},['but','I','can’t','see the tea'],'Sam can make the tea.'],apply:OLD.apply,exam:[...OLD.exam,'Penny can make the tea.']};
+const ANSWERS = require('./required-answers').requiredAnswers('unit43-44', PUBLISHED_ANSWERS);
 
 async function select(room,answer){await commonSelect(room,answer);}
 async function story(page,base=''){
@@ -32,4 +33,4 @@ async function activity(page,id,{base='',inspect,keepAward=false,expectPerfect=t
  }
  return room;
 }
-module.exports={ANSWERS,DIALOGUE,SPEAKERS,select,story,activity};
+module.exports={PUBLISHED_ANSWERS,ANSWERS,DIALOGUE,SPEAKERS,select,story,activity};

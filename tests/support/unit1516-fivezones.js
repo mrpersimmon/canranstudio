@@ -4,12 +4,13 @@ const {expect}=require('@playwright/test');
 const {select:commonSelect}=require('./units1-30-tasks');
 const {ANSWERS:OLD,DIALOGUE,SPEAKERS}=require('./unit15-16-flow');
 // Independent manuscript: reviewed source pages and target map, never runtime answers.
-const ANSWERS={
+const PUBLISHED_ANSWERS={
 listen:OLD.listen,
 roles:[...OLD.roles,'不能确定，只知道不属于姑娘们'],
 grammar:[{fills:['officers']},{fills:['cases']},{fills:['watches','boxes']},{fills:['babies','boys']},{fills:['Henrys']},{fills:['photos','potatoes']},{fills:['knives','leaves']},'handkerchiefs；英式也可用handkerchieves',{fills:['am','is']},{fills:["They're","I'm not"]},"We aren't tourists. / We're not tourists.",{fills:['Are','these']},{fills:['We','Our']},{fills:['an','a']},'只指小林一个人的',{fills:['are','cars']}],
 apply:[OLD.reply[0],OLD.reply[1],...OLD.trans,'Your passports, please.'],
 exam:[OLD.exam[0],OLD.exam[1],{fills:["we aren't"]},{fills:['are','Dutch']},{fills:['Are','these']},{fills:['are','Our']},OLD.exam[6],{fills:['friends','dresses']},{fills:['an','a']},OLD.exam[9],OLD.exam[10],{fills:['cities','keys']},{fills:['radios','tomatoes']},{fills:['leaves','roofs']},'two Henrys','两种复数写法都可以','We are not tourists.',{fills:['am','is']},'不能，your可能指一人或多人','These are my passports.','We are tourists.']};
+const ANSWERS = require('./required-answers').requiredAnswers('unit15-16', PUBLISHED_ANSWERS);
 async function select(room,answer){await commonSelect(room,answer);}
 async function story(page,base=''){
  await page.goto(base+'/unit15-16/#learn/text');const room=page.locator('.stage-text');await expect(room).toBeVisible({timeout:30000});
@@ -34,4 +35,4 @@ async function activity(page,id,{base='',inspect,keepAward=false,expectPerfect=t
  }
  return room;
 }
-module.exports={ANSWERS,DIALOGUE,SPEAKERS,select,story,activity};
+module.exports={PUBLISHED_ANSWERS,ANSWERS,DIALOGUE,SPEAKERS,select,story,activity};

@@ -168,13 +168,17 @@
       else rounds.delete(id);
       const previous = awards.state();
       const qualifies = awards.record(id, states, round), state = awards.state();
-      const perfect = qualifies && states.every(answer => answer.firstCorrect === true);
+      const previousErrors = round.priorCorrectedCount || 0;
+      const perfect = qualifies && !previousErrors && states.every(answer => answer.firstCorrect === true);
       const corrected = states.filter(answer => answer.firstCorrect === false).length;
-      const oldCorrected = round.roundPolicy === unit.reward.edition && corrected > 0;
+      const oldCorrected = round.roundPolicy === unit.reward.edition && corrected + previousErrors > 0;
       const upgrade = !core.awardRules.supportsPolicy(unit.reward.edition, round.roundPolicy);
       const fallback = oldCorrected ? '旧轮已订正完成。新一轮里，订正也能得星。'
         : upgrade ? UPGRADE : '已保留作答记录。新一轮完成全部题目即可得星。';
-      const feedback = qualifies ? (perfect ? '一次全对' : '你订正了 ' + corrected + ' 题') : '';
+      const feedback = qualifies ? (perfect ? '一次全对' : [
+        corrected ? '你订正了 ' + corrected + ' 题' : '',
+        previousErrors ? '精简前有 ' + previousErrors + ' 题答错过' : ''
+      ].filter(Boolean).join(' · ')) : '';
       const result = node('p', 'completion-award award-round-result');
       result.dataset.zone = id;
       result.dataset.perfect = String(perfect);

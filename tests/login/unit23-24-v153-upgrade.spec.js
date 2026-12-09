@@ -6,6 +6,7 @@ const {test,expect}=require('@playwright/test');
 const fs=require('node:fs/promises'),os=require('node:os'),path=require('node:path');
 const {createApp}=require('../../server/app'),{openStore}=require('../../server/store');
 const {adminLogin,createStudent,signIn}=require('./helpers');
+const {expectPreservedRounds}=require('../support/v153-required-rounds');
 const old=require('../support/unit2324-before-v153'),fresh=require('../support/unit2324-fivezones');
 const {FILES}=require('../support/unit2324-v153-legacy');
 const readLearning=p=>p.evaluate(()=>JSON.parse(localStorage.getItem('canran:lesson:unit23-24:learning:v1')));
@@ -37,9 +38,23 @@ test('原45题五星同库更新：原卡全部帧、日期、未改轮次和跨
   const retained=info.outputPath('retained-five-star.gif');download=p.waitForEvent('download');await p.getByRole('button',{name:'保存动图',exact:true}).click();await(await download).saveAs(retained);const sharp=require('sharp');expect((await sharp(original,{animated:true}).raw().toBuffer()).equals(await sharp(retained,{animated:true}).raw().toBuffer())).toBe(true);expect(ledger()).toEqual(awards);await p.locator('.stage-certificate .story-award-paper').screenshot({path:info.outputPath('retained-five-star-card.png')});
   second=await browser.newContext({baseURL:origin,timezoneId:'UTC',...(process.env.UNIT2324_BROWSER==='webkit'?mobileProfile:{})});const other=await second.newPage();await signIn(other,account,base);await other.goto(base+'unit23-24/#learn/certificate');await ready(other);await expect(other.locator('#starCount')).toHaveText('5');await expect(other.locator('#certificateDate')).toHaveText(date);await expect(other.locator('#certificateName')).toHaveText('小禾');
   const after=await readLearning(other);await fs.writeFile(info.outputPath('after45-progress.json'),JSON.stringify(after));info.annotations.push({type:'history-storage',description:JSON.stringify({snapshot:Boolean(after.activity.unit2324V153Snapshot),remote:Boolean(after.activity.unit2324V153Progress),marker:after.activity.unit2324V153Migration,remoteRecords:Object.keys(after.activity.unit2324V153Progress?.records||{}).length})});expect((after.activity.unit2324V153Snapshot||after.activity.unit2324V153Progress).records).toEqual(priorRecords);if(chain){expect(Object.keys(after.activity.unit2324LegacyProgress.records)).toHaveLength(32);expect(after.activity.unit2324LegacyProgress.records).toEqual(before.activity.unit2324LegacyProgress.records);}await other.getByText('之前的五星学习记录',{exact:true}).click();await expect(other.locator('.historical-learning li')).toHaveCount(45);
-  for(const id of ['listen','grammar','apply']){await other.goto(base+'unit23-24/#learn/'+id);await ready(other);await expect(other.locator('.stage-'+id+' .completion-number')).toHaveText([String(old.ANSWERS[id].length),String(old.ANSWERS[id].length),'0']);const key='unit2324-'+id+'-practice/five-zones-v1';expect(after.groups[key].runId).toBe(before.groups[key].runId);expect(after.groups[key].states).toEqual(before.groups[key].states);}
+  await expectPreservedRounds(other,'unit23-24',['listen','grammar','apply'],before,readLearning,{base,secondDevice:true});
   await other.goto(base+'unit23-24/#learn/roles');await expect(other.locator('.stage-roles .progress-copy')).toHaveText('第 2 / 2 题');await expect(other.locator('.stage-roles').getByRole('button',{name:'检查答案',exact:true})).toBeDisabled();await fresh.activity(other,'roles',{base:prefix,expectPerfect:false});
-  await other.goto(base+'unit23-24/#learn/exam');await expect(other.locator('.stage-exam .progress-copy')).toHaveText('第 8 / 15 题');await expect(other.locator('.stage-exam').getByRole('button',{name:'检查答案',exact:true})).toBeDisabled();await fresh.activity(other,'exam',{base:prefix,expectPerfect:false});
+  await other.goto(base+'unit23-24/#learn/exam');
+  const currentExam=after.groups['unit2324-exam-practice/v153'];
+  const oldExam=before.groups['unit2324-exam-practice/five-zones-v1'];
+  expect(currentExam.index).toBe(10);
+  // The v1.53 handoff carries answers, but does not establish statistics
+  // for a single newly practiced round.
+  expect(currentExam.statisticsIncomplete).toBe(true);
+  await expect(other.locator('.stage-exam .completion-number')).toHaveText(['—','—','—']);
+  for(const state of currentExam.states){
+    const prior=oldExam.states.find(row=>row.questionId===state.questionId);
+    expect(prior).toBeDefined();
+    expect(state.selection).toBe(prior.selection);
+    expect(state.attempts).toBe(prior.attempts);
+    expect(state.firstCorrect).toBe(prior.firstCorrect);
+  }
   // Re-practising unchanged questions records the new visible support without
   // rewriting the frozen original independent submissions or old award date.
   await other.goto(base+'unit23-24/#learn/grammar');await other.locator('.stage-grammar').getByRole('button',{name:'再练一轮',exact:true}).click();await fresh.activity(other,'grammar',{base:prefix});await expect(other.locator('#studentSyncStatus')).toHaveText('学习成果已同步');expect(ledger()).toEqual(awards);await p.reload();await ready(p);expect((await readLearning(p)).activity.unit2324V153Snapshot.records).toEqual(before.records);await expect(p.locator('#certificateDate')).toHaveText(date);

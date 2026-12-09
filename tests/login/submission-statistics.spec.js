@@ -97,7 +97,7 @@ test('旧课包升级保留中途错答、既有五星和首次满星日期，�
   const { UNITS } = require('../../server/catalog');
   const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'canran-statistics-upgrade-'));
   const root = path.resolve(__dirname, '../..'), origin = require('../support/login-test-ports').origin(4248);
-  const frozen = new Set(['core/lesson49-practice.js', 'unit1-2/completion.js', 'unit1-2/completion.css']);
+  const frozen = new Set(['core/lesson49-practice.js', 'unit1-2/unit.js', 'unit1-2/content.js', 'unit1-2/completion.js', 'unit1-2/completion.css']);
   let server, first, second;
   const start = async old => {
     const bundle = old ? await createCoursePackages({ root, basePath: base, courseIds: UNITS, isolatedDefinitions: true,
@@ -113,7 +113,10 @@ test('旧课包升级保留中途错答、既有五星和首次满星日期，�
     await signIn(p, account, base);
     await flow.story(p, '1-2', base.slice(0, -1));
     for (const [index, id] of ['listen', 'roles', 'trans', 'manners', 'exam'].entries()) {
-      await flow.activity(p, '1-2', id, { base: base.slice(0, -1), keepAward: true });
+      await flow.activity(p, '1-2', id, {
+        base: base.slice(0, -1), keepAward: true,
+        answers: id === 'trans' ? flow.publishedGrammar : flow.ANSWERS['1-2'][id]
+      });
       const reward = p.getByRole('dialog', { name: /纪念卡结算/ });
       await expect(reward.getByRole('group', { name: `已获得 ${index + 1} / 5 颗星`, exact: true })).toBeVisible();
       await expect(reward).not.toHaveAttribute('data-dismissible', 'false'); await reward.press('Escape'); await expect(reward).not.toBeVisible();

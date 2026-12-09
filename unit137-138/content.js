@@ -122,3 +122,33 @@ unit.learning.WRITING=[
 ];
 core.unit137138=unit;if(typeof document!=='undefined'&&document.documentElement.dataset.unit===unit.id)core.learningContext=unit;
 })(globalThis);
+
+// 保留条件句的语序、指令、情态动词与 if/whether 的边界，独立判断未知结果。
+(function (core) {
+  core.courseCatalog.limitRequiredQuestions(core.unit137138, {
+    grammar: [
+      'u137138-v1-g-condition',
+      'u137138-v1-g-form',
+      'u137138-v1-g-third',
+      'u137138-v1-g-order',
+      'u137138-v1-g-question',
+      'u137138-v1-g-can',
+      'u137138-v1-g-command',
+      'u137138-v1-g-if-meaning',
+      'u137138-v1-g-whether',
+      'u137138-v1-g-reverse'
+    ],
+    exam: [
+      'u137138-v1-e-form',
+      'u137138-v1-e-negative',
+      'u137138-v1-e-question',
+      'u137138-v1-e-must',
+      'u137138-v1-e-command',
+      'u137138-v1-e-meaning',
+      'u137138-v1-e-whether',
+      'u137138-v1-e-unknown',
+      'u137138-v1-e-plan',
+      'u137138-v1-e-chain'
+    ]
+  });
+})(globalThis.CanranCore);

@@ -5,7 +5,8 @@ const {select:commonSelect}=require('./units1-30-tasks');
 const {ANSWERS:OLD}=require('./unit4142');
 const SPEAKERS=['Sam','Penny','Sam','Sam','Sam','Penny','Penny','Penny','Penny','Penny','Penny','Penny','Penny','Penny','Sam','Penny'];
 const DIALOGUE=['Is that bag heavy, Penny?','Not very.','Here!','Put it on this chair.',"What's in it?",'A piece of cheese.','A loaf of bread.','A bar of soap.','A bar of chocolate.','A bottle of milk.','A pound of sugar.','Half a pound of coffee.','A quarter of a pound of tea.','And a tin of tobacco.','Is that tin of tobacco for me?',"Well, it's certainly not for me!"];
-const ANSWERS={listen:OLD.listen,roles:OLD.roles,grammar:[...OLD.grammar,'可以，some也能用于这种问句。',{fills:['Are','aren’t']}],apply:OLD.apply,exam:[...OLD.exam.slice(0,8),'Is there any sugar in that bag?',...OLD.exam.slice(9),'Are there any cups? — Yes, there are.\nAre there any plates? — No, there aren’t.','可以，问句在这种情境中也能用some。']};
+const PUBLISHED_ANSWERS={listen:OLD.listen,roles:OLD.roles,grammar:[...OLD.grammar,'可以，some也能用于这种问句。',{fills:['Are','aren’t']}],apply:OLD.apply,exam:[...OLD.exam.slice(0,8),'Is there any sugar in that bag?',...OLD.exam.slice(9),'Are there any cups? — Yes, there are.\nAre there any plates? — No, there aren’t.','可以，问句在这种情境中也能用some。']};
+const ANSWERS = require('./required-answers').requiredAnswers('unit41-42', PUBLISHED_ANSWERS);
 
 async function select(room,answer){await commonSelect(room,answer);}
 async function story(page,base=''){
@@ -31,4 +32,4 @@ async function activity(page,id,{base='',inspect,keepAward=false,expectPerfect=t
  }
  return room;
 }
-module.exports={ANSWERS,DIALOGUE,SPEAKERS,select,story,activity};
+module.exports={PUBLISHED_ANSWERS,ANSWERS,DIALOGUE,SPEAKERS,select,story,activity};

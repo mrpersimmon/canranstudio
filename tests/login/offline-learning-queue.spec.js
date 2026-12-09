@@ -5,9 +5,11 @@ const {courseReadyForAssertions}=require('../support/completion-layout');
 const {devices,contextOptions}=require('../support/required-phone-devices');
 const {definition}=require('../../server/progress'),observer=require('../../server/public/learning-observer'),model=require('../../review-bench/state-model');
 const base=process.env.AWARD_TEST_BASE||'/lesson/',course='unit143-144';
+const unit=definition(process.cwd(),course,base);
+const load=require('../support/offline-queue-load').offlineQueueLoad(unit);
 function offlineWork(prefix){
- const unit=definition(process.cwd(),course,base);let observations,book;
- for(let n=0;n<25;n++){
+ let observations,book;
+ for(let n=0;n<load.rounds;n++){
   const groups={},activity={unitCompleted:{},unitAwardClaims:{}},records={};
   for(const [id,qs]of Object.entries(unit.questions)){
    const runId=prefix+'-'+n+'-'+id,states=qs.map(q=>model.questionState(q,runId,'correct'));
@@ -40,7 +42,7 @@ for(const device of devices)test('offline queue drains from the course and home 
    p.off('response',read);
    expect(posts.length).toBeGreaterThan(1);expect(posts.every(r=>r.status===200&&Buffer.byteLength(r.body)<=512*1024)).toBe(true);
    const sent=posts.map(r=>JSON.parse(r.body)),states=new Set(sent.flatMap(q=>(q.observations?.groups||[]).flatMap(g=>g.states.map(s=>g.runId+'/'+s.questionId))));
-   expect([...states].filter(k=>k.startsWith(surface+'-')).length).toBe(25*65);
+   expect([...states].filter(k=>k.startsWith(surface+'-')).length).toBe(load.submissions);
    const who=await (await p.request.get(base+'api/me')).json(),summary=who.courses.find(c=>c.id===course);
    expect(summary.stars).toBe(5);expect(summary.firstFullStarAt).toBeTruthy();
    if(date)expect(summary.firstFullStarAt).toBe(date);date=summary.firstFullStarAt;

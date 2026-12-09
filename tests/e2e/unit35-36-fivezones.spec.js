@@ -6,7 +6,7 @@ const {ANSWERS,DIALOGUE,SPEAKERS,select,story,activity}=require('../support/unit
 const {expectCompactCompletion}=require('../support/completion-layout');
 test.use({actionTimeout:7000,...(process.env.UNIT3536_BROWSER==='webkit'?{browserName:'webkit'}:{})});
 
-test('43题、15句完整对白、五区五星与逐题未答材料可完成',async({page},info)=>{
+test('35题、15句完整对白、五区五星与逐题未答材料可完成',async({page},info)=>{
  test.setTimeout(240000);const errors=[],voices=[];page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(/\/audio\/|\/tts(?:\/|\?)/.test(r.url()))voices.push(r.url());});await story(page);
  for(const id of Object.keys(ANSWERS))await activity(page,id,{inspect:async(room,index,state)=>{if(state!=='before')return;const material=room.locator('.practice-context');if(await material.count())await withReadingMaterial(room,'.practice-context',async view=>{await expect(view.locator('.practice-context')).toBeVisible();});await room.screenshot({path:info.outputPath(id+'-'+String(index+1).padStart(2,'0')+'-unanswered.png')});}});
  await expect(page.locator('#starCount')).toHaveText('5');await page.goto('/unit35-36/#learn/certificate');await expect(page.locator('.story-award-panel')).toContainText('细心村庄观察员');expect(errors).toEqual([]);expect(voices).toEqual([]);await page.locator('.story-award-panel').screenshot({path:info.outputPath('five-stars.png')});

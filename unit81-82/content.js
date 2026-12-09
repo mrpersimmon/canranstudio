@@ -151,3 +151,30 @@ core.unit8182=unit;if(typeof document!=='undefined'&&document.documentElement.da
   unit.copy.questions[id]={...existing,title:existing.title||question.display?.title||question.prompt,material:[prior,'Lesson 81',...lines].filter(Boolean).join('\n')};
  }
 })(globalThis.CanranCore);
+
+globalThis.CanranCore.courseCatalog.limitRequiredQuestions(globalThis.CanranCore.unit8182, {
+  grammar: [
+    'u8182-v1-g-eat',
+    'u8182-v1-g-activities',
+    'u8182-v1-g-habit',
+    'u8182-v1-g-now',
+    'u8182-v1-g-past',
+    'u8182-v1-g-did',
+    'u8182-v1-g-does',
+    'u8182-v1-g-plan',
+    'u8182-v1-g-no-got',
+    'u8182-v1-g-independent-now'
+  ],
+  exam: [
+    'u8182-v1-e-words',
+    'u8182-v1-e-ending',
+    'u8182-v1-e-time',
+    'u8182-v1-e-meaning',
+    'u8182-v1-e-not-now',
+    'u8182-v1-e-did',
+    'u8182-v1-e-plan',
+    'u8182-v1-e-articles',
+    'u8182-v1-e-eating',
+    'u8182-v1-e-timeline'
+  ]
+});

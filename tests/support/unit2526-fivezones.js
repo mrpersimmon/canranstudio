@@ -5,12 +5,13 @@ const {select:commonSelect}=require('./units1-30-tasks');
 const {ANSWERS:OLD,DIALOGUE}=require('./unit25-26-flow');
 // Independent manuscript: reviewed source pages and target map, never runtime answers.
 const SPEAKERS=Array.from({length:12},(_,i)=>String(i+1).padStart(2,'0'));
-const ANSWERS={
+const PUBLISHED_ANSWERS={
  listen:OLD.listen,roles:OLD.roles,
  grammar:['the',{fills:['the']},{fills:['the','the']},{fills:['the','the']},{fills:['the','the']},'go to bed · play the piano',['Where','is','the spoon?'],{fills:['There','It']},{fills:['is','isn’t']},{pairs:[['in the kitchen','在厨房里'],['in a blue coat','穿着蓝色外套'],['in English','用英语']]},...OLD.be],
  apply:[...OLD.observe,...OLD.trans,...OLD.errands],
  exam:[...OLD.exam,{fills:['the']},{fills:['the']},{fills:['the']},{fills:['the','the']},'go to school · play the piano','她穿着蓝色外套。',{fills:['Is','isn’t']},{fills:['the','the']}]
 };
+const ANSWERS = require('./required-answers').requiredAnswers('unit25-26', PUBLISHED_ANSWERS);
 
 async function select(room,answer){await commonSelect(room,answer);}
 async function story(page,base=''){
@@ -36,4 +37,4 @@ async function activity(page,id,{base='',inspect,keepAward=false,expectPerfect=t
  }
  return room;
 }
-module.exports={ANSWERS,DIALOGUE,SPEAKERS,select,story,activity};
+module.exports={PUBLISHED_ANSWERS,ANSWERS,DIALOGUE,SPEAKERS,select,story,activity};

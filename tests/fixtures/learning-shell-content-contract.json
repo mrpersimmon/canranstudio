@@ -1,6 +1,7 @@
 {
   "created": "2026-11-09",
   "purpose": "Preserve teaching and awarded artwork during the whole-book presentation rollout.",
+  "teachingSource": "816dbde8",
   "units": [
     {
       "id": "unit1-2",
@@ -11,6 +12,7 @@
       "reward": "1dd38067e23f598ce161a3690d2e51c70e0dd6effe44e73ac22165aba184875e",
       "rewardPath": "assets/awards/unit1-2-handbag-closeup.webp",
       "rewardImage": "db5610ec1a4b1c6f0e6455d40054eca9240be0c26d6cc677a7d81e71e5b51826",
+      "teaching": "569c03800439e56e1a8bc01d94a0d75292695ed341689be5f3098c84d00bedd5",
       "contentLf": "6ff7a00085a76d0ab8d22fd9df4262830137531e3b6d2d26da37afbb1996d710"
     },
     {
@@ -22,6 +24,7 @@
       "reward": "77d521dd453c3bf164c76da2ca43d867975afc81c2193a987e1967fa19a866c2",
       "rewardPath": "assets/awards/unit3-4-umbrella.webp",
       "rewardImage": "c36f3c84e55f3b97db64e2fc8b9d2735a5587fb2734ab314f61afa1102eebc3f",
+      "teaching": "4bc6d4a15644bc3c53ea3ab7a6bf12957281a49704e8a4c7c161f0a80da5ee24",
       "contentLf": "72942300e1d8fe8d9d5c631265ca07fea03818b9a136fb87bbef7133978ae37b"
     },
     {
@@ -33,6 +36,7 @@
       "reward": "8a196e259efe48d0250e836c465b49223c15929707dbfa19ea859a84ecf88705",
       "rewardPath": "assets/awards/unit5-6-friends.webp",
       "rewardImage": "5e14f4b2b4ec86ede7bc586e0df14de4fe50adaefc55659c799eb5b8dfbe06bd",
+      "teaching": "5cbd3a875f0e540d1e9f6cde1b54056dd433f472047b92f0521937a8db3c2f00",
       "contentLf": "7adac08e5458c7c5c3acc58179c2c75a7de4d8790ccbf9dfb19403d94328f652"
     },
     {
@@ -44,6 +48,7 @@
       "reward": "09707a3901f8a98ccc8709880d8fcbe631c7f15b521639b6ef1242a65bd086b5",
       "rewardPath": "assets/unit7-8/keepsake-story-v1.webp",
       "rewardImage": "4ef63b50f8cd719ca4dabb1247eb69c513bb12be61873942376a9a5a7f566e2e",
+      "teaching": "86cbd06512ec45874daf340d2d0c712aea3f18695777ceb36934866f99d808e0",
       "contentLf": "011ca35c6ca9600ebbea1e8b0cd20f26d37a2ac49dd07a5ba8972780a18d856f"
     },
     {
@@ -55,6 +60,7 @@
       "reward": "b729e90a10e741470fe3fbe7480a4b4e1b1155c88e11673189dfad06a1446388",
       "rewardPath": "assets/unit9-10/keepsake-story-v1.webp",
       "rewardImage": "24fc87212a79a3b5eff0c5581de19b26083e4364842e927663b76e02e2122c03",
+      "teaching": "bcb50b9f8ebca42fad11ed5e3f3370279a5e7c0331e7d97487463d27eae8adf4",
       "contentLf": "d53bd1ca6e660c03536803656c81db3d6220a030e6acec4c382caefc210ae68b"
     },
     {
@@ -66,6 +72,7 @@
       "reward": "19f93702c473d283b0f48730e9304ec3e9ea2d6f7dd55b08732109a7b099ecd0",
       "rewardPath": "assets/unit11-12/keepsake-story-v1.webp",
       "rewardImage": "2bfabc4d5811e2f3717151af2ad61d11800d0de6df5263b1d49fa2c5b44d1d6d",
+      "teaching": "24a9dd8fb5d45f00b1831840744ea88edb03659892504b9df08da793846bd154",
       "contentLf": "7128fcf5be03903e14c25974950c97e5417975d5b6bf2e5a0b6bd6ff30ed8cb2"
     },
     {
@@ -77,6 +84,7 @@
       "reward": "d3bcb7579d77c5d98aeb61601fae0ed30665008e4dc9842e9ea77b0c59d7b459",
       "rewardPath": "assets/unit13-14/keepsake-story-v1.webp",
       "rewardImage": "c281ea08de4915d923fe4e84aa96e54eb909c08b30b8ebc7892ddca414fc712a",
+      "teaching": "d2c252510d5eecec74d4a71e2ff45d7279daf8d954ea6b25e869c2b8c0382ca7",
       "contentLf": "41510eb9f6f0979fd5fd780583b2d646805c44d248a9e87a45bf81ba77915e05"
     },
     {
@@ -88,6 +96,7 @@
       "reward": "8fbe845891a7aa5d09375dc91354622d54c6fba9d467a76658930e398763af77",
       "rewardPath": "assets/unit15-16/keepsake-story-v1.webp",
       "rewardImage": "9f917bd5d9a5f063b884a19624c678c747f5435c76484fb8512ec0a0f12ac3e0",
+      "teaching": "27be0d6ad9ed6ba3f519213e9dbf79a6b426043b896331cbe7282f38ede55cb0",
       "contentLf": "e02740b27b7f02cfd1f63c020f3af0b221e7f1e7026a68fe89df426e1f2ed8de"
     },
     {
@@ -99,6 +108,7 @@
       "reward": "7734dde36524b59550c7f9ffe5df3f048e50f2d57b6ca87c9cc05b2ed3f4c9c8",
       "rewardPath": "assets/unit17-18/keepsake-story-v1.webp",
       "rewardImage": "8062f624d5bb351fd30b2cb2f8d087ef8d5c785f795cc0c7362b9a5aefde239c",
+      "teaching": "b9e8acac49f84ac81b7eff0aa50c7a59818e633f7c4c930ba90f04ffdda041b8",
       "contentLf": "1ef778545b5f8241f6c1930899ccccc13bdba5d34e929835e44210308582f6e4"
     },
     {
@@ -110,6 +120,7 @@
       "reward": "1f97fe395b903596b8a46790cb33dfeb99b100affe7e668fe8eb063f2662cefb",
       "rewardPath": "assets/unit19-20/keepsake-story-v1.webp",
       "rewardImage": "8ed2a905b04195c06b4e3ed2fe3099655e8c70b0b1f3e9e78755f3f48f2cd862",
+      "teaching": "937040e666d741b45f1d395f8db22b9f493ed16af82ecada460a1f8c421735cc",
       "contentLf": "6905d7a82d0f923418f6e8a88b13dbc14da10fd815d7dec02bb59ce57cc6cc9b"
     },
     {
@@ -121,6 +132,7 @@
       "reward": "9cbe04724e48dc3db8cc732120e5ac8b82b7566f43606be18e6283fc5e516e58",
       "rewardPath": "assets/unit21-22/keepsake-story-v1.webp",
       "rewardImage": "a05446ae88100eda18104adcfe9128dbfff92eff08cb77a05f27ede496d20795",
+      "teaching": "b9a1887d2a00d6a40cb95d0500ec02e08aae83df7b7d86c2afd10e50ab481467",
       "contentLf": "2f168b7ff1dd54c49e2d3ca6189321f3a4a11ee013c5bf587f6f2cc5c15f624f"
     },
     {
@@ -132,6 +144,7 @@
       "reward": "c46bba9727314d4ca00ce1b4a6d1dcaf1883782734788d5fa5b98e95b66d366c",
       "rewardPath": "assets/unit23-24/keepsake-story-v1.webp",
       "rewardImage": "103ddca24ea0abf3601cc2be2b16730c060033c17accfd4f79a88890973e6855",
+      "teaching": "b9ee8a723d2784bee8e74bc1feb7f9460ce4b525acd27eaeb44c9ca27ffd5c97",
       "contentLf": "d404dc931b6e99e0c6354a467e2f2feef60085841d14323971d8c128dcbdef41"
     },
     {
@@ -143,6 +156,7 @@
       "reward": "46197206264894a9139c93a1f3872011b0822dc5cf5ea5a63159b1a4f046c0e8",
       "rewardPath": "assets/unit25-26/keepsake-story-v1.webp",
       "rewardImage": "83022497eae354736c7728764837f45c321a32978cc5eb35281eeba12ba9c088",
+      "teaching": "6543c2be4f669bf45109b4694f20c3ae403ad439a4a10e4042b5394f2ab24029",
       "contentLf": "cc77bda18bf62decea71686b92e9fac688282c0c9dfe30e525a8e2d3a9b8f52f"
     },
     {
@@ -154,6 +168,7 @@
       "reward": "a2b7c63f296d13cb9abf29938f1b302179f933fa94b93265098f8322db4aa2db",
       "rewardPath": "assets/unit27-28/keepsake-story-v1.webp",
       "rewardImage": "47aae4fc1d9195ff1c8ca8778c9aab9d44faae5ed02688837d16181381937a7a",
+      "teaching": "f14a27bf275e1e10be77f466b424955f48d4ecf39f48a37f2fbc7e0c71b5fc80",
       "contentLf": "a8ebdbb87a00957eb84fdabdbb2a1f00d597d88e6db349479f561d4244e50de9"
     },
     {
@@ -165,6 +180,7 @@
       "reward": "14865862456598b49eba20643b4cc7f2679b60596c0df4517a8d738ccf9cb77a",
       "rewardPath": "assets/unit29-30/keepsake-story-v1.webp",
       "rewardImage": "b3092fc2e27340e45d1fc7c26d397564b29bd32d5478c19e9e4de51f62a86110",
+      "teaching": "c7336717223d66729c76ff86cf7033911a89843307ece26544a6b121afa76101",
       "contentLf": "e13b12b630a2c03c3af5b61219aa6f24ff2d6b3895fd78ce5832313e496e68fe"
     },
     {
@@ -176,6 +192,7 @@
       "reward": "b8e6f5e27adea49591ac58cc1ace0def0873636d784bd9e58cf27c1d3d95a92d",
       "rewardPath": "assets/unit31-32/keepsake-story-v1.webp",
       "rewardImage": "d6540a8e6ec875313502f97e1009c447392a4af9fda14a59b52fc6b657a35eff",
+      "teaching": "fc2cfa088f9981d20827cea276f112d0eca080ba2a5c8ab130c1af363e93f9c7",
       "contentLf": "12f54f5b01c5ce969ddb2782ea43282c2297abddaa3158c75573c68160e71be4"
     },
     {
@@ -187,6 +204,7 @@
       "reward": "988c16a777e7a795a24aeded4172fcc7f40e71662d9d31998d9cba88e3329ebc",
       "rewardPath": "assets/unit33-34/keepsake-story-v1.webp",
       "rewardImage": "0c5061ff098bba37bd42f800c4b1257e39cda2dda5c886d54ff9840a11c0bc26",
+      "teaching": "2ed92177d8352213809d5ba2098c7a9460696af652abfe00258ce64fcee0c3c2",
       "contentLf": "1d407500dc2c48a765a2f5a895396b4e0d4b046d229d55a5c20b30c046c3faa5"
     },
     {
@@ -198,6 +216,7 @@
       "reward": "16055f769bf07e426272e09f9a9ee62c86c58e8955e853ee3548b7d90657d77a",
       "rewardPath": "assets/unit35-36/keepsake-story-v1.webp",
       "rewardImage": "37d3a0e633a713e3615dbdc0518a814c7c0495a93690c3d022e474d5b70cff4a",
+      "teaching": "13b87d6bd8055fe428a34e57ebe2f9a3e71a88947e4e6dede95b1a86b09e410d",
       "contentLf": "180abdeb3147c29b42518ce570e0475d9787ed2d338a57dcd0f11c8597a009f9"
     },
     {
@@ -209,6 +228,7 @@
       "reward": "ce7e5bd05cf22cc3b39fcdc43e8823a15abecf0b4679b42bb5f83ae17a84e0fa",
       "rewardPath": "assets/unit37-38/keepsake-story-v1.webp",
       "rewardImage": "24d3183ae588a802906bf2529f7ad965ec093f4457886ab021c3c51e1324bb88",
+      "teaching": "fa53168200bcf1a1e69b86780a072b6a159dc248a2e625ffbd9241ead2f75586",
       "contentLf": "12f51e82f379821f92d7bb6eae43ddff863d3666f34188331d6b15e98ab81d70"
     },
     {
@@ -220,6 +240,7 @@
       "reward": "91fdd897ebdbc65c02dc0e0229144cae2d32905b6384e338690739e90c0686f4",
       "rewardPath": "assets/unit39-40/keepsake-story-v1.webp",
       "rewardImage": "dc5105e915aa2257980da9b062856b1ca438f1b58648cbd8e4098b509e65f0de",
+      "teaching": "86978f5a8e51393072721c988ee654199b9287993f3907ecb401f830545744ff",
       "contentLf": "db865d6944136c24f28507bd9d8c14444f739c7895fdcf8096b9b7148a8d0115"
     },
     {
@@ -231,6 +252,7 @@
       "reward": "05bfcd5f81a50be3737b1c867b032ead26e0ada64374ff84930d29f95ed925c9",
       "rewardPath": "assets/unit41-42/keepsake-story-v4.webp",
       "rewardImage": "876a072f9bd80fd7dbe63ac51000daf586db41debaeacae5c4e693d91e7d1b99",
+      "teaching": "70c46a44311ca8e7acacbc6b76c7a8d8f91b3450ce5f6425bacc7eae06c224a1",
       "contentLf": "4a1f3a1d2b4ebb5f5c7787b6d913110ac8f0a580586b197243b213052240a96e"
     },
     {
@@ -242,6 +264,7 @@
       "reward": "6abef1a94abddac28402768c0bcf859343db83a2ef1074a02d9614a10f56a85d",
       "rewardPath": "assets/unit43-44/keepsake-story-v1.webp",
       "rewardImage": "5dacad1492148afcb9cab3530bfc67d645a91d2f3a2834a639447879da511953",
+      "teaching": "50aa8a7d61cf6dac71c692826f7e6e73e1424b0353a58600ea53c363dcd94c37",
       "contentLf": "3e56857e401ddef56de4d828b3fd06e811f48c210c750c1bac90c909cfd13d1d"
     },
     {
@@ -253,6 +276,7 @@
       "reward": "3ad51ed40737a736a4f8715697852dff7c6e1c512eadb2d26b8abe23e7f121b4",
       "rewardPath": "assets/unit45-46/keepsake-story-v1.webp",
       "rewardImage": "5624fec14d6740ee4670d4618946f5720bc29c05f774fe952cbc82ab7a39b3fd",
+      "teaching": "2e4c46b6a34a02d255680f9a962bb69d981736a037a3e7f8e7d3fc69a0933f93",
       "contentLf": "3e33f90a35e35b34b8f5130c1b0ea76b9a710e5be9f07bf15d4bf360881d1ec1"
     },
     {
@@ -264,6 +288,7 @@
       "reward": "07c7e7f49b09b7a029197472572a5fba4238eb472ea286a03c0f580f463d9434",
       "rewardPath": "assets/unit47-48/keepsake-story-v1.webp",
       "rewardImage": "c5c5cc77e787620ad1b337203428eca3f4bac4114835fcd9ae370ea9ef5bcbb4",
+      "teaching": "a151c2e2af12bd5474723cc63c3086abe78d973ddf9a45bed765da6b50f475c0",
       "contentLf": "518dc014033026381e0201a8667c85c22f52ae0fbba1d467342531f197684724"
     },
     {
@@ -275,6 +300,7 @@
       "reward": "1bc3b52a5b26ced11f4d0b4c88be325c9545856c3f804d20bd7b6fbce1158658",
       "rewardPath": "assets/unit49-50/keepsake-story-v2.webp",
       "rewardImage": "6cdfab520018dddacb264972804530caef3d78af2078ef3fb07eb31a71eede5d",
+      "teaching": "889bcf7fcef8437476bbe63dae70446ad5a61a1f3372a287c8ed5cf7ddd3b31c",
       "contentLf": "df16dbf2f678e84d2bd1ee0d5ae974fa0a79e4b3dab66ba80a1a16b47b361336"
     },
     {
@@ -286,6 +312,7 @@
       "reward": "e63b7bcf3b4f1e357dba465bcfadb682b18b50c919c51e10bb964a8d41d13fe1",
       "rewardPath": "assets/unit51-52/keepsake-story-v1.webp",
       "rewardImage": "e1ec073cbd39326c5a5581ac2c1365c86beba33b4379466b0cf892db0ef8014b",
+      "teaching": "272e4dcbb45b885b5854b4026c9c331ddea69afef974d12570379814d32c4acb",
       "contentLf": "5cbec4f6678bdf4d69ae007c2c8b3962bbe0b06065e2797e646c31766fd7f5e3"
     },
     {
@@ -297,6 +324,7 @@
       "reward": "26e8391b69d6f959619f616b0397da8757421013b936ac92987d84556445ce76",
       "rewardPath": "assets/unit53-54/keepsake-story-v1.webp",
       "rewardImage": "c03944b6f34bde3a22f805e626e3dd362bbd7930700efbc7350756c2c744d5ff",
+      "teaching": "4c183abef89026d37328db7699803a954a74d99529d5f6601eca30f715b0122d",
       "contentLf": "c9691b241504f4674d6bcd48d671b9b14c46b48aebde0b72925f36e2408f348a"
     },
     {
@@ -308,6 +336,7 @@
       "reward": "5af110c3987cc088694d49357665adfb27e411ebe779f62fe6d33ec3f7e0a373",
       "rewardPath": "assets/unit55-56/keepsake-story-v1.webp",
       "rewardImage": "6dc4e74d68926400fe882b76ecf5de91432784dc1d897561c49498185e1fb268",
+      "teaching": "562e16baa942504a0db88cc2e9cd0ba52237b9a87d5ee46b94d4b86cb0e44b09",
       "contentLf": "b2f4a3ffa0cda284ef48073898ed9f06a528ec388d255a74ad3241069af17e16"
     },
     {
@@ -319,6 +348,7 @@
       "reward": "019b017a2934e347c467b7f13ae36f4463c0f032724e1a87ce80be3debbd99c3",
       "rewardPath": "assets/unit57-58/keepsake-story-v1.webp",
       "rewardImage": "5422a45dbb515ea18b7519a90b319494d1ae3acf4d95f6989b5a5b7bb5acaa6e",
+      "teaching": "204f4986dfc588623dbeeb0a188aa3a95a692b18dc55057794b130a98b1de078",
       "contentLf": "077a69c17b6ade4fa7cec6dd4a80d9044f04eca71362ad15c916194ce819e001"
     },
     {
@@ -330,6 +360,7 @@
       "reward": "1880cff11476e94274c4dfdade221fb48e8e43fae90d6a481e8df77ee8ade17b",
       "rewardPath": "assets/unit59-60/keepsake-story-v1.webp",
       "rewardImage": "5d50816922990e2d9d328c584ed2c16379a2b9d140a29ef5c36dae69ef775b67",
+      "teaching": "79f4c747126ca3d6392f56fb870022f57c5c6a9bc691441ca0f44456e2a87310",
       "contentLf": "e45b3253bcfa9bf0d7d632fbcd2506618b9044790cec1711c9e629fa488d5f3c"
     },
     {
@@ -341,6 +372,7 @@
       "reward": "4f3c3a65d26e691f8b4e43ff4dff87d41302d3e7d5e1a0012d8746863e52a003",
       "rewardPath": "assets/unit61-62/keepsake-story-v2.webp",
       "rewardImage": "a635fb35fd8d45a8582cc9bc76f8b0daf81287ddd3346ee807da436fca9fd7ef",
+      "teaching": "9ee8a87f3c1d7012217bdf392c29a97a4bd5cce2595154a600e2e1b47aacab9e",
       "contentLf": "100660f27c544464a71f915b334f3b8da9d73e6f7512f04ef32baf73eb53543c"
     },
     {
@@ -352,6 +384,7 @@
       "reward": "04d331128ba18cb980420f3284579faee0ccb8d4ecc15bff123dbf235dac25e1",
       "rewardPath": "assets/unit63-64/keepsake-story-v1.webp",
       "rewardImage": "341c74cb84b2aa861518bd1b0872f7c1ef81c72d20d184d22644e32d98675f2d",
+      "teaching": "156c53169ed2d95b5c0cc4c4d8cf37417141cc0a241279828b09127f527bdd28",
       "contentLf": "d264cb3dc02f99f5102e1c44221fc5bbb58a777840d2c4252d717efd96ee0980"
     },
     {
@@ -363,6 +396,7 @@
       "reward": "0ef44b32b1322bedfb04f3fb9ea8c5463595946e56ca49a782fbfbbc8bfda46d",
       "rewardPath": "assets/unit65-66/keepsake-story-v1.webp",
       "rewardImage": "1927fcc171747e57cac2dcebaeca090a2d422082c42e918734c904a8bcc87306",
+      "teaching": "d026a7d3ad276518f33a8b3867298f1fa7f5a82ec2b9f4652914115ceb327cf3",
       "contentLf": "0c173fd43466f67d156f7b87e550f312a4f01c4bc861d5c356fe5a2b6ea29030"
     },
     {
@@ -374,6 +408,7 @@
       "reward": "4cd93554341dfd9023f6c39f924f8cecb760ee1b0aee0f1b421b5ffbe2c57cc1",
       "rewardPath": "assets/unit67-68/keepsake-story-v1.webp",
       "rewardImage": "ffccabbcc3ddcb62ddc6e19b33767c1a858a6e9b1335dc2d3d28a943d8d68e3a",
+      "teaching": "616d6f41b4f63e5f5d416b5ea1b10c6ece80f0ac6a027be2b52aeb7d9ab5d2ef",
       "contentLf": "7cb1117adb6d631c86a192420d02182b5103c364b2346f5cf8dc0f9e5e4bdd29"
     },
     {
@@ -385,6 +420,7 @@
       "reward": "41bbf191b27574f12b44cb538b9f1a1b0372869d4b8fa2e6edab5690e69955c3",
       "rewardPath": "assets/unit69-70/keepsake-story-v1.webp",
       "rewardImage": "e00ae5f446833e8bde7430422a987556941c0b9fabddbc0fb9c26c39431f66e2",
+      "teaching": "e2913e8ebb85ca804a6ccff43dc1bc96ca7bb38208a056479cb6f84b574227a0",
       "contentLf": "9039ba662fae606bfe3c9542741f6b969d3e72da13d9706cc469d8ea3d36e604"
     },
     {
@@ -396,6 +432,7 @@
       "reward": "ada6e95197719f88f362bb2012a2450e57c6a5e47101d262b0f3753c7b3155e6",
       "rewardPath": "assets/unit71-72/keepsake-story-v1.webp",
       "rewardImage": "ba2df893e31845ad1df73ea5b0ee0a92fc07516e7be0aa551639d6dd55bd0b6e",
+      "teaching": "4814ef5d49106c132f45ee0aa3167187f13743146c28fa223241fc3a09272795",
       "contentLf": "b93fb74e560386bfe5abefa1915a2c2375c00c41966d6280bddac601812a3270"
     },
     {
@@ -407,6 +444,7 @@
       "reward": "637251171c9055919276764940e615f57b1e9f14902437804aa613085f9dbf9b",
       "rewardPath": "assets/unit73-74/keepsake-story-v1.webp",
       "rewardImage": "8ab108d508a576a36aa2097ede14516d91f30b829e59b262d250cd7be914d841",
+      "teaching": "b7e81e00023624182a5724b855cf44415f8c6571bd83bd798b1e9cbcc9ce53a2",
       "contentLf": "4ded48d6e599927a83d6f0d991cad81f8a6dbc4cc85d9d2dd47608c737310594"
     },
     {
@@ -418,6 +456,7 @@
       "reward": "3d9dd2542eb2ccba0f47b65f37adb9fe34241d3b2826a503d3041070631f3cdf",
       "rewardPath": "assets/unit75-76/keepsake-story-v1.webp",
       "rewardImage": "cc1cd41a480de630908fcc31eec8387facc4f07a4f877f7dd7f39a1e61c038e5",
+      "teaching": "fb2f389b63cc60e9898be234196d7c6ad509fb80937bde03f6386cc99c9be7db",
       "contentLf": "06a3f0349d78e8e6243474cbf316fdfa41cebcdbc26c8ef9fa254f7f4eb8224e"
     },
     {
@@ -429,6 +468,7 @@
       "reward": "aefb3bcdb93fec81d785546e3f2580ff0ef28a51f976fa35223800875d41caee",
       "rewardPath": "assets/unit77-78/keepsake-story-v1.webp",
       "rewardImage": "632ecb95302a11901be5464bf96c9bd803cb4ca345ea212f5a6ae11eacd59187",
+      "teaching": "a336395e3884236fad5f2d470af70eb7774457cb678a58a73d73432ea05592ba",
       "contentLf": "27068d697a723e6db429485a34af5879d4f38ca888fbe7289df47f20cee8d686"
     },
     {
@@ -440,6 +480,7 @@
       "reward": "7044d6ea6c7d31653cc5ccbe355d5fccb5ddd4cb853e6c37020f49f2884c9bae",
       "rewardPath": "assets/unit79-80/keepsake-story-v1.webp",
       "rewardImage": "0db99e86e60edcdf5e1a8f997139d53baf8f41b223fb0488597e59a6caf384ca",
+      "teaching": "757f432659f3da7ae92f90ab395fd687168f67d0cfa5f6d3e8f0d60fed5af91d",
       "contentLf": "c53e3a0fcaa5f8b3cf2cee36bf6fc30f1cb5dbeecf1c5e42d24523351d4d9384"
     },
     {
@@ -451,6 +492,7 @@
       "reward": "da4f4edd46ada54aedb0db9db040859575e283e7644e68b81df22b5be05398dd",
       "rewardPath": "assets/unit81-82/keepsake-story-v1.webp",
       "rewardImage": "63b3ca1137fb18eab1f3bfdebd8e257fa0f30999d70f5f28e2b5fb03f64bea65",
+      "teaching": "4da055114f53d5779111c72c28c5e6fb9fb5f8b0ea7762bacb4597efe502b559",
       "contentLf": "67e4cb189b6a482d5b879141370744d7fdf724d98acebd378cc8547e02ed3cac"
     },
     {
@@ -462,6 +504,7 @@
       "reward": "4c1f3d405f2cf5c187ac2db590de2bd27ac92ea277236040e5115458fed41a01",
       "rewardPath": "assets/unit83-84/keepsake-story-v1.webp",
       "rewardImage": "3ae836c321a94683f684c37c6be49d426d4e98082e51f6a07951f6efd04a481d",
+      "teaching": "90594e31c0f033b339fcd03ff5cee4731971a68fd45316161c728382a2fb3103",
       "contentLf": "c261b9242decbcc74d6e5676d43517534461b8578a16617cc423507420f9ae37"
     },
     {
@@ -473,6 +516,7 @@
       "reward": "73d61bc7020e371b91681ef60f4f27ba8a264d568ee7eeacbf529200af41c886",
       "rewardPath": "assets/unit85-86/keepsake-story-v1.webp",
       "rewardImage": "15a982dedaa37db32fcc2e721be7c5a9a0a9a7b84069e042af7903e79225b6b1",
+      "teaching": "6cd305a1247b15415bc8a1ef7948dfdb60f27f02067da939d70f6c5f62724c4f",
       "contentLf": "d35ec804fd91c1d5df5484c63eb703198bbba254a6989d94f70658078c1c08a1"
     },
     {
@@ -484,6 +528,7 @@
       "reward": "45b57391f946ed47902a1ed3a8412e2182af1f247f38cd054be880eb5f96e011",
       "rewardPath": "assets/unit87-88/keepsake-story-v1.webp",
       "rewardImage": "927d89706a7b32dea8c2df52342ffc6a60f9c877e6b2b0f17250d4756a83b6b9",
+      "teaching": "c60b6d6618405b451cbfe3788b2f0adf6eb4e72f6307843fa3fe75f7d1cd4fcb",
       "contentLf": "15ee4897e69aba12bb4b91364ccb165cba132037bc1f66594b576b9b7ab624f5"
     },
     {
@@ -495,6 +540,7 @@
       "reward": "f19696fbd21e52ec60f0021a0854a9ea189ddce8444505714a32bc8b2bf557b0",
       "rewardPath": "assets/unit89-90/keepsake-story-v1.webp",
       "rewardImage": "598bd44a66f77d73988e99e0b5466f6e1cbe0c778b34d29f12eabdb957aa9257",
+      "teaching": "b77e1427c8c67601e5c962cdfcacf6e402a1d351688247f7caaea0d15b05e445",
       "contentLf": "d05d701c81fd491d0b685580f322a1fed2084edc0d234f1ecac2881bbc89024d"
     },
     {
@@ -506,6 +552,7 @@
       "reward": "3f931a70758571781552b228e0c2cbf48c1456bce7bc20a8c56ee83108449b8a",
       "rewardPath": "assets/unit91-92/keepsake-story-v1.webp",
       "rewardImage": "dc1baad9c4ddfd61a5b9fc3cf52b569a035bafa6a4c16876d111296203aa6ffc",
+      "teaching": "f3f4cc0b6c93490436d62189b2c9ed68a750d0b6fa12b8fe14bc1699eea9be05",
       "contentLf": "add0990ec8f31999b354d1db3f9c3a0c0907fac7a127abac69777e3e9af51479"
     },
     {
@@ -517,6 +564,7 @@
       "reward": "bdbb14a52daff65b490ebfe98e72673ce3f728daf19554f1452badddadcd5423",
       "rewardPath": "assets/unit93-94/keepsake-story-v1.webp",
       "rewardImage": "61cddff957709b442f06809499e682abad6d6068ff48acc39d37cb9d3814011e",
+      "teaching": "7744b30e1b56f02e9006b243f2d52143acdd7639fd34d64058415efb5fdf18f2",
       "contentLf": "be5336da8f73d35e0d83e4f66383475b6ff28eefe60fe5ce5292a45967b49fd4"
     },
     {
@@ -528,6 +576,7 @@
       "reward": "32e99e200a597a1b30e3b113528a261ce798999b8e773b2e66667c26afd03573",
       "rewardPath": "assets/unit95-96/keepsake-story-v1.webp",
       "rewardImage": "00120be37c47bf77934a2e21f585f074bd99169e6d8b81bd55aa0bd42495035b",
+      "teaching": "5d74ad916c7f2de4d1b61acb1fa6122b653a3c6a4bd5bdf9e89d74a6c1232b7b",
       "contentLf": "c3b33f02d3799217927ea2cae74330ade233e4a596f31a11d9d384b4563df534"
     },
     {
@@ -539,6 +588,7 @@
       "reward": "3df4eb9bc14f5f627de257feafeaf9576d70bacab43b99f1bf4fc378a6fc4e5a",
       "rewardPath": "assets/unit97-98/keepsake-story-v1.webp",
       "rewardImage": "95709e4c743c8e2e66280b8bded6a46454a72bb102b1f967801dfbab6a3f98bd",
+      "teaching": "6e918b650696ab34468dc645e9b1eaf3866a644737aece75fd64307dd7a15234",
       "contentLf": "05c68f2768fbf1aaf82aea03de367f1e26adb5dc8287117fecb8bdb32fc72946"
     },
     {
@@ -550,6 +600,7 @@
       "reward": "5b19502cd7cc93a67585384e2d3773304fca06ee873473614445b644b8261ad1",
       "rewardPath": "assets/unit99-100/keepsake-story-v1.webp",
       "rewardImage": "a8cd5eda713a4bea53e3873936de84a7f5ee51d0340bafcc2aa4226f99433e0e",
+      "teaching": "290d5f95272990984ecdac64fc4d764407637d4dd853c09d0e14570d6a1cf6e2",
       "contentLf": "1b752265877edb8be3c7986f683c6d01e555750f32427f02294bff0a958695e6"
     },
     {
@@ -561,6 +612,7 @@
       "reward": "e33e220ffac8367ab4208da9af1a68e374ef30b92b8601331c43706f759004c1",
       "rewardPath": "assets/unit101-102/keepsake-story-v1.webp",
       "rewardImage": "74bb683a0be557af002f9aec9e32071a5ad902e15b6bce1be444806f66f20092",
+      "teaching": "89629eb6960e3340db13befdc98ff1b0ceb5eacf3d78734d81546175dc67f3ce",
       "contentLf": "dd12d183062a0b9e10dbf67bb6a74c422dc4d7a4ca5d11c2fac445b0b04ff279"
     },
     {
@@ -572,6 +624,7 @@
       "reward": "911eb6e12db9eb4322b79acda0a74301a7f3691444d612109622e407c6042d0f",
       "rewardPath": "assets/unit103-104/keepsake-story-v1.webp",
       "rewardImage": "6646cfd2e5e34712ec1ab72b80d1aa6eae71b01b08866edb1a4ffc6134245360",
+      "teaching": "c54adc7c0a0543cf4bbdb221cbc182a10c4635b6e7cd00afe8ced21889d13de0",
       "contentLf": "632f5754c34382bdc3e3a4a6beed93d5af07178e0b18980129227bb0ade9b71e"
     },
     {
@@ -583,6 +636,7 @@
       "reward": "5b59b5cae9ae36f5658c5c768e806cde6d554b2a8bb93fcba99e869bf18eb2c7",
       "rewardPath": "assets/unit105-106/keepsake-story-v1.webp",
       "rewardImage": "de3bd5252c98dbf756652a6503252d6000608050eef96133692238caee9e2be9",
+      "teaching": "f28575952aa3db85e4574b4b12f392e82f27fda37bb6e72b9b641d8a11588041",
       "contentLf": "a0fca795c283b732a52880cdafcdb2691c41aa50ad4333a2a0e5b23cc9e7a31e"
     },
     {
@@ -594,6 +648,7 @@
       "reward": "df5f27e75c8c30ea0460c017ba7a6760416096f8cdd5dd3b653d82b674f61a5b",
       "rewardPath": "assets/unit107-108/keepsake-story-v1.webp",
       "rewardImage": "c0dc3f77558c2a6464297ebc43624708bb63847f9106dda2137405ace60b1683",
+      "teaching": "90ffcf780acf7c6e0ccd607d0212e22fc71dd1a2a6d2c7848fec9cd193867a0a",
       "contentLf": "928e117de934da9fc634d0e2b8c3f3cb1777127363c843d1e7d3e5b4446efc01"
     },
     {
@@ -605,6 +660,7 @@
       "reward": "9575c986928128c40ac33e49a9dd7cf456a997cc47577b0a15e6584c1281cd5f",
       "rewardPath": "assets/unit109-110/keepsake-story-v1.webp",
       "rewardImage": "f80b336ff6b0792ebb94dd71003c0c4a8284d70fb9e2feb342db06c5c33223f4",
+      "teaching": "bbb00f0315bb5868934727d22ce7477ce55e9ff99e6840cedae4df1556fca7b4",
       "contentLf": "77fe771d2bfbf09c6dcd6a718f7f8a491708b5fddc7e2712efcb18101fa3853d"
     },
     {
@@ -616,6 +672,7 @@
       "reward": "8ac17e89eff41c99b7553ebcdf4035a0f96e31feb933e48b71e37d6860ad97ba",
       "rewardPath": "assets/unit111-112/keepsake-story-v1.webp",
       "rewardImage": "fee9bee75ef084524e39e0a520e835de6fd0dfef36b74687cdb0aa37a3434fb0",
+      "teaching": "89d4fea7ed189541cc22948d2b7f21d7f95746d1b2da3af5fe9a86a1577ec534",
       "contentLf": "9cb52dc0279d52b88517a697e1283faeedba3c893ecced3f4452948306c0659b"
     },
     {
@@ -627,6 +684,7 @@
       "reward": "c3272bcc286dd7ee0ce216d4202ef9ffa28fdd08dec30f5ebef0c834bf398dbf",
       "rewardPath": "assets/unit113-114/keepsake-story-v1.webp",
       "rewardImage": "e5162faee217fb2b823ec70abfa80582e379115ae4c6a50a26bac80c236a7b81",
+      "teaching": "a16146e7c0d9268e32b3aaf8390853cb43a00ddf34672de6b00daed52e10c2b4",
       "contentLf": "ca6d82578030bbfca9fd3677234ff15c69cd04a7d7f68d3fa604f7c4ac45a9ba"
     },
     {
@@ -638,6 +696,7 @@
       "reward": "a52293481bd4d91cb2278878b21b82a39aae8f809360699f3a5f7efa672f6473",
       "rewardPath": "assets/unit115-116/keepsake-story-v1.webp",
       "rewardImage": "796b6cb55beba4ccf9a62032fe6460dec4ab71c8f09fff2da2c7c051998a9660",
+      "teaching": "5f9051ec8356ac68ef7b919aa7ba32fbe2e5287342266716c19adeed86992d94",
       "contentLf": "5f3d5c77668c60da348dbe51e0f95f2fb0b9f4bb8cc21ab1119828c8e16c6db2"
     },
     {
@@ -649,6 +708,7 @@
       "reward": "d77de38d2951f599d9af9bef7f642d1cdbbf4b2e3ff63b191bba4227fb7baf68",
       "rewardPath": "assets/unit117-118/keepsake-story-v1.webp",
       "rewardImage": "d3e4187ee33508ac6dc79cd9e8083f8d1dd282f53becfc2a48d0bb0b7496fde7",
+      "teaching": "8a8ccf32f4d1fd04214434528a072edd7e8173ce289678a3b76be6398fa85357",
       "contentLf": "53fc96cd85d0681af84e5365feca71ac7d766e7686aa4e3c214fc8d886f69d1d"
     },
     {
@@ -660,6 +720,7 @@
       "reward": "3f58d4b4a35934f0678d06e0d21a7e487323b425754686c3ad1c31218af18795",
       "rewardPath": "assets/unit119-120/keepsake-story-v1.webp",
       "rewardImage": "399723759f2c2e02a3db68c8420d9f94eec81e099a84394597d24125d6882277",
+      "teaching": "529adb237fdc15c9dc6df4f68d4e6663fe28fb86d55f9d5ef30f9293b569ed35",
       "contentLf": "ac80adea0937b1d2620748895b28acb8b8a0092d9a8754204b8d81b04745d9af"
     },
     {
@@ -671,6 +732,7 @@
       "reward": "d1e15676d05e7460da9e17ba62fbeeef172a8c09e31ce0f70abef9c600a84e9d",
       "rewardPath": "assets/unit121-122/keepsake-story-v1.webp",
       "rewardImage": "79d4a6b26f1364450b0b5a214c800df3edbbcc325a408b82832bcf97441871b9",
+      "teaching": "f9ae87035f60074640eb0f35ce5ff45071b549e81c60e8cdcbcda0f2511e908f",
       "contentLf": "88f6b3f242834b2d50d85b9a9f962ead48fe4d354756a101389ac6cd894c04f6"
     },
     {
@@ -682,6 +744,7 @@
       "reward": "fe64a6bf835cb4e9556eb48170955f6997755c2a68c7c815deb87ed791d61c5c",
       "rewardPath": "assets/unit123-124/keepsake-story-v1.webp",
       "rewardImage": "7ffd063f3f5fe09a583466ab6d2346d700b8edbc2131e50cfee3954e6919f354",
+      "teaching": "e58cc1eec13f74325a9963ae7873df4c6bd169457d6db7413d400049e989ec46",
       "contentLf": "0b258aedc720cc94e87eb7c690f359d56b8245d9e4d73db87cd8bc67635830e9"
     },
     {
@@ -693,6 +756,7 @@
       "reward": "2e598a5b127e0d30c84388867c4e7c1b15e700b6703d2c952bcfd59f0903fa81",
       "rewardPath": "assets/unit125-126/keepsake-story-v1.webp",
       "rewardImage": "d97d83122c36f2a7d9df55e95c796d4f6203ddb2eca519a8a16539fec17fabe8",
+      "teaching": "118876358ea4987f0ef5447b80f9df8ef61eec80b72f4689b872c8421e05538e",
       "contentLf": "e1e13977aa4720d06d5252476ce15edc45eecd25cf394797ebf14484a121a539"
     },
     {
@@ -704,6 +768,7 @@
       "reward": "8601b49de1c0f2ca042b2942a09caede54c4ee20d5c874b69a9b6d004728299e",
       "rewardPath": "assets/unit127-128/keepsake-story-v1.webp",
       "rewardImage": "cb31e394162cf5681fab8adf055752755875f394579dc27fdf75c52e7b57c86c",
+      "teaching": "70471304913c45b8bc580ecee762b67d6b6a604ee7a64fde1c07e6b862573378",
       "contentLf": "795d4db766c9e29e99c7d95c559eac53fb1cee78c0c965e537f8e6e63864456d"
     },
     {
@@ -715,6 +780,7 @@
       "reward": "92e4979390b53680ab3839cb92a992167d3915053a6abaddea3df4f5450dddf1",
       "rewardPath": "assets/unit129-130/keepsake-story-v1.webp",
       "rewardImage": "569ded7902b080455de0f5c63e8e949381f24baa6d0d3d87500763e92cac6027",
+      "teaching": "7cf25f313dcaaf71b9b35a0d92c7a996411c45a84e12fae1544f4790775f0fe5",
       "contentLf": "a5db1426b2a7fe6fe4f208ef66ddd2fb400625df8ee9083641ab3e5ae8d10647"
     },
     {
@@ -726,6 +792,7 @@
       "reward": "6b15f6b516063f0aaa44e5e64d0b885b21632cf7fd8ff8013b65f046333dc510",
       "rewardPath": "assets/unit131-132/keepsake-story-v1.webp",
       "rewardImage": "dd91e390f21d1dacbd3937351f0bc980c9825d3fa0aaea8487c81291521c3371",
+      "teaching": "3578663b0a1f14e6231cad6d4129985bf3d35ab242c66b06d6ca64a6a6a47392",
       "contentLf": "bf2ecf98b0d8118c44a21834ecf699b8b4be11e5bda9cf2032458dfb29206b52"
     },
     {
@@ -737,6 +804,7 @@
       "reward": "40c344033cb56f84caedbfa582130fff9afbb9b8f0bc4df0f13adc6742ecaf94",
       "rewardPath": "assets/unit133-134/keepsake-story-v1.webp",
       "rewardImage": "d3c7c2587c1827601bcb9c399573de26de75a51111997d9031da75169ae5c3b8",
+      "teaching": "89cd3009b67dd0eba20336fc0544a52afa2c6cfbd3f765fd57bc7ad01c38e074",
       "contentLf": "47a8bd81b0526491fadf07925686494d14f2fc7b8b8fdb04f010e12fb07f01e1"
     },
     {
@@ -748,6 +816,7 @@
       "reward": "5a0a6b806517c2118638804fccd57e0596a881a4d8cae1781a5e1111f779fd77",
       "rewardPath": "assets/unit135-136/keepsake-story-v1.webp",
       "rewardImage": "e131a46c29272edf61a3a385beb41c8b07e5f09b67af3aeedb98b7557869f744",
+      "teaching": "0831fedec8a47950003fe435e40cd498766623430e5851af81a5b4b3415861ba",
       "contentLf": "d620d2069bc39417289d245ef9b27fcb87c1fdcc6d5152ce171280b64549868d"
     },
     {
@@ -759,6 +828,7 @@
       "reward": "7a647899354d3896f200d345258f7428f3f97648fd8d67f15538181e6179086f",
       "rewardPath": "assets/unit137-138/keepsake-story-v1.webp",
       "rewardImage": "cf4d52de0793abe77e173bce9111136c53bfa70f44b69fb1ca921d72f9144c93",
+      "teaching": "ba6ac9f717a9cf66b0397b6a68d6ed456d2bc59b1003fee74c3f0ccdeccd8bac",
       "contentLf": "2bac7d9a3b36a2b9f4e6b78cc8d79b766548d5fb44edb56482e4b220328295ee"
     },
     {
@@ -770,6 +840,7 @@
       "reward": "6bde25c86ea655d6e361c661a58f4c75b03daddbd6441f26cb45d4eb3cc4a78c",
       "rewardPath": "assets/unit139-140/keepsake-story-v1.webp",
       "rewardImage": "62d22014eed9e299b98b4da5fcc3c0a735ec6e4a9f9098b2ac1e23bc8340ee64",
+      "teaching": "c49c7507c8325f08b274aef7496b44fc3a507ca316ee87486466fb11ed0997ce",
       "contentLf": "0d3d3d0925772511533686d48d1fb5d2d921f4cd9224ebc3b1cd586c2582d960"
     },
     {
@@ -781,6 +852,7 @@
       "reward": "cc0dd7b4d960c0783b41105cabd75901b302c7653ed85e3311ebec3c8bd8a866",
       "rewardPath": "assets/unit141-142/keepsake-story-v1.webp",
       "rewardImage": "e69b64a5c005b32b71529ca07266b69541fc3a7864661c6050a7264fe14c554a",
+      "teaching": "1092e762204bb49e97e72fb502ab7592a664416e1bf39188677dc1c084ff9f4a",
       "contentLf": "3d304d4c1990bb1ff623ea3c4ac0545e4f5ad1a498f190901c17430b2ef058e7"
     },
     {
@@ -792,6 +864,7 @@
       "reward": "08e04afc5bce224460060a8e313f856dec078e69fdc978f4c2f87b7f8c94c932",
       "rewardPath": "assets/unit143-144/keepsake-story-v1.webp",
       "rewardImage": "bc15a8cad3db93f67f6038e10b924967ded6dc6c433619a205b9b97c19c9f03b",
+      "teaching": "6ba0eb31b1126e5bd1285a2e2fd2424aace6764827518826d525e1e0e177634a",
       "contentLf": "64051be02ea6c0511d074af46f589a85b57635fa5bc7e51e83223ee4373ccf18"
     }
   ]

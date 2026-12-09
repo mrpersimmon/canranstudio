@@ -205,6 +205,52 @@ test('unknown or missing runner mirror layouts remain unchanged and explain why 
   assert.deepEqual(fs.readFileSync(fixture.sources), Buffer.from(originalSources));
 });
 
+test('hosted Ubuntu 26.04 with only the Microsoft index regains signed distribution packages', t => {
+  const { prepare } = require('../../scripts/ci/prepare-ubuntu-mirrors');
+  const fixture = mirrorFixture(t);
+  fs.writeFileSync(fixture.sources, '# Empty Ubuntu sources on the affected runner\n');
+  const microsoft = 'https://packages.microsoft.com/ubuntu/26.04/prod/dists/resolute/';
+  const microsoftLine = "'" + microsoft + "InRelease' packages.microsoft.com_InRelease 0";
+  const target = path.join(fixture.options.aptDirectory, 'sources.list.d/canran-ubuntu.sources');
+  const readFile = (file, encoding) => file === '/etc/os-release' ? 'ID=ubuntu\nVERSION_ID="26.04"\nVERSION_CODENAME=resolute\n' :
+    file === '/usr/share/keyrings/ubuntu-archive-keyring.gpg' ? Buffer.from([1]) : fs.readFileSync(file, encoding);
+  const env = { ...fixture.options.env, RUNNER_ARCH:'X64', RUNNER_ENVIRONMENT:'github-hosted' };
+  const ubuntuTargets = ["'https://archive.ubuntu.com/ubuntu/dists/resolute/InRelease' release 0",
+    "'https://archive.ubuntu.com/ubuntu/dists/resolute-updates/InRelease' updates 0",
+    "'https://security.ubuntu.com/ubuntu/dists/resolute-security/InRelease' security 0"].join('\n');
+  const options = {...fixture.options, env, readFile, aptUpdateUris:() => fs.existsSync(target) ?
+    microsoftLine + '\n' + ubuntuTargets : microsoftLine};
+  // Other active sources can come from a .list file, a differently named .sources file or a mirror table.
+  for (const uri of ['https://archive.ubuntu.com/ubuntu/', 'mirror+file:/etc/apt/apt-mirrors.txt/', 'https://unknown.invalid/ubuntu/']) {
+    assert.equal(prepare({...options,aptUpdateUris:()=>microsoftLine+"\n'"+uri+"dists/resolute/InRelease' other 0"}).changed, false);
+  }
+  for(const uris of ['', 'unrecognized apt output', "'https://packages.microsoft.com/ubuntu/24.04/prod/dists/noble/InRelease' old 0"]) {
+    assert.equal(prepare({...options,aptUpdateUris:()=>uris}).changed,false);
+  }
+  for(const change of [{RUNNER_ENVIRONMENT:'self-hosted'}, {RUNNER_ARCH:'ARM64'}]) {
+    assert.equal(prepare({...options,env:{...env,...change}}).changed,false);
+  }
+  assert.equal(prepare({...options,readFile:(file,enc)=>file==='/etc/os-release'?'ID=debian\n':readFile(file,enc)}).changed,false);
+  assert.throws(()=>prepare({...options,readFile:(file,enc)=>file.endsWith('ubuntu-archive-keyring.gpg')?Buffer.alloc(0):readFile(file,enc)}), /keyring/);
+  fs.writeFileSync(target,'# managed elsewhere\n');
+  assert.equal(prepare({...options,aptUpdateUris:()=>microsoftLine}).changed,false);
+  assert.equal(fs.readFileSync(target,'utf8'),'# managed elsewhere\n');
+  fs.unlinkSync(target);
+  assert.deepEqual(fixture.writes,[]);
+  assert.equal(prepare(options).changed,true);
+  const recovered=fs.readFileSync(target,'utf8');
+  assert.match(recovered,/^URIs: https:\/\/archive\.ubuntu\.com\/ubuntu\/?$/m);
+  assert.match(recovered,/^Suites: resolute resolute-updates$/m);
+  assert.match(recovered,/^URIs: https:\/\/security\.ubuntu\.com\/ubuntu\/?$/m);
+  assert.match(recovered,/^Suites: resolute-security$/m);
+  assert.equal(recovered.match(/^Components: main universe$/gm)?.length,2);
+  assert.equal(recovered.match(/^Signed-By: \/usr\/share\/keyrings\/ubuntu-archive-keyring\.gpg$/gm)?.length,2);
+  assert.equal(fs.readFileSync(fixture.sources,'utf8'),'# Empty Ubuntu sources on the affected runner\n');
+  assert.equal(fs.readFileSync(fixture.mirrors,'utf8'),originalMirrors);
+  assert.equal(prepare(options).changed,false);
+  assert.deepEqual(fixture.writes,[target]);
+});
+
 test('mirror preparation leaves non-GitHub Linux environments alone but surfaces permission failures', t => {
   const { prepare } = require('../../scripts/ci/prepare-ubuntu-mirrors');
   const fixture = mirrorFixture(t);

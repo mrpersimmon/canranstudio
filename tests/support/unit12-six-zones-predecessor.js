@@ -15,6 +15,7 @@ async function install(page) {
 function answers() {
   const old = structuredClone(require('./thirteen-types-flow').ANSWERS['1-2']);
   old.listen = old.listen.slice(0, 4); old.roles = old.roles.slice(0, 4);
+  old.trans = structuredClone(require('./thirteen-types-flow').publishedGrammar);
   old.trans[8] = '手表'; old.ask = ['watch', '衬衫'];
   return old;
 }

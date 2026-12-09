@@ -149,6 +149,40 @@ function tidyingV153PreviousDefinition(){
  if(!tidyingV153Previous){const sandbox={CanranCore:{courseCatalog:catalog}};vm.runInNewContext(fs.readFileSync(path.join(__dirname,'legacy','unit29-30-before-v153-content.js'),'utf8'),sandbox);tidyingV153Previous=sandbox.CanranCore.unit2930;}
  return tidyingV153Previous;
 }
+// A shortened exercise still accepts its last published, complete long
+// round. Retain that receipt and its original records independently of the
+// shorter round students now see, including between devices.
+function normalizeShortened(result, value, unit, zone, proof, currentSignature) {
+  const current = unit.questions[zone], previous = unit.priorRequiredQuestions[zone];
+  const key = unit.id.replace('-', '') + '-' + zone + '-practice/' + (unit.taskSessions?.[zone] || 'v1');
+  const group = value.groups?.[key];
+  const required = awardRules.completedQuestions(unit, zone, group);
+  if (!required || group.signature !== required.map(q => q.id).join('|')) return;
+  const longRound = required === previous;
+  if (!sameSignature(proof, longRound ? JSON.stringify([unit.version, previous]) : currentSignature)) return;
+
+  const indices = longRound ? awardRules.retainedQuestionIndices(current, previous) : null;
+  if (indices?.some((index,i) => index < 0 || (i > 0 && index <= indices[i-1]))) return;
+  const currentIds = current.map(q => q.id), previousSignature = previous.map(q => q.id).join('|');
+  const archive = longRound ? group : value.activity.priorRequiredCompletions?.[zone];
+  const hasArchive = longRound || (archive?.signature === previousSignature &&
+    awardRules.completedQuestions(unit, zone, archive) === previous);
+  if (hasArchive) {
+    (result.activity.priorRequiredCompletions ||= {})[zone] = archive;
+  }
+  const states = longRound ? indices.map(index => group.states[index]) : group.states;
+  result.groups[key] = {...group, signature:currentIds.join('|'), index:current.length, states,
+    contentSignature:JSON.stringify([unit.version ?? null,current], (field,v) => field === 'hint' ? undefined : v)};
+  if (longRound) {
+    result.groups[key].priorRequiredSignature = previousSignature;
+    result.groups[key].priorCorrectedCount = group.states.filter(state =>
+      !currentIds.includes(state.questionId) && !state.firstCorrect).length;
+  }
+  for (const q of hasArchive ? previous : current) {
+    if (record(value.records?.[q.id])) result.records[q.id] = value.records[q.id];
+  }
+  result.activity.unitCompleted[zone] = currentSignature;
+}
 function normalize(value, unit, course, currentOnly = false) {
   const result={version:1,groups:{},records:{},activity:{unitCompleted:{}}};
   if (!record(value) || !record(value.activity)) return result;
@@ -164,6 +198,10 @@ function normalize(value, unit, course, currentOnly = false) {
   signatures.text=legacyFormat?'v1:'+unit.learning.DIALOGUE.map(line=>line.text).join('|'):JSON.stringify([unit.version,unit.learning.DIALOGUE]);
   if(legacyFormat)signatures.subjects='v1:'+unit.learning.SUBJECTS.version;
   for(const [id,signature] of Object.entries(value.activity.unitCompleted||{})) {
+    if(Object.hasOwn(unit.priorRequiredQuestions||{},id)){
+      normalizeShortened(result,value,unit,id,signature,signatures[id]);
+      continue;
+    }
     if(!sameSignature(signature,signatures[id]))continue;
     if(id==='text') {
       const dialogue=value.activity.unitDialogue;
@@ -455,6 +493,8 @@ function normalize(value, unit, course, currentOnly = false) {
 }
 function merge(left,right){
  const activity={...left.activity,...right.activity,unitCompleted:{...left.activity?.unitCompleted,...right.activity?.unitCompleted},...(left.activity?.unitAwardClaims||right.activity?.unitAwardClaims?{unitAwardClaims:{...right.activity?.unitAwardClaims,...left.activity?.unitAwardClaims}}:{})};
+ if(left.activity?.priorRequiredCompletions||right.activity?.priorRequiredCompletions)
+   activity.priorRequiredCompletions={...right.activity?.priorRequiredCompletions,...left.activity?.priorRequiredCompletions};
  if(left.activity?.unit12HistoryProgress&&right.activity?.unit12HistoryProgress)activity.unit12HistoryProgress=merge(right.activity.unit12HistoryProgress,left.activity.unit12HistoryProgress);
  if(left.activity?.unit34HistoryProgress&&right.activity?.unit34HistoryProgress)activity.unit34HistoryProgress=merge(right.activity.unit34HistoryProgress,left.activity.unit34HistoryProgress);
  if(left.activity?.unit56HistoryProgress&&right.activity?.unit56HistoryProgress)activity.unit56HistoryProgress=merge(right.activity.unit56HistoryProgress,left.activity.unit56HistoryProgress);

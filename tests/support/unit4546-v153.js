@@ -6,7 +6,8 @@ const {ANSWERS:OLD}=require('./unit4546');
 const SPEAKERS=['The boss','Bob','The boss','Bob','The boss','Bob','Bob','Pamela','Bob','Pamela','Pamela','Bob','Pamela','Pamela'];
 const DIALOGUE=['Can you come here a minute please, Bob?','Yes, sir?','Where’s Pamela?','She’s next door. She’s in her office, sir.','Can she type this letter for me? Ask her please.','Yes, sir.','Can you type this letter for the boss please, Pamela?','Yes, of course I can.','Here you are.','Thank you, Bob.','Bob!','Yes? What’s the matter?','I can’t type this letter.','I can’t read it! The boss’s handwriting is terrible!'];
 // Independently reviewed from textbook pp90–93, guide p82 and workbook pp126–130.
-const ANSWERS={listen:OLD.listen,roles:OLD.roles,grammar:[...OLD.grammar.slice(0,13),{fills:['she','it']},'把书递给他',OLD.grammar[13]],apply:OLD.apply,exam:[...OLD.exam.slice(0,12),{fills:['How many','letters']},...OLD.exam.slice(13),{fills:['he','it']},'No, she can’t.','过来一会儿']};
+const PUBLISHED_ANSWERS={listen:OLD.listen,roles:OLD.roles,grammar:[...OLD.grammar.slice(0,13),{fills:['she','it']},'把书递给他',OLD.grammar[13]],apply:OLD.apply,exam:[...OLD.exam.slice(0,12),{fills:['How many','letters']},...OLD.exam.slice(13),{fills:['he','it']},'No, she can’t.','过来一会儿']};
+const ANSWERS = require('./required-answers').requiredAnswers('unit45-46', PUBLISHED_ANSWERS);
 
 async function select(room,answer){await commonSelect(room,answer);}
 async function story(page,base=''){
@@ -32,4 +33,4 @@ async function activity(page,id,{base='',inspect,keepAward=false,expectPerfect=t
  }
  return room;
 }
-module.exports={ANSWERS,DIALOGUE,SPEAKERS,select,story,activity};
+module.exports={PUBLISHED_ANSWERS,ANSWERS,DIALOGUE,SPEAKERS,select,story,activity};

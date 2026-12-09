@@ -4,7 +4,7 @@ const flow = require('../support/thirteen-types-flow');
 const { handleRewardDialog, finishRewardPresentation } = require('../support/reward-dialog');
 test.use({ reducedMotion: 'reduce', actionTimeout: 5000 });
 
-for (const width of [320, 390, 768, 1280]) test(`${width} 工坊十二题与结束卡可读，选择提示和反馈不移动操作区`, async ({ page }) => {
+for (const width of [320, 390, 768, 1280]) test(`${width} 工坊十题与结束卡可读，选择提示和反馈不移动操作区`, async ({ page }) => {
   test.setTimeout(90000); await page.setViewportSize({ width, height: 850 });
   const base = width === 390 ? '/lesson' : '';
   await handleRewardDialog(page);
@@ -30,14 +30,14 @@ for (const width of [320, 390, 768, 1280]) test(`${width} 工坊十二题与结�
     await check.click(); expect(Math.abs(await top() - before)).toBeLessThanOrEqual(2);
     await expect(room.locator('.fb')).toHaveText('答对了！');
     expect(await room.locator('.practice-answer-note').evaluate(el => el.scrollHeight <= el.clientHeight + 1)).toBe(true);
-    if ([0, 4, 5, 6, 10].includes(i)) {
+    if ([0, 3, 4, 6, 8].includes(i)) {
       await page.evaluate(() => scrollTo({top:0,behavior:'instant'}));
       await page.screenshot({ path: `output/playwright/unit1-2-grammar-v4/${width}-q${i + 1}.png`, fullPage:true, clip:await room.boundingBox() });
     }
-    await room.getByRole('button', { name: i === 11 ? '完成练习' : '下一题', exact: true }).click();
+    await room.getByRole('button', { name: i === 9 ? '完成练习' : '下一题', exact: true }).click();
   }
   await finishRewardPresentation(page, room);
-  await expect(room.getByRole('list', { name: '本轮成果', exact: true }).locator('.completion-number')).toHaveText(['12', '12', '0']);
+  await expect(room.getByRole('list', { name: '本轮成果', exact: true }).locator('.completion-number')).toHaveText(['10', '10', '0']);
   await expect.poll(() => room.locator('img:visible').evaluateAll(images => images.every(img => img.complete && img.naturalWidth > 0))).toBe(true);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
   await page.evaluate(() => scrollTo({top:0,behavior:'instant'}));

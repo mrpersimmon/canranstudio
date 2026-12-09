@@ -129,3 +129,30 @@ core.unit6566=unit;if(root.document?.documentElement?.dataset.unit===unit.id)cor
   unit.copy.questions[id]={...existing,title:existing.title||question.display?.title||question.prompt,material:[prior,'Lesson 65',...lines].filter(Boolean).join('\n')};
  }
 })(globalThis.CanranCore);
+
+globalThis.CanranCore.courseCatalog.limitRequiredQuestions(globalThis.CanranCore.unit6566, {
+  grammar: [
+    'u6566-v1-g-i-we',
+    'u6566-v1-g-you',
+    'u6566-v1-g-they',
+    'u6566-v1-g-emphasis',
+    'u6566-v1-g-forms',
+    'u6566-v1-g-to',
+    'u6566-v1-g-at-in',
+    'u6566-v1-g-years',
+    'u6566-v1-g-independent-self',
+    'u6566-v1-g-independent-time'
+  ],
+  exam: [
+    'u6566-v1-e-hear',
+    'u6566-v1-e-final',
+    'u6566-v1-e-you',
+    'u6566-v1-e-reflexive',
+    'u6566-v1-e-past',
+    'u6566-v1-e-equal',
+    'u6566-v1-e-day',
+    'u6566-v1-e-year-variants',
+    'u6566-v1-e-when',
+    'u6566-v1-e-permission'
+  ]
+});

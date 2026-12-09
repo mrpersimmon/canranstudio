@@ -352,3 +352,28 @@ if(globalThis.document?.documentElement.dataset.unit===unit.id)core.learningCont
   unit.copy.questions[id]={...existing,title:existing.title||question.display?.title||question.prompt,material:[prior,'Lesson 19',...lines].filter(Boolean).join('\n')};
  }
 })(globalThis.CanranCore);
+
+// Keep the published question set available for resuming and syncing older rounds.
+globalThis.CanranCore.courseCatalog.limitRequiredQuestions(globalThis.CanranCore.unit1920, {
+  listen: [
+    'u1920-v1-vocab-tired', 'u1920-v1-vocab-thirsty',
+    'u1920-v1-vocab-children', 'u1920-v1-vocab-boy',
+    'u1920-v1-vocab-mum', 'u1920-v1-vocab-ice cream',
+    'u1920-v1-vocab-matter', 'u1920-v1-vocab-sit down',
+    'u1920-v1-vocab-big / small', 'u1920-v1-vocab-light / heavy'
+  ],
+  grammar: [
+    'u1920-five-g-exists', 'u1920-five-g-number',
+    'u1920-five-g-uncountable', 'u1920-five-g-negative-many',
+    'u1920-five-g-no', 'u1920-five-g-question-one',
+    'u1920-five-g-question-many', 'u1920-five-g-short-answer',
+    'u1920-five-g-who-what', 'u1920-five-g-quantity'
+  ],
+  exam: [
+    'u1920-v1-exam-children', 'u1920-v1-final-v2-care',
+    'u1920-v153-e-person', 'u1920-v1-final-v2-light',
+    'u1920-v1-final-v2-or-question', 'u1920-v1-final-v2-negative',
+    'u1920-tasks-v4-exam-them', 'u1920-five-e-negation',
+    'u1920-five-e-quantity', 'u1920-five-e-build'
+  ]
+});

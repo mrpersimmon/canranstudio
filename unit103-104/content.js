@@ -141,3 +141,33 @@ core.unit103104=unit;if(typeof document!=='undefined'&&document.documentElement.
   unit.copy.questions[id]={...existing,title:existing.title||question.display?.title||question.prompt,material:[prior,'Lesson 103',...lines].filter(Boolean).join('\n')};
  }
 })(globalThis.CanranCore);
+
+// 保留 too/enough 对形容词、名词和不定式的影响，区分 could 的能力与请求。
+(function (core) {
+  core.courseCatalog.limitRequiredQuestions(core.unit103104, {
+    grammar: [
+      'u103104-v1-g-too',
+      'u103104-v1-g-adjective',
+      'u103104-v1-g-noun',
+      'u103104-v1-g-too-person',
+      'u103104-v1-g-not-enough',
+      'u103104-v1-g-opposite',
+      'u103104-v1-g-could-meanings',
+      'u103104-v1-g-permission-reply',
+      'u103104-v1-g-independent-enough',
+      'u103104-v1-g-independent-request'
+    ],
+    exam: [
+      'u103104-v1-e-sixteen',
+      'u103104-v1-e-too',
+      'u103104-v1-e-adverb',
+      'u103104-v1-e-for-to',
+      'u103104-v1-e-object',
+      'u103104-v1-e-person',
+      'u103104-v1-e-past',
+      'u103104-v1-e-permission',
+      'u103104-v1-e-permission-reply',
+      'u103104-v1-e-meanings'
+    ]
+  });
+})(globalThis.CanranCore);

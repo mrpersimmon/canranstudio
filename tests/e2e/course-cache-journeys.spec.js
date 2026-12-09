@@ -2,11 +2,14 @@
 const {courseButton}=require('../support/course-controls');
 const { test, expect } = require('@playwright/test');
 const fs = require('node:fs/promises');
+const firstCourse = require('../support/thirteen-types-flow');
 test.describe('历史课包的离线作答与原证书', () => {
 require('../support/classroom-history').historicalSuite(test);
 for (const first of [1, ...Array.from({ length: 12 }, (_, i) => 7 + i * 2)]) {
   const id = 'unit' + first + '-' + (first + 1);
-  const run = require('../support/' + id + '-flow')['completeUnit' + first + (first + 1)];
+  const run = first === 1
+    ? (page, base) => firstCourse.complete(page, '1-2', base, {...firstCourse.ANSWERS['1-2'], trans:firstCourse.publishedGrammar})
+    : require('../support/' + id + '-flow')['completeUnit' + first + (first + 1)];
   test(id + ' 缓存后断网完成真实题型和证书', async ({ page, context }) => {
     test.setTimeout(60000);
     const errors = [];

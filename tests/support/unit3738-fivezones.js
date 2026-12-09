@@ -5,10 +5,11 @@ const {select:commonSelect}=require('./unit37-38-flow');
 const {ANSWERS:OLD,DIALOGUE}=require('./unit37-38-flow');
 // Independent manuscript: reviewed source pages and target map, never runtime answers.
 const SPEAKERS=['Dan','Dan','George','George','Dan','Dan','George','George','Dan','George','Dan','George','Dan','George','Dan','George','George','George'];
-const ANSWERS={listen:OLD.listen,roles:OLD.roles,
+const PUBLISHED_ANSWERS={listen:OLD.listen,roles:OLD.roles,
 grammar:[{cloze:['am','make']},'会议预计按计划在九点开始。','看这些迹象，可能很快要下雨。',{cloze:['not']},{cloze:['Is','he is']},'说话人的弟弟。','早餐吃鸡蛋。','对方寄来了一封信。','来取自己的书包。','我支持你的计划。',{cloze:['example']},...OLD.observe],
 apply:[...OLD.be,...OLD.trans,{match:[['This cake is for Lily.','这个蛋糕是给莉莉的。'],['I have fish for lunch.','我午餐吃鱼。'],['Thank you for your help.','谢谢你的帮助。']]},'Yes, I am.'],
 exam:[...OLD.exam,'英语课按安排将在八点开始。','看样子盘子快要掉下来了。',['I','am','not','going','to','paint','this','table.'],'Is Lily going to make a cake? — No, she isn’t.',{cloze:['for']},{cloze:['for']},'对方帮助了说话人。',{match:[['They are going for a walk.','他们要去散步。'],['We are for this plan.','我们支持这个计划。'],['For example, we can draw a cup.','例如，我们可以画一个杯子。'],['Who are they waiting for?','他们在等谁？']]}]};
+const ANSWERS = require('./required-answers').requiredAnswers('unit37-38', PUBLISHED_ANSWERS);
 
 async function select(room,answer){await commonSelect(room,answer);}
 async function story(page,base=''){
@@ -34,4 +35,4 @@ async function activity(page,id,{base='',inspect,keepAward=false,expectPerfect=t
  }
  return room;
 }
-module.exports={ANSWERS,DIALOGUE,SPEAKERS,select,story,activity};
+module.exports={PUBLISHED_ANSWERS,ANSWERS,DIALOGUE,SPEAKERS,select,story,activity};

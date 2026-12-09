@@ -608,3 +608,12 @@ unit.questions["exam"][7]]};
   }
  };
 })(globalThis.CanranCore);
+
+// The published round is still accepted for already saved work and queued stars.
+(function (unit) {
+  const trans = unit.questions.trans;
+  const covered = new Set(['u12-grammar-v4-yes-no-purpose', 'u12-grammar-v4-affirmative-replies']);
+  unit.priorRequiredQuestions = {trans};
+  unit.questions.trans = trans.filter(question => !covered.has(question.id));
+  unit.copy.recordNames.trans = unit.copy.recordNames.trans.filter((_, index) => !covered.has(trans[index].id));
+})(globalThis.CanranCore.unit12);

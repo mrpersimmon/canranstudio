@@ -144,3 +144,33 @@ core.unit99100=unit;if(typeof document!=='undefined'&&document.documentElement.d
   unit.copy.questions[id]={...existing,title:existing.title||question.display?.title||question.prompt,material:[prior,'Lesson 99',...lines].filter(Boolean).join('\n')};
  }
 })(globalThis.CanranCore);
+
+// 覆盖转述人称、过去和将来、持续有效的事实，挑战核对消息来源。
+(function (core) {
+  core.courseCatalog.limitRequiredQuestions(core.unit99100, {
+    grammar: [
+      'u99100-v1-g-link',
+      'u99100-v1-g-person',
+      'u99100-v1-g-attitude',
+      'u99100-v1-g-present-continuous',
+      'u99100-v1-g-past-simple',
+      'u99100-v1-g-past-future',
+      'u99100-v1-g-truth',
+      'u99100-v1-g-still',
+      'u99100-v1-g-independent-present',
+      'u99100-v1-g-independent-negative'
+    ],
+    exam: [
+      'u99100-v1-e-source',
+      'u99100-v1-e-negative',
+      'u99100-v1-e-possessive',
+      'u99100-v1-e-present-continuous',
+      'u99100-v1-e-modal',
+      'u99100-v1-e-past-simple',
+      'u99100-v1-e-past-future',
+      'u99100-v1-e-past-perfect',
+      'u99100-v1-e-still',
+      'u99100-v1-e-unknown'
+    ]
+  });
+})(globalThis.CanranCore);

@@ -12,24 +12,37 @@
   const completionPolicy = edition => edition + ':' + COMPLETION_POLICY;
   const supportsPolicy = (edition, policy) => typeof edition === 'string' && Boolean(edition) &&
     (policy === edition || policy === completionPolicy(edition));
+  function retainedQuestionIndices(current, previous) {
+    return current.map(q => previous.findIndex(old => old === q || (
+      old.id === q.id && signature(old) === signature(q)
+    )));
+  }
 
-  // The edition still identifies the same five stars and card. Only newly
-  // started rounds carry the policy that accepts a corrected final answer.
-  function validClaim(unit, zone, claim) {
-    const questions = unit.questions[zone];
-    if (!unit.reward?.zones.some(item => item.id === zone) || !questions?.length || !record(claim) ||
-        claim.edition !== unit.reward.edition || !supportsPolicy(claim.edition, claim.roundPolicy) ||
-        typeof claim.runId !== 'string' || !claim.runId || claim.runId.length > 100 || claim.runId.startsWith('merged:') ||
-        claim.index !== questions.length || !Array.isArray(claim.states) || claim.states.length !== questions.length) return false;
+  // Only the two published question sets are eligible. Match both the size
+  // and content so a cached long round cannot borrow the shorter finish line.
+  function completedQuestions(unit, zone, round) {
+    const current = unit.questions[zone], previous = unit.priorRequiredQuestions?.[zone];
+    if (!Array.isArray(current) || !record(round) || !Array.isArray(round.states) ||
+        typeof round.runId !== 'string' || !round.runId || round.runId.length > 100 || round.runId.startsWith('merged:')) return null;
+    const questions = [current, previous].find(qs => Array.isArray(qs) && qs.length > 0 &&
+      qs.length === round.index && qs.length === round.states.length);
+    if (!questions) return null;
+    if (round.signature !== undefined && round.signature !== questions.map(q => q.id).join('|')) return null;
     try {
-      if (signature(JSON.parse(claim.contentSignature)) !== signature([unit.version ?? null, questions])) return false;
-    } catch { return false; }
+      if (signature(JSON.parse(round.contentSignature)) !== signature([unit.version ?? null, questions])) return null;
+    } catch { return null; }
+    const corrected = round.priorCorrectedCount === undefined ? 0 : round.priorCorrectedCount;
+    const removed = questions === current && previous ? previous.length - current.length : 0;
+    if (!Number.isSafeInteger(corrected) || corrected < 0 || corrected > removed) return null;
+    return validAnswers(questions, round) ? questions : null;
+  }
+  function validAnswers(questions, claim) {
     return questions.every((q, i) => {
       const state = claim.states[i];
       if (!record(state) || state.runId !== claim.runId || state.questionId !== q.id ||
           !Number.isSafeInteger(state.attempts) || state.attempts < 1 ||
           state.firstCorrect !== (state.attempts === 1) ||
-          (claim.roundPolicy === claim.edition && !state.firstCorrect) || state.checked !== true ||
+          state.checked !== true ||
           state.correct !== true || state.selection !== q.answer) return false;
       if (q.type === 'order' || q.type === 'wordbank') {
         const count = q.type === 'order' ? q.tokens.length : q.slots;
@@ -51,8 +64,19 @@
       return ['choice', 'locate', 'scene-find'].includes(q.type || 'choice') && Array.isArray(q.options) && q.options.includes(state.selection);
     });
   }
-  function isPerfectClaim(unit, zone, claim) {
-    return validClaim(unit, zone, claim) && claim.states.every(state => state.firstCorrect);
+  // The edition identifies the same five stars and card before and after
+  // shortening the exercises. Each submitted round retains its scoring rule.
+  function validClaim(unit, zone, claim) {
+    if (!unit.reward?.zones.some(item => item.id === zone) || !record(claim) ||
+        claim.edition !== unit.reward.edition || !supportsPolicy(claim.edition, claim.roundPolicy) ||
+        !completedQuestions(unit, zone, claim)) return false;
+    return claim.roundPolicy !== claim.edition || perfectAnswers(claim);
   }
-  return { COMPLETION_POLICY, completionPolicy, supportsPolicy, validClaim, isPerfectClaim };
+  function perfectAnswers(claim) {
+    return !claim.priorCorrectedCount && claim.states.every(state => state.firstCorrect);
+  }
+  function isPerfectClaim(unit, zone, claim) {
+    return validClaim(unit, zone, claim) && perfectAnswers(claim);
+  }
+  return { COMPLETION_POLICY, completionPolicy, supportsPolicy, retainedQuestionIndices, completedQuestions, validClaim, isPerfectClaim };
 });

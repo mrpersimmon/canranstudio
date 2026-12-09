@@ -3,11 +3,11 @@ const {courseButton,courseReference,courseWord,expectRoundCounts,incorrectFeedba
 const {test,expect}=require('@playwright/test');
 const {ANSWERS,DIALOGUE,SPEAKERS,select,story,activity}=require('../support/unit1112-fivezones');
 test.use({actionTimeout:7000,...(process.env.UNIT1112_BROWSER==='webkit'?{browserName:'webkit'}:{})});
-test('52题、完整原文、五区五星及教材参考均可真实完成',async({page},info)=>{
+test('40题、完整原文、五区五星及教材参考均可真实完成',async({page},info)=>{
  test.setTimeout(180000);const errors=[],voices=[];page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(/\/audio\/|\/tts(?:\/|\?)/.test(r.url()))voices.push(r.url());});
  await story(page);await expect(page.locator('#starCount')).toHaveText('0');
  for(const [id,answers]of Object.entries(ANSWERS)){
-  const room=await activity(page,id,{inspect:async(room,i,phase)=>{if(phase==='before'){if(id==='grammar'&&[4,8,9,10,11,12,13].includes(i))await expect(room.locator('.practice-context')).not.toBeEmpty();if(id==='exam'&&[4,5,10,13,14,16].includes(i))await expect(room.locator('.practice-context')).not.toBeEmpty();if(id==='apply'&&i>=2)await expect(room.locator('.practice-context')).not.toBeEmpty();}}});
+  const room=await activity(page,id,{inspect:async(room,i,phase)=>{if(phase==='before'){if(id==='grammar'&&[2,6,7,8,9].includes(i))await expect(room.locator('.practice-context')).not.toBeEmpty();if(id==='exam'&&[2,7,8,9].includes(i))await expect(room.locator('.practice-context')).not.toBeEmpty();if(id==='apply'&&i>=2)await expect(room.locator('.practice-context')).not.toBeEmpty();}}});
   await expect(room.locator('.completion-stat')).toHaveCount(3);await room.locator('.completion-card').scrollIntoViewIfNeeded();await expect(room.locator('.completion-card')).toHaveAttribute('data-result-motion','finished');await room.screenshot({path:info.outputPath(id+'-completed.png')});
  }
  await expect(page.locator('#starCount')).toHaveText('5');await page.goto('/unit11-12/#learn/certificate');await expect(page.locator('.stage-certificate .story-award-paper')).toHaveAttribute('data-stars','5');
@@ -19,7 +19,7 @@ test('52题、完整原文、五区五星及教材参考均可真实完成',asyn
 test('错误和部分填答刷新保留，订正完成即可获星，已获星不扣回',async({page})=>{
  test.setTimeout(120000);await page.goto('/unit11-12/#learn/grammar');const room=page.locator('.stage-grammar'),check=room.getByRole('button',{name:'检查答案',exact:true});
  await select(room,{fills:['Whose','Who']});await check.click();await expect(room.locator('.fb')).toHaveText(await incorrectFeedback(room));await room.getByRole('button',{name:'再试一次',exact:true}).click();await check.click();await page.reload();await expect(room.locator('.fb')).toHaveText(await incorrectFeedback(room));await room.getByRole('button',{name:'再试一次',exact:true}).click();await expect(check).toBeEnabled();await select(room,ANSWERS.grammar[0]);await check.click();await room.getByRole('button',{name:'下一题',exact:true}).click();
- await activity(page,'grammar',{expectPerfect:false});await expectRoundCounts(room.locator('.completion-number'), ['14','14','2']);await expect(page.locator('#starCount')).toHaveText('1');
+ await activity(page,'grammar',{expectPerfect:false});await expectRoundCounts(room.locator('.completion-number'), ['10','10','2']);await expect(page.locator('#starCount')).toHaveText('1');
  await room.getByRole('button',{name:'再练一轮',exact:true}).click();await activity(page,'grammar');await expect(page.locator('#starCount')).toHaveText('1');
  await room.getByRole('button',{name:'再练一轮',exact:true}).click();await select(room,{fills:['Whose','Who']});await check.click();await page.reload();await expect(page.locator('#starCount')).toHaveText('1');
 });

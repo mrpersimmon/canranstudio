@@ -35,13 +35,13 @@ test('旧25题升级语法五区，改题未答且不自动发星；新一轮全
  const oldDate=await page.locator('#certificateDate').innerText();await page.keyboard.press('Escape');
  before=false;await page.reload();
  await expect(page.locator('#certificateName')).toHaveText('登录后显示姓名');await expect(page.locator('#starCount')).toHaveText('0');await expect(page.locator('#certificateDate')).toBeHidden();
- for(const [id,count] of [['roles','第 4 / 5 题'],['trans','第 1 / 12 题'],['exam','第 2 / 10 题']]){
+ for(const [id,count] of [['roles','第 4 / 5 题'],['trans','第 1 / 10 题'],['exam','第 2 / 10 题']]){
   await page.goto('/unit1-2/#learn/'+id);const room=page.locator('.stage-'+id);
   await expect(room.locator('.progress-copy')).toHaveText(count);
   await expect(room.getByRole('button',{name:'检查答案',exact:true})).toBeDisabled();
  }
  for(const [old,current] of [['ask','listen'],['trans','trans'],['workshop','trans']]){await page.goto('/unit1-2/#learn/'+old);await expect(page).toHaveURL(new RegExp('#learn/'+current+'$'));}
- // None of the 12 grammar questions is inherited: this is already a full new round.
+ // None of the 10 grammar questions is inherited: this is already a full new round.
  await activity(page,'1-2','trans');await expect(page.locator('#starCount')).toHaveText('1');
  await page.locator('.stage-trans').getByRole('button',{name:'再练一轮',exact:true}).click();
  await activity(page,'1-2','trans');await expect(page.locator('#starCount')).toHaveText('1');

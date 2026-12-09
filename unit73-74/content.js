@@ -158,3 +158,30 @@ core.unit7374=unit;if(typeof document!=='undefined'&&document.documentElement.da
   unit.copy.questions[id]={...existing,title:existing.title||question.display?.title||question.prompt,material:[prior,'Lesson 73',...lines].filter(Boolean).join('\n')};
  }
 })(globalThis.CanranCore);
+
+globalThis.CanranCore.courseCatalog.limitRequiredQuestions(globalThis.CanranCore.unit7374, {
+  grammar: [
+    'u7374-v1-g-how',
+    'u7374-v1-g-adj-adv',
+    'u7374-v1-g-same',
+    'u7374-v1-g-well',
+    'u7374-v1-g-past-set',
+    'u7374-v1-g-read',
+    'u7374-v1-g-negative',
+    'u7374-v1-g-quote',
+    'u7374-v1-g-order',
+    'u7374-v1-g-transfer-quote'
+  ],
+  exam: [
+    'u7374-v1-e-words',
+    'u7374-v1-e-trip',
+    'u7374-v1-e-limit',
+    'u7374-v1-e-ending',
+    'u7374-v1-e-adj-adv',
+    'u7374-v1-e-well',
+    'u7374-v1-e-understand',
+    'u7374-v1-e-read',
+    'u7374-v1-e-pronoun',
+    'u7374-v1-e-summary'
+  ]
+});

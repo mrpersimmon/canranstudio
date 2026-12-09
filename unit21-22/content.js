@@ -194,3 +194,14 @@ core.unit2122=unit;if(globalThis.document?.documentElement.dataset.unit===unit.i
   unit.copy.questions[id]={...existing,title:existing.title||question.display?.title||question.prompt,material:[prior,'Lesson 21',...lines].filter(Boolean).join('\n')};
  }
 })(globalThis.CanranCore);
+
+// Keep the published question set available for resuming and syncing older rounds.
+globalThis.CanranCore.courseCatalog.limitRequiredQuestions(globalThis.CanranCore.unit2122, {
+  exam: [
+    'u2122-v3-delivery', 'u2122-v1-exam-clarify',
+    'u2122-v3-one-reference', 'u2122-v1-final-v2-her',
+    'u2122-v1-final-v2-give-us', 'u2122-v1-final-v2-correction',
+    'u2122-five-e-first-person', 'u2122-five-e-groups',
+    'u2122-five-e-one-ones', 'u2122-five-e-which-plural'
+  ]
+});

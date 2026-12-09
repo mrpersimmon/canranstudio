@@ -5,10 +5,11 @@ const {select:commonSelect}=require('./unit35-36-flow');
 const {ANSWERS:OLD,DIALOGUE}=require('./unit35-36-flow');
 // Independent manuscript: reviewed source pages and target map, never runtime answers.
 const SPEAKERS=Array.from({length:15},(_,i)=>String(i+1).padStart(2,'0'));
-const ANSWERS={listen:OLD.listen,roles:OLD.roles,
+const PUBLISHED_ANSWERS={listen:OLD.listen,roles:OLD.roles,
 grammar:['between','顺着墙的长度方向跑。','beside','男孩正在走进房间；女孩坐在房间里面。','走进来。',...OLD.observe],
 apply:[...OLD.be,...OLD.trans,{match:[['sit in the room','坐在房间里面'],['go into the room','走进房间'],['go out of the room','走出房间']]}],
 exam:[...OLD.exam,'猫正跳进箱子；球已经在箱子里面。','从屋里出来，到花园这边。']};
+const ANSWERS = require('./required-answers').requiredAnswers('unit35-36', PUBLISHED_ANSWERS);
 
 async function select(room,answer){await commonSelect(room,answer);}
 async function story(page,base=''){
@@ -34,4 +35,4 @@ async function activity(page,id,{base='',inspect,keepAward=false,expectPerfect=t
  }
  return room;
 }
-module.exports={ANSWERS,DIALOGUE,SPEAKERS,select,story,activity};
+module.exports={PUBLISHED_ANSWERS,ANSWERS,DIALOGUE,SPEAKERS,select,story,activity};

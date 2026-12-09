@@ -8,12 +8,14 @@ function reviewedUnits(root){
 function compileProfiles(unit,review){
  if(!review)throw Error('Missing word classification: '+unit.id);
  const result={};
+ // Reviewed quotations use positions in the published manuscript.
+ const manuscript={...unit,questions:{...unit.questions,...unit.priorRequiredQuestions}};
  if(Object.keys(review).length!==unit.learning.WORDS.length)throw Error('Word classification count changed: '+unit.id);
  for(const word of unit.learning.WORDS){
   const item=review[word.en];if(!item||!['illustration','context'].includes(item.kind)||!item.reviewNote)throw Error('Unreviewed word: '+unit.id+' '+word.en);
   result[word.en]={kind:item.kind};
   if(item.kind==='context'){
-   const original=item.source?.path.reduce((value,key)=>value?.[key],unit),quote=item.source?.quote;
+   const original=item.source?.path.reduce((value,key)=>value?.[key],manuscript),quote=item.source?.quote;
    if(typeof original!=='string'||!quote||!original.includes(quote))throw Error('Context source changed: '+unit.id+' '+word.en);
    if(item.presentation==='word'){
     if(original!==word.en||quote!==word.en)throw Error('纯文字卡必须引用原词条来源：'+word.en);

@@ -113,3 +113,14 @@ unit.taskSessions=Object.fromEntries(unit.reward.zones.map(z=>[z.id,'five-zones-
 unit.taskPredecessors=Object.fromEntries(Object.entries(previous).map(([id,ids])=>[id,ids.map(prior=>({key:'unit3940-'+prior+'-practice/v1',questions:old.questions[prior]}))]));
 core.unit3940=unit;if(globalThis.document?.documentElement.dataset.unit===unit.id)core.learningContext=unit;
 })(globalThis.CanranCore);
+
+// Keep the published question set available for resuming and syncing older rounds.
+globalThis.CanranCore.courseCatalog.limitRequiredQuestions(globalThis.CanranCore.unit3940, {
+  exam: [
+    'u3940-v1-final-place', 'u3940-v1-final-plan',
+    'u3940-v1-final-negative', 'u3940-v1-final-recipient',
+    'u3940-v1-final-rewrite', 'u3940-v1-final-number',
+    'u3940-v1-final-position', 'u3940-v1-final-question',
+    'u3940-five-e-front', 'u3940-five-e-intention'
+  ]
+});

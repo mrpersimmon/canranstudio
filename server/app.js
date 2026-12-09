@@ -62,7 +62,18 @@ async function createApp({ root = path.resolve(__dirname, '..'), dataDir = path.
     return { id, intro, artwork, title: packages.index.courses[id].title, label: 'Lesson ' + id.slice(4).replace('-', '–'), image: image?.startsWith('/') ? BASE.slice(0, -1) + image : null };
   }));
   const definitions = Object.fromEntries(UNITS.map(id=>[id,progress.definition(root,id,BASE)]));
-  const currentProgress = (studentId, course) => { const saved = store.progress(studentId, course); return { ...saved, value: progress.normalize(saved.value, definitions[course], course, Boolean(store.systemUpgrade())) }; };
+  function currentProgress(studentId, course) {
+    const saved = store.progress(studentId, course), unit = definitions[course];
+    const value = progress.normalize(saved.value, unit, course, Boolean(store.systemUpgrade()));
+    // An older draft on this device may coexist with a newer completed round
+    // on another. Describe compatible drafts outside the student's notebook.
+    const priorRequiredSignatures = {};
+    for (const [zone, previous] of Object.entries(unit.priorRequiredQuestions || {})) {
+      const key = course.replace('-', '') + '-' + zone + '-practice/' + (unit.taskSessions?.[zone] || 'v1');
+      if (value.groups[key]) priorRequiredSignatures[key] = previous.map(q => q.id).join('|');
+    }
+    return { ...saved, value, priorRequiredSignatures };
+  }
   const currentAwards = (studentId, course) => definitions[course].reward ? store.award(studentId, course, definitions[course].reward.edition) : null;
   const archiveSummary = archive => ({id:archive.id,course:archive.course,kind:archive.kind,edition:archive.edition,name:archive.name,issuedAt:archive.issuedAt,meta:archive.meta,url:BASE+'awards/history/'+archive.id+'/'});
   function retainedCertificate(who, course) {

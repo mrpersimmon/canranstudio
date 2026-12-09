@@ -119,7 +119,7 @@ test('真实账号全流程：五颗星同步、纪念册放大、GIF、跨设�
     }
     await second.page.setViewportSize({width:1280,height:900});
     await second.page.goto(base+'unit81-82/#learn/grammar');await waitForCourseReady(second.page);
-    await expect(second.page.locator('.stage-grammar .completion-number')).toHaveText(['18','18','0']);
+    await expect(second.page.locator('.stage-grammar .completion-number')).toHaveText(['10','10','0']);
     await second.page.locator('.stage-grammar').getByRole('button',{name:'再练一轮',exact:true}).click();
     await second.context.setOffline(true);
     await require('../support/unit8182').select(second.page.locator('.stage-grammar'),{locate:'have'});
@@ -132,7 +132,7 @@ test('真实账号全流程：五颗星同步、纪念册放大、GIF、跨设�
     }
     if(navigationFailed){await second.context.setOffline(false);await second.page.goto(base+'unit81-82/#learn/grammar');await waitForCourseReady(second.page);}
     else{await expect(second.page.getByRole('heading',{name:'联网后再进入',exact:true})).toBeVisible();await second.context.setOffline(false);await second.page.getByRole('button',{name:'再试一次',exact:true}).click();await waitForCourseReady(second.page);}
-    await expect(second.page.locator('.stage-grammar .progress-copy')).toHaveText('第 2 / 18 题');
+    await expect(second.page.locator('.stage-grammar .progress-copy')).toHaveText('第 2 / 10 题');
     await expect(second.page.locator('#starCount')).toHaveText('5');
     expect(await second.page.locator('img').evaluateAll(imgs=>imgs.every(img=>img.complete&&img.naturalWidth>0))).toBe(true);
     expect(errors).toEqual([]);expect(voices).toEqual([]);

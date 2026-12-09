@@ -145,3 +145,30 @@ if(root.document?.documentElement?.dataset.unit===unit.id)core.learningContext=u
   unit.copy.questions[id]={...existing,title:existing.title||question.display?.title||question.prompt,material:[prior,'Lesson 55',...lines].filter(Boolean).join('\n')};
  }
 })(globalThis.CanranCore);
+
+globalThis.CanranCore.courseCatalog.limitRequiredQuestions(globalThis.CanranCore.unit5556, {
+  grammar: [
+    'u5556-v1-g-subject',
+    'u5556-v1-g-s',
+    'u5556-v1-g-ch-x',
+    'u5556-v1-g-go-do',
+    'u5556-v1-g-consonant-y',
+    'u5556-v1-g-vowel-y',
+    'u5556-v1-g-family',
+    'u5556-v1-g-independent-es',
+    'u5556-v1-g-question',
+    'u5556-v1-g-independent-plural'
+  ],
+  exam: [
+    'u5556-v1-e-chores',
+    'u5556-v1-e-family',
+    'u5556-v1-e-facts',
+    'u5556-v1-e-subject',
+    'u5556-v1-e-sh',
+    'u5556-v1-e-y',
+    'u5556-v1-e-plural',
+    'u5556-v1-e-question',
+    'u5556-v1-e-negative',
+    'u5556-v1-e-transfer'
+  ]
+});

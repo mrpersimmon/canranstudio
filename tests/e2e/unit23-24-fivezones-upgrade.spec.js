@@ -10,7 +10,7 @@ test.use({timezoneId:'Asia/Shanghai',actionTimeout:7000,...(process.env.UNIT2324
 for(const selected of [false,true])test(`旧${selected?'仅选择':'空白'}升级：不伪造作答，完整新轮可获星`,async({page})=>{
  test.setTimeout(90000);const upgrade=await legacy(page);await page.goto('/unit23-24/#learn/listen');const room=page.locator('.stage-listen');
  if(selected)await room.getByRole('button',{name:'在……上面',exact:true}).click();
- await page.reload();await upgrade();await page.reload();await expect(room.locator('.progress-copy')).toHaveText('第 1 / 13 题');await expect(page.locator('#starCount')).toHaveText('0');
+ await page.reload();await upgrade();await page.reload();await expect(room.locator('.progress-copy')).toHaveText('第 1 / 10 题');await expect(page.locator('#starCount')).toHaveText('0');
  if(selected){await expect(room.getByRole('button',{name:'检查答案',exact:true})).toBeEnabled();await room.getByRole('button',{name:'检查答案',exact:true}).click();await room.getByRole('button',{name:'下一题',exact:true}).click();}
  else await expect(room.getByRole('button',{name:'检查答案',exact:true})).toBeDisabled();
  await activity(page,'listen');await expect(page.locator('#starCount')).toHaveText('1');

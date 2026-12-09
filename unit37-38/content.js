@@ -128,3 +128,21 @@ unit.taskSessions=Object.fromEntries(unit.reward.zones.map(z=>[z.id,'five-zones-
 unit.taskPredecessors=Object.fromEntries(Object.entries(previous).map(([id,ids])=>[id,ids.map(prior=>({key:'unit3738-'+prior+'-practice/v1',questions:old.questions[prior]}))]));
 core.unit3738=unit;if(globalThis.document?.documentElement.dataset.unit===unit.id)core.learningContext=unit;
 })(globalThis.CanranCore);
+
+// Keep the published question set available for resuming and syncing older rounds.
+globalThis.CanranCore.courseCatalog.limitRequiredQuestions(globalThis.CanranCore.unit3738, {
+  grammar: [
+    'u3738-five-g-plan-form', 'u3738-five-g-prediction',
+    'u3738-five-g-negative', 'u3738-five-g-question',
+    'u3738-five-g-for-person', 'u3738-five-g-for-meal',
+    'u3738-five-g-for-reason', 'u3738-five-g-for-purpose',
+    'u3738-v1-paint-plan', 'u3738-v1-now-plan'
+  ],
+  exam: [
+    'u3738-v1-final-hammer', 'u3738-v1-final-recipient',
+    'u3738-v1-final-plan-fact', 'u3738-v1-final-plan-question',
+    'u3738-v1-final-verb', 'u3738-v1-final-plan-plural',
+    'u3738-v1-final-now-question-order', 'u3738-five-e-predict',
+    'u3738-five-e-question', 'u3738-five-e-for-mixed'
+  ]
+});

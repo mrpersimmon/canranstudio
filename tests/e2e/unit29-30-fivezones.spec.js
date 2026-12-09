@@ -6,7 +6,7 @@ const {ANSWERS,DIALOGUE,SPEAKERS,select,story,activity}=require('../support/unit
 const {expectCompactCompletion}=require('../support/completion-layout');
 test.use({actionTimeout:7000,...(process.env.UNIT2930_BROWSER==='webkit'?{browserName:'webkit'}:{})});
 
-test('50题、9句完整对白、五区五星与逐题未答材料可完成',async({page},info)=>{
+test('39题、9句完整对白、五区五星与逐题未答材料可完成',async({page},info)=>{
  test.setTimeout(240000);const errors=[],voices=[];page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(/\/audio\/|\/tts(?:\/|\?)/.test(r.url()))voices.push(r.url());});await story(page);
  for(const id of Object.keys(ANSWERS))await activity(page,id,{inspect:async(room,index,state)=>{if(state!=='before')return;const material=room.locator('.practice-context');if(await material.count())await withReadingMaterial(room,'.practice-context',async view=>{await expect(view.locator('.practice-context')).toBeVisible();});await room.screenshot({path:info.outputPath(id+'-'+String(index+1).padStart(2,'0')+'-unanswered.png')});}});
  await expect(page.locator('#starCount')).toHaveText('5');await page.goto('/unit29-30/#learn/certificate');await expect(page.locator('.story-award-panel')).toContainText('能干整理小帮手');expect(errors).toEqual([]);expect(voices).toEqual([]);await page.locator('.story-award-panel').screenshot({path:info.outputPath('five-stars.png')});
@@ -15,7 +15,7 @@ test('单选连续错答、订正、刷新和重练保留实际统计与旧星',
  test.setTimeout(150000);await page.goto('/unit29-30/#learn/grammar');const room=page.locator('.stage-grammar'),check=room.getByRole('button',{name:'检查答案',exact:true});
  for(let i=0;i<2;i++){await select(room,'sweeps');await check.click();await expect(room.locator('.fb')).toHaveText(await incorrectFeedback(room));if(i===0)await room.getByRole('button',{name:'再试一次',exact:true}).click();}
  await page.reload();await expect(room.locator('.fb')).toHaveText(await incorrectFeedback(room));await room.getByRole('button',{name:'再试一次',exact:true}).click();await expect(check).toBeDisabled();await select(room,'sweep');await check.click();await room.getByRole('button',{name:'下一题',exact:true}).click();
- await activity(page,'grammar',{expectPerfect:false});await expectRoundCounts(room.locator('.completion-number'), ['11','11','2']);await expect(page.locator('#starCount')).toHaveText('1');await room.getByRole('button',{name:'再练一轮',exact:true}).click();await activity(page,'grammar');await expect(page.locator('#starCount')).toHaveText('1');
+ await activity(page,'grammar',{expectPerfect:false});await expectRoundCounts(room.locator('.completion-number'), ['10','10','2']);await expect(page.locator('#starCount')).toHaveText('1');await room.getByRole('button',{name:'再练一轮',exact:true}).click();await activity(page,'grammar');await expect(page.locator('#starCount')).toHaveText('1');
  await room.getByRole('button',{name:'再练一轮',exact:true}).click();await select(room,'sweeps');await check.click();await page.reload();await expect(page.locator('#starCount')).toHaveText('1');
 });
 for(const width of [320,390,768,1280])test('完整卧室、人物对白与逐句中文 '+width,async({page},info)=>{

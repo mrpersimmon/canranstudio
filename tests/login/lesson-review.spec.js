@@ -18,19 +18,20 @@ test('回看不移动作答位置、不改草稿和记录，当前题仍保留�
  try{
   await expect(room.getByRole('button',{name:'上一题',exact:true})).toBeDisabled();
   await answer(room,flow.ANSWERS['1-2'].trans[0]);await room.getByRole('button',{name:'下一题',exact:true}).click();
-  const selected=room.locator('.practice-options .opt-btn').first();await selected.click();const draftLabel=await selected.getAttribute('aria-pressed');expect(draftLabel).toBe('true');
+  const bank=room.getByRole('group',{name:'待选词块',exact:true});await bank.getByRole('button',{name:'Is',exact:true}).click();
+  await expect(room.getByRole('button',{name:'撤回 Is',exact:true})).toBeVisible();
   const before=await snapshot(p);await room.getByRole('button',{name:'上一题',exact:true}).click();
-  await expect(room.locator('.progress-copy')).toHaveText('回看 1 / 12');await expect(room.locator('.fb')).toHaveText('首答正确');
+  await expect(room.locator('.progress-copy')).toHaveText('回看 1 / 10');await expect(room.locator('.fb')).toHaveText('首答正确');
   expect(await room.locator('.practice-options button').evaluateAll(items=>items.every(item=>item.disabled))).toBe(true);
   await room.locator('.practice-options button').first().dispatchEvent('click');
   const during=await snapshot(p);expect(during).toEqual(before);
-  await room.getByRole('button',{name:'下一题',exact:true}).click();await expect(room.locator('.progress-copy')).toHaveText('第 2 / 12 题');
+  await room.getByRole('button',{name:'下一题',exact:true}).click();await expect(room.locator('.progress-copy')).toHaveText('第 2 / 10 题');
   expect((await snapshot(p)).groups).toEqual(before.groups);expect((await snapshot(p)).records).toEqual(before.records);
   // A deliberately wrong current answer still records the error before correction.
-  const wrong=room.locator('.practice-options button').filter({hasNotText:'这是不是你的铅笔。'}).first();await wrong.click();await room.getByRole('button',{name:'检查答案',exact:true}).click();await room.getByRole('button',{name:'再试一次',exact:true}).click();
+  await flow.select(room,['this','Is','your car']);await room.getByRole('button',{name:'检查答案',exact:true}).click();await room.getByRole('button',{name:'再试一次',exact:true}).click();
   await answer(room,flow.ANSWERS['1-2'].trans[1]);await room.getByRole('button',{name:'下一题',exact:true}).click();await room.getByRole('button',{name:'上一题',exact:true}).click();await expect(room.locator('.fb')).toHaveText('订正后答对');
   const corrected=await snapshot(p),group=Object.values(corrected.groups).find(g=>g.signature.includes('u12-five-zones-v1-reply-pairs'));expect(group.states[1].attempts).toBe(2);expect(group.states[1].firstCorrect).toBe(false);
-  await p.reload();await courseReadyForAssertions(p);await expect(room.locator('.progress-copy')).toHaveText('第 3 / 12 题');expect((await snapshot(p)).records).toEqual(corrected.records);
+  await p.reload();await courseReadyForAssertions(p);await expect(room.locator('.progress-copy')).toHaveText('第 3 / 10 题');expect((await snapshot(p)).records).toEqual(corrected.records);
  }finally{await s.context.close();}
 });
 
@@ -40,13 +41,13 @@ test('情境属于题干，答后讲解按需打开，回看配对词块填空�
   await expect(p.getByRole('list',{name:'学习进度：已学 0 / 5 个阶段',exact:true})).toBeVisible();
   await expect(p.locator('.learning-milestones .is-current')).toHaveText('3语法');await expect(p.locator('.learning-milestones .is-complete')).toHaveCount(0);
   for(let i=0;i<flow.ANSWERS['1-2'].trans.length;i++){
-   if(i===8){await expect(room.locator('.learning-question-heading .practice-context')).toHaveText('手表是你的，你也准备好了。');await p.screenshot({path:info.outputPath('context-in-question-375.png')});}
+   if(i===6){await expect(room.locator('.learning-question-heading .practice-context')).toHaveText('手表是你的，你也准备好了。');await p.screenshot({path:info.outputPath('context-in-question-375.png')});}
    const initial=await room.locator('.practice-submit-row').boundingBox();await answer(room,flow.ANSWERS['1-2'].trans[i]);
    await expect(room.locator('.grammar-rule')).not.toBeVisible();const explanation=room.getByRole('button',{name:'讲解',exact:true});
    // The final two independent-transfer questions have no authored rule.
-   if(i<10)await expect(explanation).toBeEnabled();else await expect(explanation).toHaveCount(0);
+   if(i<8)await expect(explanation).toBeEnabled();else await expect(explanation).toHaveCount(0);
    expect((await room.locator('.practice-submit-row').boundingBox()).y).toBe(initial.y);
-   if(i===4){
+   if(i===3){
     const before=await snapshot(p);await explanation.click();const dialog=p.getByRole('dialog',{name:'这一题的讲解',exact:true});
     await expect(dialog).toContainText('I 不变，am 放前面');
     for(const [width,height]of [[320,568],[375,667]]){
@@ -55,13 +56,13 @@ test('情境属于题干，答后讲解按需打开，回看配对词块填空�
     }
     await p.screenshot({path:info.outputPath('explanation-375.png')});await dialog.getByRole('button',{name:'知道了',exact:true}).click();await expect(explanation).toBeFocused();expect(await snapshot(p)).toEqual(before);
    }
-   await room.getByRole('button',{name:i===11?'完成练习':'下一题',exact:true}).click();
-   if([2,3,4,8,9].includes(i)){
-    const before=await snapshot(p);await room.getByRole('button',{name:'上一题',exact:true}).click();await expect(room.locator('.progress-copy')).toHaveText(`回看 ${i+1} / 12`);
+   await room.getByRole('button',{name:i===9?'完成练习':'下一题',exact:true}).click();
+   if([1,2,3,6,7].includes(i)){
+    const before=await snapshot(p);await room.getByRole('button',{name:'上一题',exact:true}).click();await expect(room.locator('.progress-copy')).toHaveText(`回看 ${i+1} / 10`);
     expect(await room.locator('.practice-options button').evaluateAll(items=>items.every(item=>item.disabled))).toBe(true);
     await p.setViewportSize({width:320,height:568});await expect(room.getByRole('button',{name:'下一题',exact:true})).toBeInViewport({ratio:1});
-    if(i===8)await p.screenshot({path:info.outputPath('review-matching-320.png')});expect(await snapshot(p)).toEqual(before);
-    await room.getByRole('button',{name:'回到当前题',exact:true}).click();await expect(room.locator('.progress-copy')).toHaveText(`第 ${i+2} / 12 题`);
+    if(i===6)await p.screenshot({path:info.outputPath('review-matching-320.png')});expect(await snapshot(p)).toEqual(before);
+    await room.getByRole('button',{name:'回到当前题',exact:true}).click();await expect(room.locator('.progress-copy')).toHaveText(`第 ${i+2} / 10 题`);
     await p.setViewportSize({width:375,height:667});
    }
   }

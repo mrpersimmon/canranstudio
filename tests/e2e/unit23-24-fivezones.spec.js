@@ -6,7 +6,7 @@ const {ANSWERS,DIALOGUE,SPEAKERS,select,story,activity}=require('../support/unit
 const {expectCompactCompletion}=require('../support/completion-layout');
 test.use({actionTimeout:7000,...(process.env.UNIT2324_BROWSER==='webkit'?{browserName:'webkit'}:{})});
 
-test('45题、完整8句、五区五星与逐题未答材料可完成',async({page},info)=>{
+test('37题、完整8句、五区五星与逐题未答材料可完成',async({page},info)=>{
  test.setTimeout(240000);const errors=[],voices=[];page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(/\/audio\/|\/tts(?:\/|\?)/.test(r.url()))voices.push(r.url());});
  await story(page);
  for(const id of Object.keys(ANSWERS))await activity(page,id,{inspect:async(room,index,state)=>{

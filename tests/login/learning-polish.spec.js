@@ -22,7 +22,7 @@ for(const device of devices)test(`${device.name}：课文结束、灯泡讲解�
   expect.soft(Math.abs(result.buttons[0].y-result.buttons[1].y),'两个推进按钮应齐平').toBeLessThanOrEqual(1);
   expect.soft(result.count.bottom).toBeLessThanOrEqual(result.finish.top);
   await p.locator('.learning-milestones').getByRole('link',{name:'语法',exact:true}).click();const grammar=p.locator('.stage-trans');
-  for(let i=0;i<6;i++){await answer(grammar,flow.ANSWERS['1-2'].trans[i]);if(i<5)await grammar.getByRole('button',{name:'下一题',exact:true}).click();}
+  for(let i=0;i<5;i++){await answer(grammar,flow.ANSWERS['1-2'].trans[i]);if(i<4)await grammar.getByRole('button',{name:'下一题',exact:true}).click();}
   const previous=grammar.getByRole('button',{name:'上一题',exact:true}),help=grammar.getByRole('button',{name:'讲解',exact:true}),next=grammar.getByRole('button',{name:'下一题',exact:true});
   const [a,b,c]=await Promise.all([previous.boundingBox(),help.boundingBox(),next.boundingBox()]);
   expect.soft(b.x).toBeGreaterThanOrEqual(a.x+a.width);expect.soft(b.x+b.width).toBeLessThanOrEqual(c.x);expect.soft(b.y).toBeCloseTo(a.y,0);expect.soft(b.height).toBeGreaterThanOrEqual(44);

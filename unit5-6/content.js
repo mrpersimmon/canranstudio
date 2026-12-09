@@ -383,5 +383,19 @@ unit.questions["articles"][2]]};
  unit.stages[2].activities=unit.stages[2].activities.filter(x=>x[0]!=='phrases');
  unit.stages[3].activities=unit.stages[3].activities.filter(x=>x[0]!=='models');
  unit.typeCoverage={adopted:['E01','E05','E09','E12','E23','S01'],adaptations:{
-  E01:'V1/V3中英词义配对；不把三对计三题。',E04:'未用中文词块；阅读选择替代意义检查。',E05:'G2/G4及C12组织完整问句，保留A2/A3和C2/C10旧词块。',E09:'G7/G8/G11、C6/C7按相关信息逐空选，最多两空。',E10:'未采用图境选词填空；不将装饰汽车计为图形依据。',E11:'短对白理解归S01，不重复计段落题型。',E12:'G3按Who is he?及给定名字选择回应；G11是填空不再重复计。',E21:'未采用：本课词义配对和品牌文字资料已覆盖目标。',E23:'V2从中文国籍选South Korean。',S01:'R1/R2/R3原文理解及C1/C3/C5事实边界。',S02:'未采用：无按中文词义点英语片段。',A02:'汽车情境作教学改编，非原研究产品实测；原研究中文流程待核。'}};
+  E01:'V1/V3中英词义配对；不把三对计三题。',E04:'未用中文词块；阅读选择替代意义检查。',E05:'G2/G4及C8组织完整问句；A2/A3、C2/C7同样使用词块。',E09:'G6/G7/G10、C5/C6按相关信息逐空选，最多两空。',E10:'未采用图境选词填空；不将装饰汽车计为图形依据。',E11:'短对白理解归S01，不重复计段落题型。',E12:'G3按Who is he?及给定名字选择回应；G10是填空不再重复计。',E21:'未采用：本课词义配对和品牌文字资料已覆盖目标。',E23:'V2从中文国籍选South Korean。',S01:'R1/R2/R3原文理解及C1/C3事实边界。',S02:'未采用：无按中文词义点英语片段。',A02:'汽车情境作教学改编，非原研究产品实测；原研究中文流程待核。'}};
 })(globalThis.CanranCore);
+
+// Keep the independent who/make questions and the case where neither choice fits.
+(function (unit) {
+  const {introduce, exam} = unit.questions;
+  const covered = new Set([
+    'u56-final-v2-too',
+    'u56-v154-exam-nationality',
+    'u56-final-v2-make-or',
+    'u56-final-v2-shortforms'
+  ]);
+  unit.priorRequiredQuestions = {introduce, exam};
+  unit.questions.introduce = introduce.filter(question => question.id !== 'u56-v1-refer-he');
+  unit.questions.exam = exam.filter(question => !covered.has(question.id));
+})(globalThis.CanranCore.unit56);

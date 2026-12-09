@@ -121,3 +121,30 @@ core.unit6364=unit;if(root.document?.documentElement?.dataset.unit===unit.id)cor
   unit.copy.questions[id]={...existing,title:existing.title||question.display?.title||question.prompt,material:[prior,'Lesson 63',...lines].filter(Boolean).join('\n')};
  }
 })(globalThis.CanranCore);
+
+globalThis.CanranCore.courseCatalog.limitRequiredQuestions(globalThis.CanranCore.unit6364, {
+  grammar: [
+    'u6364-v1-g-meaning',
+    'u6364-v1-g-dont',
+    'u6364-v1-g-mustnt',
+    'u6364-v1-g-be',
+    'u6364-v1-g-positive',
+    'u6364-v1-g-for',
+    'u6364-v1-g-duration',
+    'u6364-v1-g-another',
+    'u6364-v1-g-jimmy-do',
+    'u6364-v1-g-independent-for'
+  ],
+  exam: [
+    'u6364-v1-e-better',
+    'u6364-v1-e-days',
+    'u6364-v1-e-condition',
+    'u6364-v1-e-prohibit',
+    'u6364-v1-e-dont',
+    'u6364-v1-e-be',
+    'u6364-v1-e-howlong',
+    'u6364-v1-e-timer',
+    'u6364-v1-e-jimmy-negative',
+    'u6364-v1-e-father'
+  ]
+});

@@ -50,10 +50,10 @@ for(const{device,fallback}of scenarios)test(`${device.name}${fallback?' 内存�
   await p.reload();await courseReadyForAssertions(p);
   await p.evaluate(()=>window.delayWarmPictureNodes=true);
   const before=await p.evaluate(()=>{const n=JSON.parse(localStorage.getItem(CanranCore.unit12.progress.learningKey));return {groups:n.groups,records:n.records};});
-  for(const[activity,target]of [['trans',5],['exam',7]]){
+  for(const[activity,target]of [['trans',4],['exam',7]]){
    const room=await review(p,activity,target-1);
    for(let round=0;round<8;round++){
-    await room.getByRole('button',{name:'下一题',exact:true}).click();await expect(room.locator('.progress-copy')).toHaveText(`回看 ${target+1} / ${activity==='trans'?12:10}`);
+    await room.getByRole('button',{name:'下一题',exact:true}).click();await expect(room.locator('.progress-copy')).toHaveText(`回看 ${target+1} / 10`);
     await room.getByRole('button',{name:'上一题',exact:true}).click();
    }
    await room.getByRole('button',{name:'返回结果',exact:true}).click();

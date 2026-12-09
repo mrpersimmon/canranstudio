@@ -153,3 +153,30 @@ core.unit9394=unit;if(typeof document!=='undefined'&&document.documentElement.da
   unit.copy.questions[id]={...existing,title:existing.title||question.display?.title||question.prompt,material:[prior,'Lesson 93',...lines].filter(Boolean).join('\n')};
  }
 })(globalThis.CanranCore);
+
+globalThis.CanranCore.courseCatalog.limitRequiredQuestions(globalThis.CanranCore.unit9394, {
+  grammar: [
+    'u9394-v1-g-event',
+    'u9394-v1-g-perfect',
+    'u9394-v1-g-leave',
+    'u9394-v1-g-buy',
+    'u9394-v1-g-join',
+    'u9394-v1-g-ill',
+    'u9394-v1-g-negative',
+    'u9394-v1-g-evidence',
+    'u9394-v1-g-independent-question',
+    'u9394-v1-g-independent-contrast'
+  ],
+  exam: [
+    'u9394-v1-e-now',
+    'u9394-v1-e-route',
+    'u9394-v1-e-fly',
+    'u9394-v1-e-rewrite',
+    'u9394-v1-e-completed',
+    'u9394-v1-e-own',
+    'u9394-v1-e-film',
+    'u9394-v1-e-negative',
+    'u9394-v1-e-evidence',
+    'u9394-v1-e-whole'
+  ]
+});

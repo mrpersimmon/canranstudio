@@ -33,7 +33,7 @@ function answers(pair,group,old=false){
  if(!old&&pair==='3-4'){
   const {GRAMMAR,TRANSFER}=require('./unit34-grammar');
   if(group==='reply')return GRAMMAR.map((answer,i)=>({id:'grammar-'+i,answer,fresh:true}));
-  if(group==='exam')return [...CASES[pair].old.exam,...TRANSFER.map((answer,i)=>({id:'transfer-'+i,answer,fresh:true}))];
+  if(group==='exam')return [...CASES[pair].old.exam.filter(q=>q.id!=='u34-final-v2-show-ticket'),...TRANSFER.map((answer,i)=>({id:'transfer-'+i,answer,fresh:true}))];
  }
  if(!old&&pair==='5-6'&&['introduce','cars'].includes(group))return (group==='introduce'?['refer','articles']:['choice','trans']).flatMap(id=>answers(pair,id));
  const c=CASES[pair];return (!old&&c.changes.find(x=>x.group===group)?.answers)||c.old[group];

@@ -143,3 +143,14 @@ core.unit3536=unit;if(globalThis.document?.documentElement.dataset.unit===unit.i
   unit.copy.questions[id]={...existing,title:existing.title||question.display?.title||question.prompt,material:[prior,'Lesson 35',...lines].filter(Boolean).join('\n')};
  }
 })(globalThis.CanranCore);
+
+// Keep the published question set available for resuming and syncing older rounds.
+globalThis.CanranCore.courseCatalog.limitRequiredQuestions(globalThis.CanranCore.unit3536, {
+  exam: [
+    'u3536-v1-final-geography', 'u3536-v1-final-direction-text',
+    'u3536-v1-final-some', 'u3536-v1-final-route',
+    'u3536-v1-final-beside-between', 'u3536-v1-final-over-under',
+    'u3536-v1-final-is-are', 'u3536-v1-final-where-plural',
+    'u3536-five-e-boundary', 'u3536-five-e-come-out'
+  ]
+});

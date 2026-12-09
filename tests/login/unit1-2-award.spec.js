@@ -136,7 +136,7 @@ test('账号姓名、跨设备五星、首次日期、重开练习与学生隔�
   await expect(learner.locator('#certificateDate')).toHaveText(firstDate);
   await expectManagedLearning(page, account, mount, '未开始', 5);
   await gotoUnit(learner, base + '#learn/trans');
-  await expect(learner.locator('.stage-trans')).toContainText('第 1 / 12 题');
+  await expect(learner.locator('.stage-trans')).toContainText('第 1 / 10 题');
   const fresh = await studentLogin(browser, account, mount);
   await gotoUnit(fresh.page, base + '#learn/certificate');
   await expect(fresh.page.getByRole('group', { name:'已获得 5 / 5 颗星' })).toBeVisible();

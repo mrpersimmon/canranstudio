@@ -381,3 +381,21 @@ unit.questions.exam=old.questions.exam.map(q=>materials[q.id]?{...q,id:q.id+'-v1
 unit.taskSessions={...old.taskSessions,roles:'v153',exam:'v153'};unit.taskPredecessors={...old.taskPredecessors};for(const id of ['roles','exam'])unit.taskPredecessors[id]=[{key:'unit2526-'+id+'-practice/five-zones-v1',questions:old.questions[id]},...(old.taskPredecessors[id]||[])];
 unit.copy={...old.copy,recordTargets:{...old.copy?.recordTargets,'u2526-five-a-cup-story':'整合请求、属性与位置'}};
 })(globalThis.CanranCore);
+
+// Keep the published question set available for resuming and syncing older rounds.
+globalThis.CanranCore.courseCatalog.limitRequiredQuestions(globalThis.CanranCore.unit2526, {
+  grammar: [
+    'u2526-five-g-shared', 'u2526-five-g-specific',
+    'u2526-five-g-unique', 'u2526-five-g-directions',
+    'u2526-five-g-rank', 'u2526-five-g-fixed',
+    'u2526-five-g-where', 'u2526-five-g-there-it',
+    'u2526-five-g-there-answers', 'u2526-five-g-in-meanings'
+  ],
+  exam: [
+    'u2526-v1-exam-picture', 'u2526-v1-exam-boundary',
+    'u2526-v1-final-v2-states-v153', 'u2526-v1-final-v2-it',
+    'u2526-v1-final-v2-where', 'u2526-types-v1-c08',
+    'u2526-five-e-shared', 'u2526-five-e-rank',
+    'u2526-five-e-in-clothes', 'u2526-five-e-there-question'
+  ]
+});

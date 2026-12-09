@@ -101,7 +101,7 @@ test('语法小工坊保留人物成果画面，恢复三张统计卡', async ({
   await fs.writeFile(OUT + '/observed-result.json', JSON.stringify(await room.locator('.practice-finish').evaluate(el => ({
     text: el.innerText, images: Array.from(el.querySelectorAll('img')).map(img => ({ src: img.getAttribute('src'), loaded: img.complete && img.naturalWidth > 0 }))
   })), null, 2));
-  await expectResults(room, [12, 12, 0]);
+  await expectResults(room, [10, 10, 0]);
   await expect(room.getByRole('heading', { name: '问答练习完成！', exact: true })).toBeVisible();
   // Both approved characters now share the original keepsake scene; do not
   // require the removed pair of legacy SVG nodes to certify a visible scene.
@@ -120,7 +120,7 @@ for (const base of ['', '/lesson']) test(`${base || 'root'} 五个答题环节�
   }
   const cases = [
     ['listen', 5, '相遇小剧场', 'text'], ['roles', 5, '语法小工坊', 'trans'],
-    ['trans', 12, '帮忙还手提包', 'manners'],
+    ['trans', 10, '帮忙还手提包', 'manners'],
     ['manners', 5, '综合挑战', 'exam'], ['exam', 10, '我的纪念卡', 'certificate']
   ];
   for (const [id, total, nextName, nextId] of cases) {
